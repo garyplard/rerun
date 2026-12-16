@@ -1,5 +1,6 @@
 'use client'
 
+import { CoworkerBackdrop } from '@rerun/ui/iso-grid'
 import { useLocale, useTranslations } from 'next-intl'
 import { useState } from 'react'
 
@@ -72,7 +73,8 @@ function ByCoworker({ usage }: { usage: CreditUsage }) {
             {usage.byCoworker.map(total => {
                 const sum = total.aiMicros + total.dataMicros
                 return (
-                    <div key={total.coworker?.id ?? 'other'} className="flex items-center gap-3 text-sm">
+                    <div key={total.coworker?.id ?? 'other'} className="relative isolate -mx-2 flex items-center gap-3 rounded-lg px-2 py-1.5 text-sm">
+                        {total.coworker && <CoworkerBackdrop agentId={total.coworker.id} active />}
                         <CoworkerAvatar coworker={total.coworker} />
                         <div className="min-w-0 flex-1">
                             <div className="flex items-baseline justify-between gap-2">

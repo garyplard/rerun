@@ -10,7 +10,7 @@ import type { CoworkerPreview } from '@/stores/coworker-previews.store'
 vi.mock('@/stores/board.store', () => ({ useBoardStore: (select: (state: { spaces: never[] }) => unknown) => select({ spaces: [] }) }))
 const access = vi.hoisted(() => ({ canManage: true }))
 vi.mock('@/hooks/useBoxAccess', () => ({ useCanManageAgent: () => access.canManage, useManageableSpaceIds: () => new Set() }))
-vi.mock('@rerun/ui/iso-grid', () => ({ AgentBuddy: ({ mood }: { mood: string }) => createElement('span', { 'data-mood': mood }) }))
+vi.mock('@rerun/ui/iso-grid', () => ({ AgentBuddy: ({ mood }: { mood: string }) => createElement('span', { 'data-mood': mood }), CoworkerBackdrop: () => null }))
 
 const { CoworkerTile } = await import('@/components/workspace-view/CoworkerTile')
 

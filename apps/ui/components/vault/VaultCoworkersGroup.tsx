@@ -1,6 +1,7 @@
 'use client'
 
 import { CoworkerFace } from '@rerun/ui/inbox'
+import { CoworkerBackdrop } from '@rerun/ui/iso-grid'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import type { VaultListing } from '@rerun/contracts'
@@ -46,7 +47,8 @@ export function VaultCoworkersGroup({ coworkers, isOn, onToggle, onToggleMany, e
         const on = has(coworker)
         return (
             <TooltipDisabledReason key={coworker.id} reason={reason} className="flex w-full">
-                <label className={cn(PANEL_CARD, 'flex w-full items-center gap-2.5 bg-background p-2.5')}>
+                <label className={cn(PANEL_CARD, 'relative isolate flex w-full items-center gap-2.5 bg-background p-2.5')}>
+                    <CoworkerBackdrop agentId={coworker.id} active={on} />
                     {drawnAtOnce.has(coworker.id) ? <CoworkerFace agentId={coworker.id} size={FACE_SIZE} /> : <FaceOnceSeen agentId={coworker.id} />}
                     <span className={cn('min-w-0 flex-1 truncate text-sm', on ? 'font-medium text-foreground' : 'text-muted-foreground')}>{coworker.name}</span>
                     <Switch checked={on} disabled={!!reason || everyone || busy} aria-label={coworker.name} onCheckedChange={next => onToggle(coworker, next)} />

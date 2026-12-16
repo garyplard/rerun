@@ -24,7 +24,7 @@ import { cn } from '@/lib/utils'
 import { useIsWorkspaceAdmin } from '@/supabase/session/SessionProvider'
 import { shortRelativeTime } from '@rerun/i18n/format'
 import type { BrainSkill } from '@rerun/contracts'
-import { AgentBuddy } from '@rerun/ui/iso-grid'
+import { AgentBuddy, CoworkerBackdrop } from '@rerun/ui/iso-grid'
 import { Badge } from '@rerun/ui/primitives'
 import { Markdown } from '@rerun/ui/markdown'
 import { useLocale, useTranslations } from 'next-intl'
@@ -334,31 +334,7 @@ export function BrainShareSkill({ skills, filing, audienceAvailable, onOpenList,
                         ) : owners.length === 0 ? (
                             <EmptyState icon={Share2Icon} title={t('noShareableTitle')} description={t('noShareableDescription')} />
                         ) : (
-                            owners.map(owner => (
-                                <Group key={owner.coworker.id} title={owner.coworker.name}>
-                                    {owner.skills.map(own => (
-                                        <PanelRow
-                                            key={own.slug}
-                                            leading={<AgentBuddy agentId={owner.coworker.id} size={28} animated={false} facing="right" />}
-                                            title={own.name}
-                                            description={own.description}
-                                            actions={
-                                                inBrain.has(own.slug) ? (
-                                                    <Badge size="xs" tone="neutral" glow={false}>
-                                                        {t('inBrain')}
-                                                    </Badge>
-                                                ) : (
-                                                    <TooltipDisabledReason reason={owner.canShare ? undefined : t('shareLocked', { name: owner.coworker.name })}>
-                                                        <Button size="sm" variant="outline" disabled={!owner.canShare} onClick={() => setSharing({ coworker: owner.coworker, slug: own.slug, name: own.name })}>
-                                                            <Share2Icon className="size-3.5" /> {t('shareAction')}
-                                                        </Button>
-                                                    </TooltipDisabledReason>
-                                                )
-                                            }
-                                        />
-                                    ))}
-                                </Group>
-                            ))
+                            <ShareableOwners owners={owners} inBrain={inBrain} onShare={setSharing} />
                         )}
                     </div>
                 </PageColumn>
@@ -370,6 +346,46 @@ export function BrainShareSkill({ skills, filing, audienceAvailable, onOpenList,
                 onClose={() => setSharing(null)}
                 onShared={skill => sharing && shared(skill, sharing)}
             />
+        </>
+    )
+}
+
+// The skills each coworker could give the Brain, under its name; one already there rests grey.
+export function ShareableOwners({ owners, inBrain, onShare }: { owners: ShareableSkills[]; inBrain: ReadonlySet<string>; onShare: (skill: SkillToShare) => void }) {
+    const t = useTranslations('brain.skills')
+    return (
+        <>
+            {owners.map(owner => (
+                <Group key={owner.coworker.id} title={owner.coworker.name}>
+                    {owner.skills.map(own => (
+                        <PanelRow
+                            key={own.slug}
+                            className="relative isolate"
+                            leading={
+                                <>
+                                    <CoworkerBackdrop agentId={owner.coworker.id} active={!inBrain.has(own.slug)} />
+                                    <AgentBuddy agentId={owner.coworker.id} size={28} animated={false} facing="right" />
+                                </>
+                            }
+                            title={own.name}
+                            description={own.description}
+                            actions={
+                                inBrain.has(own.slug) ? (
+                                    <Badge size="xs" tone="neutral" glow={false}>
+                                        {t('inBrain')}
+                                    </Badge>
+                                ) : (
+                                    <TooltipDisabledReason reason={owner.canShare ? undefined : t('shareLocked', { name: owner.coworker.name })}>
+                                        <Button size="sm" variant="outline" disabled={!owner.canShare} onClick={() => onShare({ coworker: owner.coworker, slug: own.slug, name: own.name })}>
+                                            <Share2Icon className="size-3.5" /> {t('shareAction')}
+                                        </Button>
+                                    </TooltipDisabledReason>
+                                )
+                            }
+                        />
+                    ))}
+                </Group>
+            ))}
         </>
     )
 }

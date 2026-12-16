@@ -176,7 +176,7 @@ export function AgentPanelScheduled({ agentId, agentName, onOpenSession, focusSl
     )
 }
 
-function CoworkerGlyph({ agentId }: { agentId: string }) {
+export function CoworkerGlyph({ agentId }: { agentId: string }) {
     return (
         <span className="flex size-7 items-center justify-center rounded-lg bg-muted">
             <AgentBuddy agentId={agentId} size={18} animated={false} facing="right" />

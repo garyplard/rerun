@@ -2,7 +2,7 @@
 
 import { UpgradePill } from '@rerun/cloud/billing.client'
 import { byRecency, sectionsByBox, withPinned } from '@rerun/contracts'
-import { AgentBuddy, buddyMoodOfStatus } from '@rerun/ui/iso-grid'
+import { AgentBuddy, buddyMoodOfStatus, CoworkerBackdrop } from '@rerun/ui/iso-grid'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
@@ -203,10 +203,11 @@ export function SimplePhoneHome() {
 }
 
 // A pinned coworker as the app draws one: a round disc, the name under it, a dot when it has news.
-function PinnedDisc({ agent, unseen, onOpen }: { agent: IsoAgent; unseen: boolean; onOpen: () => void }) {
+export function PinnedDisc({ agent, unseen, onOpen }: { agent: IsoAgent; unseen: boolean; onOpen: () => void }) {
     return (
         <button type="button" onClick={onOpen} className="flex w-full flex-col items-center gap-1.5 py-2 active:opacity-60">
-            <span className="relative flex size-20 items-center justify-center rounded-full bg-muted">
+            <span className="relative isolate flex size-20 items-center justify-center rounded-full bg-muted">
+                <CoworkerBackdrop agentId={agent.id} active={!agent.disabledAt} />
                 <AgentBuddy agentId={agent.id} mood={buddyMoodOfStatus(agent.status, !!agent.disabledAt)} size={56} closesEyesAtRest />
                 {unseen && <span className="absolute top-1.5 start-1.5 size-3.5 rounded-full border-2 border-background bg-brand" />}
             </span>

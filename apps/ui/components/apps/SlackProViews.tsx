@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from 'react'
 import { useTranslations } from 'next-intl'
-import { AgentBuddy } from '@rerun/ui/iso-grid'
+import { AgentBuddy, CoworkerBackdrop } from '@rerun/ui/iso-grid'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/field'
@@ -93,8 +93,9 @@ export function SlackPickScreen({ candidates, pending, error, onPick }: { candid
                                 type="button"
                                 disabled={!!pending}
                                 onClick={() => onPick(candidate.id)}
-                                className="flex w-full items-center gap-3 rounded-md border p-3 text-start transition-colors hover:bg-accent/30 disabled:opacity-60"
+                                className="group relative isolate flex w-full items-center gap-3 rounded-md border p-3 text-start transition-colors hover:bg-accent/30 disabled:opacity-60"
                             >
+                                <CoworkerBackdrop agentId={candidate.id} active={pending === candidate.id} litOnHover />
                                 <AgentBuddy agentId={candidate.id} size={32} animated={false} facing="right" />
                                 <span className="min-w-0 flex-1 truncate text-sm font-medium">{candidate.name}</span>
                                 {pending === candidate.id ? <span className="text-xs text-muted-foreground">{t('creating')}</span> : <ArrowRightIcon className="size-4 shrink-0 text-muted-foreground" />}

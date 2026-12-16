@@ -6,7 +6,7 @@ import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { CalendarClock, Plus, XIcon } from '@/lib/icons'
 import { COWORKER_MODES, DEFAULT_COWORKER_RULE, hasOwnRule, resetRule, type CoworkerMode, type CoworkerRule } from '@/lib/notifications/prefs'
 import { cn } from '@/lib/utils'
-import { AgentBuddy } from '@rerun/ui/iso-grid'
+import { AgentBuddy, CoworkerBackdrop } from '@rerun/ui/iso-grid'
 import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 
@@ -75,7 +75,8 @@ export function CoworkerRules({ coworkers, rules, onChange, pinnedId, renderPick
                 {listed.map(c => {
                     const rule = ruleOf(c.id)
                     return (
-                        <div key={c.id} ref={c.id === pinnedId ? pinnedRow : undefined} className="flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2">
+                        <div key={c.id} ref={c.id === pinnedId ? pinnedRow : undefined} className="relative isolate flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2">
+                            <CoworkerBackdrop agentId={c.id} active={rule.mode !== 'muted'} />
                             <CoworkerAvatar id={c.id} />
                             <span className="flex min-w-32 flex-1 flex-col">
                                 <span className="truncate text-sm">{c.name}</span>

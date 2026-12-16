@@ -1,7 +1,7 @@
 'use client'
 
 import { Orb, shortCountdown, WELCOME_ORB_SIZE } from '@rerun/ui/foreman'
-import { AgentBuddy } from '@rerun/ui/iso-grid'
+import { AgentBuddy, CoworkerBackdrop } from '@rerun/ui/iso-grid'
 import { useTranslations } from 'next-intl'
 
 import { PanelRow } from '@/components/ui/panel-row'
@@ -50,7 +50,7 @@ export function ForemanTeamEmptyState({ model, now, onSend, onPrefill, orbPaused
             {model.pulse && <Pulse pulse={model.pulse} now={now} />}
             <div className="flex w-full max-w-sm flex-col gap-2 text-start">
                 {model.rows.map(row => (
-                    <PanelRow key={row.id} onClick={() => run(row.action)} leading={<RowLeading row={row} />} title={row.title} description={<span className={SHORT_HIDDEN}>{row.description}</span>} className={cn('py-2.5', SHORT_ROW)} />
+                    <PanelRow key={row.id} onClick={() => run(row.action)} leading={<RowLeading row={row} />} title={row.title} description={<span className={SHORT_HIDDEN}>{row.description}</span>} className={cn('relative isolate py-2.5', SHORT_ROW)} />
                 ))}
             </div>
         </div>
@@ -58,7 +58,13 @@ export function ForemanTeamEmptyState({ model, now, onSend, onPrefill, orbPaused
 }
 
 function RowLeading({ row }: { row: TeamEmptyStateRow }) {
-    if (row.leading === 'agent') return <AgentBuddy agentId={row.agentId} mood={row.working ? 'working' : 'idle'} closesEyesAtRest size={32} animated={false} facing="right" className="shrink-0" />
+    if (row.leading === 'agent')
+        return (
+            <>
+                <CoworkerBackdrop agentId={row.agentId} active />
+                <AgentBuddy agentId={row.agentId} mood={row.working ? 'working' : 'idle'} closesEyesAtRest size={32} animated={false} facing="right" className="shrink-0" />
+            </>
+        )
     const Icon = ROW_ICONS[row.leading]
     return (
         <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground">

@@ -9,6 +9,7 @@ import { ChevronDownIcon } from '../icons'
 import { FOREMAN_AGENT_ID } from '@rerun/contracts'
 
 import { AgentBuddy } from '../iso-grid/components/buddy/AgentBuddy'
+import { CoworkerBackdrop } from '../iso-grid/components/buddy/CoworkerBackdrop'
 import { Orb } from './Orb'
 import { ScrollFade, Switch } from '../primitives'
 import { TooltipDisabledReason } from '../primitives/tooltip'
@@ -157,8 +158,9 @@ function RoutineRow<T extends RoutineEntry>({ routine, now, agentNameOf, onOpen,
             tabIndex={0}
             onClick={open}
             onKeyDown={event => event.target === event.currentTarget && event.key === 'Enter' && open()}
-            className="group flex min-h-16 cursor-pointer items-center gap-3 px-4 py-3 outline-none transition-colors hover:bg-accent/30 focus-visible:bg-accent/30"
+            className="group relative isolate flex min-h-16 cursor-pointer items-center gap-3 px-4 py-3 outline-none transition-colors hover:bg-accent/30 focus-visible:bg-accent/30"
         >
+            <CoworkerBackdrop agentId={routine.agentId} active={routine.enabled} />
             {leading ? (
                 <span className="shrink-0">{leading}</span>
             ) : agentNameOf && (

@@ -6,6 +6,7 @@ import { cn } from '../cn'
 import { useKitTranslations } from '../locale'
 import { RefreshCwIcon } from '../icons'
 import { AgentBuddy } from '../iso-grid/components/buddy/AgentBuddy'
+import { CoworkerBackdrop } from '../iso-grid/components/buddy/CoworkerBackdrop'
 import { Button } from '../primitives/button'
 import { TooltipLabeled } from '../primitives/tooltip'
 
@@ -71,7 +72,8 @@ export function PickCard({ lit, faded = false, className, ...props }: ComponentP
 
 function SuggestionCard({ suggestion, apps, ...props }: ComponentProps<'button'> & { suggestion: AgentSuggestion; apps: (CatalogEntry | null)[]; lit: boolean; faded: boolean }) {
     return (
-        <PickCard data-pick={suggestion.id} {...props}>
+        <PickCard data-pick={suggestion.id} {...props} className="isolate">
+            <CoworkerBackdrop agentId={suggestion.id} active={props.lit} litOnHover />
             <AgentBuddy agentId={suggestion.id} size={64} className="absolute -top-6 start-2" />
             <AppCoins apps={apps} className="w-full" />
             <span className="text-[13px] leading-tight font-medium">{suggestion.name}</span>

@@ -5,7 +5,7 @@ import { promiseKey } from '@/lib/onboarding/promise-key'
 import { starterPack } from '@/lib/onboarding/starter-packs'
 import type { SectorId } from '@/lib/onboarding/sectors'
 import type { TemplateCategory } from '@rerun/contracts'
-import { AgentBuddy } from '@rerun/ui/iso-grid'
+import { AgentBuddy, CoworkerBackdrop } from '@rerun/ui/iso-grid'
 import { CoinStack } from '@rerun/ui/new-agent'
 import { AnimatePresence, motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
@@ -43,7 +43,8 @@ export function TeamPanel({ industry, sector, label, roles }: { industry: Templa
                             {team.map((card, index) => {
                                 const role = roles[card.template]
                                 return (
-                                    <motion.li key={`${sector ?? industry}-${card.template}`} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.25, delay: index * 0.06 }} className="flex items-center gap-3 rounded-lg px-2 py-2.5">
+                                    <motion.li key={`${sector ?? industry}-${card.template}`} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.25, delay: index * 0.06 }} className="relative isolate flex items-center gap-3 rounded-lg px-2 py-2.5">
+                                        <CoworkerBackdrop agentId={card.template} color={CAST[index % CAST.length].look.color} active />
                                         <AgentBuddy agentId={card.template} look={CAST[index % CAST.length].look} size={36} facing="right" className="shrink-0" />
                                         <span className="min-w-0 flex-1">
                                             <span className="block truncate text-[15px] leading-5 font-medium">{t(`promises.${promiseKey(card.promise)}`)}</span>
