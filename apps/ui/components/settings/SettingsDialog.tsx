@@ -51,9 +51,10 @@ type SettingsDialogBodyProps = {
 
 const SCOPES: SettingsScope[] = ['workspace', 'account']
 
-export function SettingsDialog({ open, onOpenChange, ...body }: SettingsDialogBodyProps & { open: boolean; onOpenChange: (open: boolean) => void }) {
+// `modal={false}` lets a lab keep its controls usable beside the open dialog.
+export function SettingsDialog({ open, onOpenChange, modal, ...body }: SettingsDialogBodyProps & { open: boolean; onOpenChange: (open: boolean) => void; modal?: boolean }) {
     return (
-        <Dialog open={open} onOpenChange={onOpenChange}>
+        <Dialog open={open} onOpenChange={onOpenChange} modal={modal}>
             {/* Focus lands on the page shown, not on the first entry of the list, which may be greyed out. */}
             <DialogContent
                 className={SETTINGS_FRAME}
