@@ -1,0 +1,54 @@
+name: Build self-host app v0.38.1
+on:
+  workflow_dispatch:
+permissions: {}
+concurrency: build-selfhost-app
+jobs:
+  publish:
+    if: github.repository == 'garyplard/rerun' && github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/garyplard/rerun-app:0.38.1
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: rerun-build/rerun
+          ref: 708603da154ebf3800b9350564b44957f1e11ec3
+          persist-credentials: false
+      - name: Build app
+        env:
+          NEXT_PUBLIC_APP_URL: ${{ vars.NEXT_PUBLIC_APP_URL }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+          NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN: ${{ vars.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN }}
+          NEXT_PUBLIC_ADMIN_EMAILS: ${{ vars.ADMIN_EMAILS }}
+          NEXT_PUBLIC_OAUTH_PROVIDERS: ${{ vars.NEXT_PUBLIC_OAUTH_PROVIDERS }}
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
+          NEXT_PUBLIC_HCAPTCHA_SITE_KEY: ${{ vars.NEXT_PUBLIC_HCAPTCHA_SITE_KEY }}
+        run: |
+          set -eu
+          : "${NEXT_PUBLIC_APP_URL:?missing app URL}" "${NEXT_PUBLIC_SUPABASE_URL:?missing Supabase URL}" "${NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:?missing publishable key}"
+          docker build --platform linux/amd64 -f apps/ui/Dockerfile \
+            --build-arg NEXT_PUBLIC_APP_URL \
+            --build-arg NEXT_PUBLIC_SUPABASE_URL \
+            --build-arg NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY \
+            --build-arg NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN \
+            --build-arg NEXT_PUBLIC_ADMIN_EMAILS \
+            --build-arg NEXT_PUBLIC_OAUTH_PROVIDERS \
+            --build-arg NEXT_PUBLIC_TURNSTILE_SITE_KEY \
+            --build-arg NEXT_PUBLIC_HCAPTCHA_SITE_KEY \
+            --label org.opencontainers.image.source=https://github.com/garyplard/rerun \
+            --label org.opencontainers.image.revision=708603da154ebf3800b9350564b44957f1e11ec3 \
+            -t "$IMAGE" .
+      - name: Publish app
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE"
+          docker image inspect --format '{{index .RepoDigests 0}}' "$IMAGE" >> "$GITHUB_STEP_SUMMARY"
