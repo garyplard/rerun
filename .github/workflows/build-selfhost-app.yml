@@ -130,3 +130,46 @@ jobs:
           printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           docker push "$IMAGE"
           docker image inspect --format '{{index .RepoDigests 0}}' "$IMAGE" >> "$GITHUB_STEP_SUMMARY"
+  promote-latest:
+    needs: [discover, mirror, publish]
+    # Run on an empty build matrix too; never promote after a failed mirror.
+    if: >-
+      ${{ !cancelled() && needs.discover.result == 'success' &&
+          needs.mirror.result == 'success' &&
+          (needs.publish.result == 'success' || needs.publish.result == 'skipped') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      packages: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ needs.discover.outputs.tag }}
+    steps:
+      - name: Promote the matched stable app and engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ $TAG =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          version=${TAG#v}
+          app=ghcr.io/garyplard/rerun-app
+          engine=ghcr.io/garyplard/rerun-engine
+          upstream=ghcr.io/rerun-build/rerun-engine
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          digest() {
+            docker buildx imagetools inspect --format '{{json .Manifest}}' "$1" |
+              jq -er '.digest | select(test("^sha256:[0-9a-f]{64}$"))'
+          }
+          tag_digest() {
+            local dst=$1 src=$2 expected=$3 current
+            current=$(digest "$dst" 2>/dev/null) || current=
+            if [[ $current != "$expected" ]]; then
+              docker buildx imagetools create --prefer-index=false --tag "$dst" "$src"
+            fi
+            [[ $(digest "$dst") == "$expected" ]]
+          }
+          app_digest=$(digest "$app:$version")
+          engine_digest=$(digest "$upstream:$version")
+          tag_digest "$engine:$version" "$upstream@$engine_digest" "$engine_digest"
+          tag_digest "$engine:latest" "$engine@$engine_digest" "$engine_digest"
+          tag_digest "$app:latest" "$app@$app_digest" "$app_digest"
+          printf 'Promoted both images to %s\n' "$version" >> "$GITHUB_STEP_SUMMARY"
