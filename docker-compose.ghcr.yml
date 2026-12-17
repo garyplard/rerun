@@ -1,10 +1,10 @@
-# Use the same published version for both images, e.g. RERUN_IMAGE_TAG=X.Y.Z.
+# Both images default to latest; set RERUN_IMAGE_TAG=X.Y.Z to pin a published version.
 # Run from the directory containing the existing .env.
 name: rerun
 
 services:
   app:
-    image: ghcr.io/garyplard/rerun-app:${RERUN_IMAGE_TAG:?Set RERUN_IMAGE_TAG to the published version}
+    image: ghcr.io/garyplard/rerun-app:${RERUN_IMAGE_TAG:-latest}
     env_file: .env
     environment:
       RERUN_ENGINE_URL: http://engine:3000
@@ -17,7 +17,7 @@ services:
     restart: unless-stopped
 
   engine:
-    image: ghcr.io/garyplard/rerun-engine:${RERUN_IMAGE_TAG:?Set RERUN_IMAGE_TAG to the published version}
+    image: ghcr.io/garyplard/rerun-engine:${RERUN_IMAGE_TAG:-latest}
     environment:
       RERUN_API_KEY: ${RERUN_ENGINE_API_KEY:?Set RERUN_ENGINE_API_KEY in .env}
       RERUN_HUB_BASE_URL: http://app:3000
