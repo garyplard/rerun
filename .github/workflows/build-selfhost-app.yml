@@ -16,6 +16,8 @@ jobs:
       packages: read
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
+      tip: ${{ steps.plan.outputs.tip }}
+      tag: ${{ steps.plan.outputs.tag }}
     steps:
       - id: plan
         name: Find unpublished stable releases
@@ -37,6 +39,14 @@ jobs:
               {version: ., parts: (split(".") | map(tonumber))} | select(.parts >= [0,38,1]) |
               select(.version as $v | $published | index($v) == null)] |
             unique_by(.parts) | .[:32][] | .version' > missing
+          # Select the mirror target independently of GHCR (including when no build is missing).
+          tag=$(jq -er '[.[][] | select(.draft == false and .prerelease == false) | .tag_name |
+            select(test("^v[0-9]+\\.[0-9]+\\.[0-9]+$")) |
+            {tag: ., parts: (ltrimstr("v") | split(".") | map(tonumber))} |
+            select(.parts >= [0,38,1])] | max_by(.parts).tag // empty' releases.json)
+          tip=$(awk -v ref="refs/tags/$tag" '$2==ref {a=$1} $2==ref"^{}" {b=$1} END {print b ? b : a}' refs)
+          [[ $tip =~ ^[0-9a-f]{40}$ ]]
+          printf 'tip=%s\ntag=%s\n' "$tip" "$tag" >> "$GITHUB_OUTPUT"
           matrix='[]'
           while read -r version; do
             ref="refs/tags/v$version"
@@ -45,8 +55,33 @@ jobs:
             matrix=$(jq -c --arg version "$version" --arg sha "$sha" '. + [{version:$version,sha:$sha}]' <<<"$matrix")
           done < missing
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
-  publish:
+  mirror:
     needs: discover
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          fetch-tags: false
+      - name: Fast-forward only the stable branch
+        env:
+          TIP: ${{ needs.discover.outputs.tip }}
+          TAG: ${{ needs.discover.outputs.tag }}
+          MATRIX: ${{ needs.discover.outputs.matrix }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags https://github.com/rerun-build/rerun.git "refs/tags/$TAG"
+          test "$(git rev-parse 'FETCH_HEAD^{commit}')" = "$TIP"
+          for sha in $(jq -r '.[].sha' <<< "$MATRIX"); do
+            git merge-base --is-ancestor "$sha" "$TIP"
+          done
+          # No force, no tag push, no checkout or execution of upstream code here.
+          git -c push.followTags=false push origin "$TIP:refs/heads/stable"
+          test "$(git ls-remote origin refs/heads/stable | cut -f1)" = "$TIP"
+  publish:
+    needs: [discover, mirror]
     if: needs.discover.outputs.matrix != '[]'
     strategy:
       fail-fast: false
@@ -64,7 +99,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          repository: rerun-build/rerun
+          repository: garyplard/rerun
           ref: ${{ matrix.release.sha }}
           persist-credentials: false
       - name: Build app
