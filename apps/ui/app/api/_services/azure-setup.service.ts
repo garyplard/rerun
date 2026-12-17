@@ -1,7 +1,7 @@
 import 'server-only'
 import { randomBytes } from 'node:crypto'
-import { azureFormatOf, type AzureConfig } from '@rerun/contracts'
-import { createAiConnection } from '@/app/api/_services/ai-connection.service'
+import { azureFormatOf, isSameAzureResource, type AzureConfig } from '@rerun/contracts'
+import { createAiConnection, listAiConnections, updateAiConnection, updateAiConnectionKeys } from '@/app/api/_services/ai-connection.service'
 import { ArmError, createAccount, ensureProviderRegistered, ensureResourceGroup, getAccount, listAiServicesAccounts, listCatalog, listDeployments, listKeys, listSubscriptions, listUsages, putDeployment, type ArmDeployment, type AzureAccount, type AzureSubscription, type ModelProviderData } from '@/lib/azure/arm'
 import { AZURE_RECOMMENDED_MODEL, azureOffer, isAzureChatModel, type AzureOfferModel } from '@/lib/azure/offer'
 import { AppError } from '@/lib/i18n/action-error'
@@ -105,6 +105,14 @@ export async function azureFinish(workspaceId: number, token: string, request: A
     if (!ready.length) throw new AppError('azureNoDeployment')
     const [key, account] = await Promise.all([listKeys(token, request.subscriptionId, request.resourceGroup, request.account), getAccount(token, request.subscriptionId, request.resourceGroup, request.account)])
     const models = ready.map(deployment => deployment.name).sort((a, b) => Number(b === AZURE_RECOMMENDED_MODEL) - Number(a === AZURE_RECOMMENDED_MODEL))
-    const connection = await createAiConnection(workspaceId, { name: request.name, provider: 'azure', baseUrl: account.endpoint, models, extraModels: [], azure: connectionConfigOf(ready, request), keys: { AZURE_API_KEY: key } }, { signedIn: true })
+    const azure = connectionConfigOf(ready, request)
+    const existing = (await listAiConnections(workspaceId)).connections.find(connection => connection.provider === 'azure' && !!connection.baseUrl && isSameAzureResource(connection.baseUrl, account.endpoint))
+    if (existing) {
+        // Signing in again on a resource already connected is how a model deployed since is added: the
+        // connection takes the resource's deployments of today and its key of today, under its own name.
+        await updateAiConnectionKeys(workspaceId, existing.id, { set: { AZURE_API_KEY: key } }, { signedIn: true })
+        return { status: 'connected', connection: await updateAiConnection(workspaceId, existing.id, { models, azure }) }
+    }
+    const connection = await createAiConnection(workspaceId, { name: request.name, provider: 'azure', baseUrl: account.endpoint, models, extraModels: [], azure, keys: { AZURE_API_KEY: key } }, { signedIn: true })
     return { status: 'connected', connection }
 }

@@ -1,5 +1,6 @@
-import { AZURE_DEPLOYMENT_MISSING, AZURE_KEY_REFUSED, AZURE_PROBE_REFUSED, CONNECTION_TOKEN_KEY, azureAnthropicHost, trimBaseUrl, type AzureConfig, type AzureDeployment, type CreateConnectionInput, type UpdateConnectionInput } from '@rerun/contracts'
+import { AZURE_DEPLOYMENT_MISSING, AZURE_KEY_REFUSED, AZURE_PROBE_REFUSED, AZURE_RESOURCE_TAKEN, CONNECTION_TOKEN_KEY, azureAnthropicHost, isSameAzureResource, trimBaseUrl, type AzureConfig, type AzureDeployment, type CreateConnectionInput, type UpdateConnectionInput } from '@rerun/contracts'
 import type { LoadedConnection } from './types.js'
+import { listConnections } from './registry.js'
 import { badRequest } from '../lib/errors.js'
 import { refusalMessageOf } from '../lib/refusal-body.js'
 
@@ -89,11 +90,25 @@ async function withProbed(azure: AzureConfig | undefined, models: string[], base
     return { ...azure, deployments, unavailable: (azure?.unavailable ?? []).filter(entry => !served.has(entry.model)) }
 }
 
+async function assertAzureResourceFree(baseUrl: string): Promise<void> {
+    const taken = (await listConnections()).find(connection => connection.config.provider === 'azure' && sameResource(connection.config.baseUrl ?? '', baseUrl))
+    if (taken) throw badRequest(`${AZURE_RESOURCE_TAKEN} (${taken.config.name})`)
+}
+
+function sameResource(a: string, b: string): boolean {
+    try {
+        return isSameAzureResource(a, b)
+    } catch {
+        return false
+    }
+}
+
 // The deployments of a new Azure connection the hub did not describe (typed by hand): each is
 // asked what it is, in parallel, before the connection is written. One that is missing, or a key
 // Azure turns away, refuses the whole connection with Azure's reason.
 export async function withProbedAzureDeployments(input: CreateConnectionInput, fetcher: typeof fetch = fetch): Promise<CreateConnectionInput> {
     if (input.provider !== 'azure') return input
+    await assertAzureResourceFree(input.baseUrl ?? '')
     const azure = await withProbed(input.azure, input.models, input.baseUrl ?? '', input.keys[CONNECTION_TOKEN_KEY.azure] ?? '', fetcher)
     return azure === input.azure ? input : { ...input, azure }
 }

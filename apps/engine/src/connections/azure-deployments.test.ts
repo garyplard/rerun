@@ -1,6 +1,9 @@
 import { describe, expect, it, vi } from 'vitest'
 import { connectionConfigSchema, createConnectionSchema } from '@rerun/contracts'
 import { probeAzureDeployment, withProbedAzureDeployments, withProbedAzurePatch } from './azure-deployments.js'
+import { listConnections } from './registry.js'
+
+vi.mock('./registry.js', () => ({ listConnections: vi.fn(async () => []) }))
 
 const HOST = 'https://acme-foundry.services.ai.azure.com'
 
@@ -73,6 +76,21 @@ describe('a new Azure connection', () => {
         const fetcher = fetcherOf(answers.notClaude, () => answers.chat('gpt-5.4-mini-2026-03-17'))
         const probed = await withProbedAzureDeployments(input(), fetcher)
         expect(Object.keys(probed.azure?.deployments ?? {})).toEqual(['gpt-5.4-mini', 'grok-4.6'])
+    })
+
+    it('refuses a resource already connected, under any of its hosts, before asking Azure anything', async () => {
+        const config = connectionConfigSchema.parse({ name: 'Azure prod', provider: 'azure', baseUrl: 'https://acme-foundry.openai.azure.com', models: ['gpt-5.4-mini'], createdAt: '2026-12-17T00:00:00.000Z' })
+        vi.mocked(listConnections).mockResolvedValueOnce([{ id: 'az', config, env: {} }])
+        const fetcher = fetcherOf(answers.claude)
+        await expect(withProbedAzureDeployments(input(), fetcher)).rejects.toThrow('This Azure resource is already connected here (Azure prod)')
+        expect(fetcher).not.toHaveBeenCalled()
+    })
+
+    it('takes another resource of the same subscription', async () => {
+        const config = connectionConfigSchema.parse({ name: 'Azure prod', provider: 'azure', baseUrl: 'https://other-foundry.services.ai.azure.com', models: ['gpt-5.4-mini'], createdAt: '2026-12-17T00:00:00.000Z' })
+        vi.mocked(listConnections).mockResolvedValueOnce([{ id: 'az', config, env: {} }])
+        const described = input({ deployments: { 'gpt-5.4-mini': { format: 'openai' }, 'grok-4.6': { format: 'chat' } } })
+        expect(await withProbedAzureDeployments(described, fetcherOf(answers.claude))).toBe(described)
     })
 
     it('asks nothing of the deployments the hub created and described', async () => {

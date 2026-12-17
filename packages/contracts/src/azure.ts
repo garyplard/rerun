@@ -73,6 +73,11 @@ export function azureAnthropicHost(endpoint: string): string {
     return resource ? `https://${resource}.services.ai.azure.com` : endpoint.replace(/\/+$/, '')
 }
 
+// Whichever of its hosts each address names (`.openai.azure.com`, `.services.ai.azure.com`).
+export function isSameAzureResource(a: string, b: string): boolean {
+    return azureAnthropicHost(a) === azureAnthropicHost(b)
+}
+
 // The format a deployment is spoken to in, from the `format` Azure gives its model.
 export function azureFormatOf(modelFormat: string | null | undefined): AzureDeploymentFormat {
     if (modelFormat === 'OpenAI') return 'openai'

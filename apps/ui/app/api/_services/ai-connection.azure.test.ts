@@ -72,6 +72,8 @@ describe('an Azure resource added by hand', () => {
         await expect(create('https://acme.services.ai.azure.com')).rejects.toMatchObject({ code: 'azureDeploymentMissing', params: { deployment: 'gpt-9' } })
         engine.createConnection.mockRejectedValueOnce(probeRefused('Azure could not tell what this deployment is `prod-claude`: Data retention required'))
         await expect(create('https://acme.services.ai.azure.com')).rejects.toMatchObject({ code: 'azureSetupFailed', params: { reason: 'Data retention required' } })
+        engine.createConnection.mockRejectedValueOnce(probeRefused('This Azure resource is already connected here (Azure (prod))'))
+        await expect(create('https://acme.openai.azure.com')).rejects.toMatchObject({ code: 'azureResourceTaken', params: { name: 'Azure (prod)' } })
     })
 
     it('says so for a deployment added later too', async () => {
