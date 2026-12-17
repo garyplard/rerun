@@ -338,6 +338,9 @@ export interface AnalyticsEventMap {
     workspace_preview_foreman_opened: Record<string, never>
     workspace_preview_foreman_asked: { prompt: string }
     workspace_preview_foreman_tab: { tab: 'assistant' | 'routines' }
+    // A question of a landing FAQ opened. `category` is the id of its tab (`general` on a page without
+    // tabs), `question` its English text on the home and the white label page, as shown on the others.
+    faq_item_expanded: { question: string; category: string }
 
     // The nudge to a tab left in the background. `tab_nudge_shown` only fires once the title is
     // actually alternating, never on mount: it is the denominator, and the gap with
