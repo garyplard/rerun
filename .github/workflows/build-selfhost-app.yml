@@ -1,0 +1,102 @@
+name: Build stable self-host apps
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 * * * *'
+permissions: {}
+concurrency:
+  group: build-selfhost-app
+  cancel-in-progress: false
+jobs:
+  discover:
+    if: github.repository == 'garyplard/rerun' && github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: read
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - id: plan
+        name: Find unpublished stable releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api --paginate --slurp 'repos/rerun-build/rerun/releases?per_page=100' > releases.json
+          if ! gh api --paginate --slurp '/users/garyplard/packages/container/rerun-app/versions?per_page=100' > versions.json 2>package-error; then
+            grep -Fq '(HTTP 404)' package-error || { cat package-error >&2; exit 1; }
+            echo '[]' > versions.json
+          fi
+          git ls-remote --tags https://github.com/rerun-build/rerun.git > refs
+          jq -rn --slurpfile releases releases.json --slurpfile versions versions.json '
+            ([$versions[][][] | .metadata.container.tags[]?] | unique) as $published |
+            [$releases[][][] | select(.draft == false and .prerelease == false) | .tag_name |
+              select(test("^v[0-9]+\\.[0-9]+\\.[0-9]+$")) | ltrimstr("v") |
+              {version: ., parts: (split(".") | map(tonumber))} | select(.parts >= [0,38,1]) |
+              select(.version as $v | $published | index($v) == null)] |
+            unique_by(.parts) | .[:32][] | .version' > missing
+          matrix='[]'
+          while read -r version; do
+            ref="refs/tags/v$version"
+            sha=$(awk -v ref="$ref" '$2==ref {a=$1} $2==ref"^{}" {b=$1} END {print b ? b : a}' refs)
+            [[ $sha =~ ^[0-9a-f]{40}$ ]]
+            matrix=$(jq -c --arg version "$version" --arg sha "$sha" '. + [{version:$version,sha:$sha}]' <<<"$matrix")
+          done < missing
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+  publish:
+    needs: discover
+    if: needs.discover.outputs.matrix != '[]'
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        release: ${{ fromJSON(needs.discover.outputs.matrix) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/garyplard/rerun-app:${{ matrix.release.version }}
+      SOURCE_SHA: ${{ matrix.release.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: rerun-build/rerun
+          ref: ${{ matrix.release.sha }}
+          persist-credentials: false
+      - name: Build app
+        env:
+          NEXT_PUBLIC_APP_URL: ${{ vars.NEXT_PUBLIC_APP_URL }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+          NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN: ${{ vars.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN }}
+          NEXT_PUBLIC_ADMIN_EMAILS: ${{ vars.ADMIN_EMAILS }}
+          NEXT_PUBLIC_OAUTH_PROVIDERS: ${{ vars.NEXT_PUBLIC_OAUTH_PROVIDERS }}
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
+          NEXT_PUBLIC_HCAPTCHA_SITE_KEY: ${{ vars.NEXT_PUBLIC_HCAPTCHA_SITE_KEY }}
+        run: |
+          set -eu
+          : "${NEXT_PUBLIC_APP_URL:?missing app URL}" "${NEXT_PUBLIC_SUPABASE_URL:?missing Supabase URL}" "${NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:?missing publishable key}"
+          docker build --platform linux/amd64 -f apps/ui/Dockerfile \
+            --build-arg NEXT_PUBLIC_APP_URL \
+            --build-arg NEXT_PUBLIC_SUPABASE_URL \
+            --build-arg NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY \
+            --build-arg NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN \
+            --build-arg NEXT_PUBLIC_ADMIN_EMAILS \
+            --build-arg NEXT_PUBLIC_OAUTH_PROVIDERS \
+            --build-arg NEXT_PUBLIC_TURNSTILE_SITE_KEY \
+            --build-arg NEXT_PUBLIC_HCAPTCHA_SITE_KEY \
+            --label org.opencontainers.image.source=https://github.com/garyplard/rerun \
+            --label org.opencontainers.image.revision="$SOURCE_SHA" \
+            -t "$IMAGE" .
+      - name: Publish app
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE"
+          docker image inspect --format '{{index .RepoDigests 0}}' "$IMAGE" >> "$GITHUB_STEP_SUMMARY"
