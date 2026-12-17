@@ -36,7 +36,7 @@ def main():
     first = not STATE.exists()
     state = {"base": BASE, "managed": []} if first else json.loads(STATE.read_text())
     managed = set(state["managed"])
-    git("fetch", "--no-tags", UPSTREAM,
+    git("fetch", "--prune", "--no-tags", UPSTREAM,
         "+refs/heads/*:refs/mirror-src/heads/*", "+refs/tags/*:refs/mirror-src/tags/*")
     upstream = {ref.replace("refs/mirror-src/", "refs/", 1): oid for oid, ref in
                 (line.split() for line in git("for-each-ref", "--format=%(objectname) %(refname)",
