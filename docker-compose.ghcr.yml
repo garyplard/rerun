@@ -1,0 +1,46 @@
+# Use the same published version for both images, e.g. RERUN_IMAGE_TAG=X.Y.Z.
+# Run from the directory containing the existing .env.
+name: rerun
+
+services:
+  app:
+    image: ghcr.io/garyplard/rerun-app:${RERUN_IMAGE_TAG:?Set RERUN_IMAGE_TAG to the published version}
+    env_file: .env
+    environment:
+      RERUN_ENGINE_URL: http://engine:3000
+      RERUN_ENGINE_API_KEY: ${RERUN_ENGINE_API_KEY:?Set RERUN_ENGINE_API_KEY in .env}
+      RERUN_ENGINE_BROWSER_URL: ${RERUN_ENGINE_BROWSER_URL:-http://localhost:3001}
+    ports:
+      - "${RERUN_APP_PORT:-127.0.0.1:3000}:3000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  engine:
+    image: ghcr.io/garyplard/rerun-engine:${RERUN_IMAGE_TAG:?Set RERUN_IMAGE_TAG to the published version}
+    environment:
+      RERUN_API_KEY: ${RERUN_ENGINE_API_KEY:?Set RERUN_ENGINE_API_KEY in .env}
+      RERUN_HUB_BASE_URL: http://app:3000
+      RERUN_LOG_LEVEL: ${RERUN_LOG_LEVEL:-info}
+    ports:
+      - "${RERUN_ENGINE_PORT:-127.0.0.1:3001}:3000"
+    volumes:
+      - engine-data:/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    shm_size: 2gb
+    init: true
+    restart: unless-stopped
+
+  supabase-bridge:
+    image: alpine/socat:1.8.0.3
+    profiles: ["local-supabase"]
+    network_mode: "service:app"
+    depends_on: [app]
+    command: TCP-LISTEN:54421,fork,reuseaddr TCP:host.docker.internal:54421
+    restart: unless-stopped
+
+volumes:
+  engine-data:
+    external: true
+    name: rerun_engine-data
