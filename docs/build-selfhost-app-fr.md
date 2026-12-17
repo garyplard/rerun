@@ -7,3 +7,9 @@ Ces valeurs sont intégrées à l’image. Ne jamais importer le .env de product
 Une fois actif sur dev, le workflow vérifie à la minute 17 de chaque heure les releases stables vX.Y.Z du dépôt officiel, depuis v0.38.1 incluse. Le premier passage rattrape les versions déjà sorties. Brouillons, préreleases et versions déjà publiées sont ignorés. Jusqu’à 32 versions manquantes par passage ; un échec est retenté au passage suivant. Le lancement manuel effectue le même contrôle.
 
 Chaque image linux/amd64 est construite au commit exact du tag et publiée sous ghcr.io/garyplard/rerun-app:X.Y.Z. Vérifier la visibilité et les droits du package ; utiliser le digest du résumé et le moteur officiel de même version. Aucune migration ni aucun déploiement. GitHub peut suspendre le planning après 60 jours sans activité sur le dépôt public.
+
+## Branche miroir
+
+Le workflow reste sur dev. À chaque passage, indépendamment des images déjà publiées, il crée ou avance stable au commit exact de la version stable la plus élevée. Il ne fusionne pas dev, ne pousse pas de tags et ne force jamais un push. Une divergence ou un refus de GitHub bloque la publication. Réserver stable au miroir ; les personnalisations restent sur dev.
+
+Chaque image manquante est construite depuis le fork au SHA de sa release, vérifié dans l’historique de stable. Les anciennes versions gardent ainsi leur propre source et ne sont pas construites à partir de la pointe actuelle. Seul le job miroir dispose de contents: write ; aucun accès au VPS.
