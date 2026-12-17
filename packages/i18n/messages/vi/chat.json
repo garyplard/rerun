@@ -741,6 +741,26 @@
         "answered": "Đã trả lời",
         "viewReport": "Xem báo cáo"
     },
+    "meeting": {
+        "event": {
+            "joined": "Đã tham gia",
+            "waiting": "Đang chờ được cho vào",
+            "admitted": "Đã được cho vào",
+            "posted": "Đã viết trong chat cuộc gọi",
+            "left": "Đã rời đi",
+            "recapSent": "Đã gửi bản tóm tắt",
+            "failed": "Không tham gia được"
+        },
+        "failure": {
+            "invalidLink": "Liên kết này không mở được cuộc gọi",
+            "denied": "Người tổ chức không cho vào",
+            "removed": "Đã bị xóa khỏi cuộc gọi"
+        },
+        "open": "Mở cuộc gọi",
+        "leave": "Rời đi",
+        "retry": "Thử lại",
+        "actions": "{count, plural, =0 {Không có hành động} other {# hành động}}"
+    },
     "featureRequest": {
         "kinds": {
             "feature": "Tính năng",

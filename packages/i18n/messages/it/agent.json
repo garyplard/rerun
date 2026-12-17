@@ -404,6 +404,11 @@
                 "blurb": "Lavora sui PC collegati dalle persone",
                 "help": "Permette al coworker di eseguire comandi, leggere e scrivere file e avviare lavori lunghi sui computer che le persone hanno collegato al workspace dall'app desktop di {brand}, indicati con #. Ogni comando e ogni cartella fuori da quelle consentite aspetta il sì della persona in chat, a meno che il proprietario del computer non abbia deciso diversamente."
             },
+            "meetings": {
+                "label": "Chiamate",
+                "blurb": "Google Meet, Zoom e Teams",
+                "help": "Permette al coworker di partecipare a una videochiamata come partecipante, con il suo nome e il suo volto, da un link o da un invito del calendario. Risponde nella chat della chiamata quando qualcuno gli parla, poi scrive il riepilogo e le azioni concordate, e fa il follow-up che hai chiesto."
+            },
             "paidData": {
                 "label": "Lead, dati e media",
                 "blurb": "Pagati con i tuoi crediti {brand}",

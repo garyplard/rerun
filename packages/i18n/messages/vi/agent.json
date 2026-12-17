@@ -404,6 +404,11 @@
                 "blurb": "Làm việc trên các máy tính mọi người đã liên kết",
                 "help": "Cho phép coworker chạy lệnh, đọc và ghi tệp và bắt đầu các tác vụ dài trên những máy tính mà mọi người đã liên kết với workspace từ ứng dụng desktop {brand}, được gọi bằng #. Mỗi lệnh và mỗi thư mục nằm ngoài danh sách cho phép đều chờ người trong chat đồng ý, trừ khi chủ máy đã quy định khác."
             },
+            "meetings": {
+                "label": "Tham gia cuộc gọi",
+                "blurb": "Google Meet, Zoom và Teams",
+                "help": "Cho phép coworker tham gia cuộc gọi video với tư cách người tham dự, dưới tên và gương mặt riêng, từ một liên kết hoặc lời mời lịch. Coworker trả lời trong chat của cuộc gọi khi có người nói với nó, sau đó viết bản tóm tắt cùng các hành động đã thống nhất và thực hiện phần theo dõi bạn yêu cầu."
+            },
             "paidData": {
                 "label": "Lead, dữ liệu và media",
                 "blurb": "Trả bằng credit {brand} của bạn",

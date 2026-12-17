@@ -97,6 +97,7 @@
         "rerun_hub_publish_file": "Datei veröffentlichen",
         "rerun_hub_unpublish_file": "Veröffentlichung aufheben",
         "rerun_hub_list_published": "Veröffentlichte Dateien auflisten",
+        "rerun_hub_show_published": "Veröffentlichte Seite anzeigen",
         "task_complete": "Aufgabe erledigt",
         "list_spaces": "Boxes auflisten",
         "list_agents": "Coworker auflisten",
@@ -189,13 +190,16 @@
         "request_computer_access": "Um Nutzung von #{computer} gebeten",
         "request_computer_link": "Um Verknüpfung deines Computers gebeten",
         "remote_job": "Job auf #{computer} geprüft",
+        "join_meeting": "Einem Anruf beigetreten",
+        "meeting_chat_send": "Im Anruf-Chat geschrieben",
+        "leave_meeting": "Den Anruf verlassen",
+        "meeting_recap": "Anruf-Fazit geschrieben",
         "remote_file_list": "Dateien auf #{computer} aufgelistet",
         "remote_file_read": "Datei auf #{computer} gelesen",
         "remote_file_write": "Datei auf #{computer} geschrieben",
         "remote_transfer": "Datei mit #{computer} kopiert",
         "remote_screen": "{action, select, look {#{computer} angesehen} click {Auf #{computer} geklickt} double_click {Auf #{computer} geklickt} right_click {Auf #{computer} geklickt} type {Auf #{computer} getippt} key {Tasten auf #{computer} gedrückt} scroll {Auf #{computer} gescrollt} done {Bildschirm von #{computer} zurückgegeben} other {Bildschirm von #{computer} genutzt}}",
-        "request_feature": "Hat eine Anfrage für das {brand}-Team verfasst",
-        "rerun_hub_show_published": "Veröffentlichte Seite anzeigen"
+        "request_feature": "Hat eine Anfrage für das {brand}-Team verfasst"
     },
     "activities": {
         "shell_exec": "Führt einen Befehl aus",

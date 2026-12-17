@@ -741,6 +741,26 @@
         "answered": "ردّ",
         "viewReport": "عرض التقرير"
     },
+    "meeting": {
+        "event": {
+            "joined": "انضم",
+            "waiting": "بانتظار السماح له بالدخول",
+            "admitted": "سُمح له بالدخول",
+            "posted": "كتب في دردشة المكالمة",
+            "left": "غادر",
+            "recapSent": "أُرسل الملخص",
+            "failed": "تعذر الانضمام"
+        },
+        "failure": {
+            "invalidLink": "هذا الرابط لا يفتح مكالمة",
+            "denied": "لم يسمح المضيف بدخوله",
+            "removed": "أُزيل من المكالمة"
+        },
+        "open": "افتح المكالمة",
+        "leave": "غادر",
+        "retry": "أعد المحاولة",
+        "actions": "{count, plural, =0 {لا إجراء} one {إجراء} two {إجراءان} few {# إجراءات} other {# إجراء}}"
+    },
     "featureRequest": {
         "kinds": {
             "feature": "ميزة",

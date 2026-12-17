@@ -741,6 +741,26 @@
         "answered": "Hat geantwortet",
         "viewReport": "Bericht ansehen"
     },
+    "meeting": {
+        "event": {
+            "joined": "Beigetreten",
+            "waiting": "Wartet auf Zulassung",
+            "admitted": "Zugelassen",
+            "posted": "Im Anruf-Chat geschrieben",
+            "left": "Verlassen",
+            "recapSent": "Zusammenfassung gesendet",
+            "failed": "Beitritt fehlgeschlagen"
+        },
+        "failure": {
+            "invalidLink": "Dieser Link öffnet keinen Anruf",
+            "denied": "Der Host hat ihn nicht zugelassen",
+            "removed": "Aus dem Anruf entfernt"
+        },
+        "open": "Anruf öffnen",
+        "leave": "Verlassen",
+        "retry": "Erneut versuchen",
+        "actions": "{count, plural, =0 {Keine Aktionen} one {# Aktion} other {# Aktionen}}"
+    },
     "featureRequest": {
         "kinds": {
             "feature": "Funktion",

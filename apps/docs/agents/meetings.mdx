@@ -1,0 +1,45 @@
+---
+title: "Meetings"
+description: "Send a coworker into a Google Meet, Zoom or Teams call: it sits in as a participant, answers in the call chat, then writes the summary."
+---
+
+A coworker, or the [Chief of Staff](/chief-of-staff), can join a video call as a participant, under its own name and face. It listens, answers in the call chat when it can help, and once the call is over it writes the summary and does the follow-up you asked for.
+
+It joins Google Meet, Zoom and Microsoft Teams calls.
+
+## Send it into a call
+
+Give it the link of the call in the chat: "Join https://meet.google.com/abc-defg-hij and take notes". It joins at once.
+
+For a call later on, give it the time, or invite its [email address](/agents/email) to the event: it reads the invitation and joins at the start of the call on its own. A coworker that reads your calendar through Google Calendar or Outlook can do the same from an event there.
+
+The chat shows a card for the call. It follows the call live: waiting to be let in, let in, each message it wrote in the call chat, when it left and when it sent the summary. Two buttons on the card open the call and take the coworker out of it.
+
+## In the call
+
+The coworker enters like a guest, so the host of the call usually lets it in from the waiting room. While it waits, it tells you once.
+
+It follows the call through its captions. When someone says its first name or writes in the call chat, it reads the last lines of the call and answers in the call chat when it can help: a figure, a file, a fact it finds with its tools. It never speaks out loud.
+
+Everything said and written in the call is kept in its files, under `meetings/`, one file per call.
+
+## After the call
+
+When the call ends, the coworker writes a short summary and the actions agreed, shown on the card. Then it does what you asked when you sent it: mail the summary to the attendees, create the tasks, update a file. It ends with a few lines in the chat.
+
+## When it cannot join
+
+The card says why, and the coworker tells you in the chat:
+
+- **This link doesn't open a call**: the link is not a Google Meet, Zoom or Teams call, or the call does not exist.
+- **The host didn't let it in**: the host refused it, or left it in the waiting room for 15 minutes.
+- **Removed from the call**: someone took it out of the call.
+
+**Try again** on the card sends it back into the same call.
+
+## Limits
+
+- One call at a time per coworker.
+- It leaves a call after 2 hours, and 2 minutes after everyone else left.
+- It reads the captions of the call, in the language the call is held in: a call without captions gives it nothing to listen to.
+- Self-hosted, calls need an [Attendee](https://github.com/attendee-labs/attendee) server of your own: see [Configuration](/self-host/configuration#optional-services).

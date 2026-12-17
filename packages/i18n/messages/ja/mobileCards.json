@@ -21,6 +21,27 @@
         "installed": "{name}をインストールしました",
         "availableNextTurn": "次のターンから使用できます：{tools}"
     },
+    "meeting": {
+        "event": {
+            "joined": "参加しました",
+            "waiting": "入室待ち",
+            "admitted": "入室を許可されました",
+            "posted": "通話のチャットに投稿しました",
+            "left": "退出しました",
+            "recapSent": "要約を送信しました",
+            "failed": "参加できませんでした"
+        },
+        "failure": {
+            "invalidLink": "このリンクでは通話を開けません",
+            "denied": "ホストが入室を許可しませんでした",
+            "removed": "通話から削除されました"
+        },
+        "open": "通話を開く",
+        "leave": "退出",
+        "retry": "再試行",
+        "actions": "{count, plural, =0 {アクションなし} other {#件のアクション}}",
+        "actionFailed": "通話に接続できませんでした"
+    },
     "event": {
         "notification": "通知を送信しました",
         "setUp": "{name}の設定が完了しました",
@@ -97,6 +118,7 @@
         "copy": "リンクをコピー",
         "copied": "コピーしました",
         "open": "開く",
+        "reload": "再読み込み",
         "updateFailed": "リンクを更新できませんでした",
         "fallbackCoworker": "あなたのコワーカー",
         "fallbackWorkspace": "ワークスペース",
@@ -105,8 +127,7 @@
             "workspace": "{workspace}のメンバー",
             "password": "パスワードを知っている全員",
             "invited": "招待した人のみ"
-        },
-        "reload": "再読み込み"
+        }
     },
     "routineOffer": {
         "title": "{name}が最初の作業を完了しました",

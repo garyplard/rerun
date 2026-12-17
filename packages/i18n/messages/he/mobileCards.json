@@ -21,6 +21,27 @@
         "installed": "{name} הותקן",
         "availableNextTurn": "זמין בתור הבא: {tools}"
     },
+    "meeting": {
+        "event": {
+            "joined": "הצטרף",
+            "waiting": "ממתין לאישור כניסה",
+            "admitted": "אושר",
+            "posted": "כתב בצ'אט של השיחה",
+            "left": "עזב",
+            "recapSent": "הסיכום נשלח",
+            "failed": "ההצטרפות נכשלה"
+        },
+        "failure": {
+            "invalidLink": "הקישור הזה לא פותח שיחה",
+            "denied": "המארח לא אישר את כניסתו",
+            "removed": "הוסר מהשיחה"
+        },
+        "open": "לפתוח את השיחה",
+        "leave": "לעזוב",
+        "retry": "לנסות שוב",
+        "actions": "{count, plural, =0 {אין פעולות} one {פעולה #} two {# פעולות} other {# פעולות}}",
+        "actionFailed": "אין גישה לשיחה"
+    },
     "event": {
         "notification": "שלח לך התראה",
         "setUp": "{name} מוגדר",
@@ -97,6 +118,7 @@
         "copy": "להעתיק קישור",
         "copied": "הועתק",
         "open": "לפתוח",
+        "reload": "טעינה מחדש",
         "updateFailed": "לא ניתן לעדכן את הקישור",
         "fallbackCoworker": "העמית שלך",
         "fallbackWorkspace": "סביבת העבודה",
@@ -105,8 +127,7 @@
             "workspace": "חברי {workspace}",
             "password": "כל מי שיש לו את הסיסמה",
             "invited": "רק אנשים שהזמנת"
-        },
-        "reload": "טעינה מחדש"
+        }
     },
     "routineOffer": {
         "title": "{name} סיים/ה את המשימה הראשונה",

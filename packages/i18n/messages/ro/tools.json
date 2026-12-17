@@ -97,6 +97,7 @@
         "rerun_hub_publish_file": "Publicare fișier",
         "rerun_hub_unpublish_file": "Retragere fișier publicat",
         "rerun_hub_list_published": "Listare fișiere publicate",
+        "rerun_hub_show_published": "Afișează pagina publicată",
         "task_complete": "Sarcină finalizată",
         "list_spaces": "Listare Boxes",
         "list_agents": "Listare coworkeri",
@@ -189,13 +190,16 @@
         "request_computer_access": "A cerut să folosească #{computer}",
         "request_computer_link": "A cerut să vă conectați computerul",
         "remote_job": "A verificat o sarcină pe #{computer}",
+        "join_meeting": "S-a alăturat unui apel",
+        "meeting_chat_send": "A scris în chatul apelului",
+        "leave_meeting": "A părăsit apelul",
+        "meeting_recap": "A scris rezumatul apelului",
         "remote_file_list": "A listat fișierele de pe #{computer}",
         "remote_file_read": "A citit un fișier de pe #{computer}",
         "remote_file_write": "A scris un fișier pe #{computer}",
         "remote_transfer": "A copiat un fișier cu #{computer}",
         "remote_screen": "{action, select, look {S-a uitat la #{computer}} click {A făcut clic pe #{computer}} double_click {A făcut clic pe #{computer}} right_click {A făcut clic pe #{computer}} type {A scris pe #{computer}} key {A apăsat taste pe #{computer}} scroll {A derulat pe #{computer}} done {A returnat ecranul de pe #{computer}} other {A folosit ecranul de pe #{computer}}}",
-        "request_feature": "A redactat o cerere pentru echipa {brand}",
-        "rerun_hub_show_published": "Afișează pagina publicată"
+        "request_feature": "A redactat o cerere pentru echipa {brand}"
     },
     "activities": {
         "shell_exec": "Rulează o comandă",

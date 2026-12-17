@@ -13,6 +13,7 @@ export const HUB_ROUTES = {
     paidData: '/api/paid-data',
     paidDataEstimate: '/api/paid-data/estimate',
     paidDataTask: '/api/paid-data/task',
+    meetings: '/api/meetings',
     search: '/api/search',
     fetch: '/api/fetch',
     screen: '/api/screen',

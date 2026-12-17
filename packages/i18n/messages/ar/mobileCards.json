@@ -21,6 +21,27 @@
         "installed": "تم تثبيت {name}",
         "availableNextTurn": "متاح في الدور التالي: {tools}"
     },
+    "meeting": {
+        "event": {
+            "joined": "انضم",
+            "waiting": "بانتظار السماح له بالدخول",
+            "admitted": "سُمح له بالدخول",
+            "posted": "كتب في دردشة المكالمة",
+            "left": "غادر",
+            "recapSent": "أُرسل الملخص",
+            "failed": "تعذر الانضمام"
+        },
+        "failure": {
+            "invalidLink": "هذا الرابط لا يفتح مكالمة",
+            "denied": "لم يسمح المضيف بدخوله",
+            "removed": "أُزيل من المكالمة"
+        },
+        "open": "افتح المكالمة",
+        "leave": "غادر",
+        "retry": "أعد المحاولة",
+        "actions": "{count, plural, =0 {لا إجراء} one {إجراء} two {إجراءان} few {# إجراءات} other {# إجراء}}",
+        "actionFailed": "تعذر الوصول إلى المكالمة"
+    },
     "event": {
         "notification": "أرسل إليك إشعارًا",
         "setUp": "تم إعداد {name}",
@@ -97,6 +118,7 @@
         "copy": "نسخ الرابط",
         "copied": "تم النسخ",
         "open": "فتح",
+        "reload": "إعادة التحميل",
         "updateFailed": "تعذّر تحديث الرابط",
         "fallbackCoworker": "زميلك",
         "fallbackWorkspace": "مساحة العمل",
@@ -105,8 +127,7 @@
             "workspace": "أعضاء {workspace}",
             "password": "أي شخص لديه كلمة المرور",
             "invited": "من تدعوهم فقط"
-        },
-        "reload": "إعادة التحميل"
+        }
     },
     "routineOffer": {
         "title": "أنهى {name} مهمته الأولى",

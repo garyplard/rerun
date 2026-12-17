@@ -741,6 +741,26 @@
         "answered": "A răspuns",
         "viewReport": "Vezi raportul"
     },
+    "meeting": {
+        "event": {
+            "joined": "S-a alăturat",
+            "waiting": "Așteaptă să fie admis",
+            "admitted": "Admis",
+            "posted": "A scris în chatul apelului",
+            "left": "A părăsit apelul",
+            "recapSent": "Rezumat trimis",
+            "failed": "Nu a putut intra"
+        },
+        "failure": {
+            "invalidLink": "Acest link nu deschide un apel",
+            "denied": "Gazda nu l-a admis",
+            "removed": "Eliminat din apel"
+        },
+        "open": "Deschideți apelul",
+        "leave": "Părăsiți",
+        "retry": "Reîncercați",
+        "actions": "{count, plural, =0 {Nicio acțiune} one {# acțiune} few {# acțiuni} other {# de acțiuni}}"
+    },
     "featureRequest": {
         "kinds": {
             "feature": "Funcționalitate",

@@ -404,6 +404,11 @@
                 "blurb": "Lucrează pe PC-urile asociate de colegi",
                 "help": "Permite coworkerului să execute comenzi, să citească și să scrie fișiere și să pornească sarcini lungi pe computerele asociate spațiului de lucru din aplicația desktop {brand}, numite cu #. Fiecare comandă și fiecare dosar din afara celor permise așteaptă acordul persoanei din chat, cu excepția cazului în care proprietarul computerului a decis altfel."
             },
+            "meetings": {
+                "label": "Alăturare la apeluri",
+                "blurb": "Google Meet, Zoom și Teams",
+                "help": "Permite coworkerului să se alăture unui apel video ca participant, cu numele și chipul propriu, dintr-un link sau dintr-o invitație din calendar. Răspunde în chatul apelului când cineva i se adresează, apoi scrie rezumatul și acțiunile convenite și face urmărirea pe care ați cerut-o."
+            },
             "paidData": {
                 "label": "Lead-uri, date și media",
                 "blurb": "Plătite din creditele {brand}",

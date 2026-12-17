@@ -741,6 +741,26 @@
         "answered": "Ha risposto",
         "viewReport": "Vedi rapporto"
     },
+    "meeting": {
+        "event": {
+            "joined": "Entrato",
+            "waiting": "In attesa di essere ammesso",
+            "admitted": "Ammesso",
+            "posted": "Ha scritto in chat",
+            "left": "Uscito",
+            "recapSent": "Riepilogo inviato",
+            "failed": "Impossibile entrare"
+        },
+        "failure": {
+            "invalidLink": "Questo link non apre una chiamata",
+            "denied": "L'host non lo ha ammesso",
+            "removed": "Rimosso dalla chiamata"
+        },
+        "open": "Apri la chiamata",
+        "leave": "Esci",
+        "retry": "Riprova",
+        "actions": "{count, plural, =0 {Nessuna azione} one {# azione} other {# azioni}}"
+    },
     "featureRequest": {
         "kinds": {
             "feature": "Funzionalità",

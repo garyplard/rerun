@@ -21,6 +21,27 @@
         "installed": "{name} geïnstalleerd",
         "availableNextTurn": "Beschikbaar bij de volgende beurt: {tools}"
     },
+    "meeting": {
+        "event": {
+            "joined": "Deelgenomen",
+            "waiting": "Wacht om binnengelaten te worden",
+            "admitted": "Binnengelaten",
+            "posted": "Schreef in de gespreks-chat",
+            "left": "Vertrokken",
+            "recapSent": "Samenvatting verstuurd",
+            "failed": "Deelnemen mislukt"
+        },
+        "failure": {
+            "invalidLink": "Deze link opent geen gesprek",
+            "denied": "De host heeft hem niet binnengelaten",
+            "removed": "Uit het gesprek verwijderd"
+        },
+        "open": "Gesprek openen",
+        "leave": "Verlaten",
+        "retry": "Opnieuw proberen",
+        "actions": "{count, plural, =0 {Geen acties} one {# actie} other {# acties}}",
+        "actionFailed": "Geen verbinding met het gesprek"
+    },
     "event": {
         "notification": "Heeft je een melding gestuurd",
         "setUp": "{name} is ingesteld",
@@ -97,6 +118,7 @@
         "copy": "Link kopiëren",
         "copied": "Gekopieerd",
         "open": "Openen",
+        "reload": "Opnieuw laden",
         "updateFailed": "Kon de link niet bijwerken",
         "fallbackCoworker": "Je coworker",
         "fallbackWorkspace": "Workspace",
@@ -105,8 +127,7 @@
             "workspace": "Leden van {workspace}",
             "password": "Iedereen met het wachtwoord",
             "invited": "Alleen mensen die je uitnodigt"
-        },
-        "reload": "Opnieuw laden"
+        }
     },
     "routineOffer": {
         "title": "{name} heeft de eerste taak afgerond",

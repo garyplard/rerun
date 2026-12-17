@@ -741,6 +741,26 @@
         "answered": "Yanıtladı",
         "viewReport": "Raporu görüntüle"
     },
+    "meeting": {
+        "event": {
+            "joined": "Katıldı",
+            "waiting": "Alınmayı bekliyor",
+            "admitted": "İçeri alındı",
+            "posted": "Arama sohbetine yazdı",
+            "left": "Ayrıldı",
+            "recapSent": "Özet gönderildi",
+            "failed": "Katılamadı"
+        },
+        "failure": {
+            "invalidLink": "Bu bağlantı bir aramayı açmıyor",
+            "denied": "Toplantı sahibi içeri almadı",
+            "removed": "Aramadan çıkarıldı"
+        },
+        "open": "Aramayı aç",
+        "leave": "Ayrıl",
+        "retry": "Tekrar dene",
+        "actions": "{count, plural, =0 {Aksiyon yok} one {# aksiyon} other {# aksiyon}}"
+    },
     "featureRequest": {
         "kinds": {
             "feature": "Özellik",

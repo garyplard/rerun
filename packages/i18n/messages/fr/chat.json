@@ -741,6 +741,26 @@
         "answered": "A répondu",
         "viewReport": "Voir le rapport"
     },
+    "meeting": {
+        "event": {
+            "joined": "Rejoint",
+            "waiting": "En attente d'admission",
+            "admitted": "Admis",
+            "posted": "A écrit dans le chat de l'appel",
+            "left": "Parti",
+            "recapSent": "Résumé envoyé",
+            "failed": "Impossible de rejoindre"
+        },
+        "failure": {
+            "invalidLink": "Ce lien n'ouvre pas d'appel",
+            "denied": "L'organisateur ne l'a pas admis",
+            "removed": "Retiré de l'appel"
+        },
+        "open": "Ouvrir l'appel",
+        "leave": "Quitter",
+        "retry": "Réessayer",
+        "actions": "{count, plural, =0 {Aucune action} one {# action} many {# d'actions} other {# actions}}"
+    },
     "featureRequest": {
         "kinds": {
             "feature": "Fonctionnalité",

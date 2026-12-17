@@ -741,6 +741,26 @@
         "answered": "השיב",
         "viewReport": "הצגת הדוח"
     },
+    "meeting": {
+        "event": {
+            "joined": "הצטרף",
+            "waiting": "ממתין לאישור כניסה",
+            "admitted": "אושר",
+            "posted": "כתב בצ'אט של השיחה",
+            "left": "עזב",
+            "recapSent": "הסיכום נשלח",
+            "failed": "ההצטרפות נכשלה"
+        },
+        "failure": {
+            "invalidLink": "הקישור הזה לא פותח שיחה",
+            "denied": "המארח לא אישר את כניסתו",
+            "removed": "הוסר מהשיחה"
+        },
+        "open": "לפתוח את השיחה",
+        "leave": "לעזוב",
+        "retry": "לנסות שוב",
+        "actions": "{count, plural, =0 {אין פעולות} one {פעולה #} two {# פעולות} other {# פעולות}}"
+    },
     "featureRequest": {
         "kinds": {
             "feature": "פיצ'ר",

@@ -741,6 +741,26 @@
         "answered": "Respondió",
         "viewReport": "Ver informe"
     },
+    "meeting": {
+        "event": {
+            "joined": "Se unió",
+            "waiting": "Esperando que lo admitan",
+            "admitted": "Admitido",
+            "posted": "Escribió en el chat de la llamada",
+            "left": "Salió",
+            "recapSent": "Resumen enviado",
+            "failed": "No pudo unirse"
+        },
+        "failure": {
+            "invalidLink": "Este enlace no abre una llamada",
+            "denied": "El anfitrión no lo admitió",
+            "removed": "Expulsado de la llamada"
+        },
+        "open": "Abrir la llamada",
+        "leave": "Salir",
+        "retry": "Reintentar",
+        "actions": "{count, plural, =0 {Sin acciones} one {# acción} many {# de acciones} other {# acciones}}"
+    },
     "featureRequest": {
         "kinds": {
             "feature": "Función",

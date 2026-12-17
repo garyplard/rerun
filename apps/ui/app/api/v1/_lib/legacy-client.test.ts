@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { agentViewSchema, boardAgentSchema, buildCallEndMessage, buildForkedFromMessage, COWORKER_COLORS, coworkerLookSchema, prependQuote, QUOTE_FROM_USER, serializeServiceSetupResult, type AgentModels, type AgentView, type AiConnectionsView, type BoardAgent, type ConversationMessage } from '@rerun/contracts'
+import { agentViewSchema, boardAgentSchema, buildCallEndMessage, buildForkedFromMessage, buildMeetingWakeMessage, COWORKER_COLORS, coworkerLookSchema, prependQuote, QUOTE_FROM_USER, serializeServiceSetupResult, type AgentModels, type AgentView, type AiConnectionsView, type BoardAgent, type ConversationMessage } from '@rerun/contracts'
 import { z } from 'zod'
 
 import { shippedBeforeAntigravity, shippedBeforeGrok, shippedIosAgentModelsSchema, shippedIosAgentViewSchema, shippedIosConnectionsViewSchema } from '@/test/shipped-ios'
@@ -408,6 +408,17 @@ describe('messagesForClient', () => {
         expect(messagesForClient(request('ios/1.1.0 (52)'), messages)).toBe(messages)
         expect(messagesForClient(request('android/1.1.0 (19)'), messages)).toBe(messages)
         expect(messagesForClient(request('ios/1.0.9 (51)'), messages)[0].parts[0]).toMatchObject({ text: expect.stringMatching(/^> \*\*Nova\*\*/) })
+    })
+})
+
+describe('the messages a video call wakes a coworker with', () => {
+    const wake: ConversationMessage = { id: 'u1', role: 'user', parts: [{ type: 'text', text: buildMeetingWakeMessage({ meetingId: 'm1', reason: 'end', report: 'The call is over.' }) }] }
+    const answer: ConversationMessage = { id: 'a1', role: 'assistant', parts: [{ type: 'text', text: 'The summary is on the card.' }] }
+
+    it('are left out for a build from before the meeting card, and kept for the builds that hide them', () => {
+        for (const client of [undefined, 'ios/1.0.9 (51)', 'android/1.0.9 (18)']) expect(messagesForClient(request(client), [wake, answer]).map(message => message.id)).toEqual(['a1'])
+        vi.stubEnv('MOBILE_IOS_MEETING_BUILD', '52')
+        expect(messagesForClient(request('ios/1.1.0 (52)'), [wake, answer]).map(message => message.id)).toEqual(['u1', 'a1'])
     })
 })
 

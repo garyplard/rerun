@@ -85,7 +85,7 @@ export async function pushNotification(supabase: SupabaseClient<Database>, conte
         const wokenIphones = new Set<string>()
         if (userIds.length) {
             const now = new Date()
-            const portrait = await portraitOf(supabase, context.agentId, context.agentName, await workspaceBrand(context.workspaceId))
+            const portrait = await coworkerPortraitOf(supabase, context.agentId, context.agentName, await workspaceBrand(context.workspaceId))
             // Not waited for: the push leaves at once, and the phone asking for the picture joins the capture.
             if (portrait) void warmImage(portrait, PORTRAIT_WARM_MS)
             const outcomes = await Promise.allSettled(userIds.map(userId => pushToUser(supabase, userId, now, context, portrait)))
@@ -142,7 +142,7 @@ async function refreshPhones(supabase: SupabaseClient<Database>, workspaceId: nu
 // The Chief of Staff wears no look: it is drawn as its orb. In a white label workspace a coworker
 // wears its picture or its initials, and the Chief of Staff its agency's picture. A look that cannot be
 // read costs the push its own portrait, never the push.
-async function portraitOf(supabase: SupabaseClient<Database>, agentId: string | null, name: string, brand: Brand): Promise<string | null> {
+export async function coworkerPortraitOf(supabase: SupabaseClient<Database>, agentId: string | null, name: string, brand: Brand): Promise<string | null> {
     if (!agentId) return null
     const whiteLabel = isWhiteLabel(brand)
     if (agentId === FOREMAN_AGENT_ID) return whiteLabel ? whiteLabelPortraitUrl({ imageUrl: brand.chiefOfStaffImageUrl, name, color: brand.color }, brandAppUrl(brand)) : coworkerPortraitUrl(agentId, null)

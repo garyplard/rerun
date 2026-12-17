@@ -21,6 +21,27 @@
         "installed": "{name} a fost instalat",
         "availableNextTurn": "Disponibil de la următorul mesaj: {tools}"
     },
+    "meeting": {
+        "event": {
+            "joined": "S-a alăturat",
+            "waiting": "Așteaptă să fie admis",
+            "admitted": "Admis",
+            "posted": "A scris în chatul apelului",
+            "left": "A părăsit apelul",
+            "recapSent": "Rezumat trimis",
+            "failed": "Nu a putut intra"
+        },
+        "failure": {
+            "invalidLink": "Acest link nu deschide un apel",
+            "denied": "Gazda nu l-a admis",
+            "removed": "Eliminat din apel"
+        },
+        "open": "Deschideți apelul",
+        "leave": "Părăsiți",
+        "retry": "Reîncercați",
+        "actions": "{count, plural, =0 {Nicio acțiune} one {# acțiune} few {# acțiuni} other {# de acțiuni}}",
+        "actionFailed": "Nu s-a putut accesa apelul"
+    },
     "event": {
         "notification": "V-a trimis o notificare",
         "setUp": "{name} este configurat",
@@ -97,6 +118,7 @@
         "copy": "Copiați linkul",
         "copied": "Copiat",
         "open": "Deschideți",
+        "reload": "Reîncarcă",
         "updateFailed": "Linkul nu a putut fi actualizat",
         "fallbackCoworker": "Coworkerul dumneavoastră",
         "fallbackWorkspace": "Spațiu de lucru",
@@ -105,8 +127,7 @@
             "workspace": "Membrii din {workspace}",
             "password": "Oricine are parola",
             "invited": "Doar persoanele invitate"
-        },
-        "reload": "Reîncarcă"
+        }
     },
     "routineOffer": {
         "title": "{name} a terminat prima sarcină",

@@ -741,6 +741,26 @@
         "answered": "Ответил",
         "viewReport": "Открыть отчёт"
     },
+    "meeting": {
+        "event": {
+            "joined": "Подключился",
+            "waiting": "Ждёт допуска",
+            "admitted": "Допущен",
+            "posted": "Написал в чате звонка",
+            "left": "Вышел",
+            "recapSent": "Итоги отправлены",
+            "failed": "Не удалось подключиться"
+        },
+        "failure": {
+            "invalidLink": "Эта ссылка не открывает звонок",
+            "denied": "Организатор не допустил его",
+            "removed": "Удалён из звонка"
+        },
+        "open": "Открыть звонок",
+        "leave": "Выйти",
+        "retry": "Повторить",
+        "actions": "{count, plural, one {# действие} few {# действия} many {# действий} other {# действия}}"
+    },
     "featureRequest": {
         "kinds": {
             "feature": "Функция",

@@ -97,6 +97,7 @@
         "rerun_hub_publish_file": "Xuất bản tệp",
         "rerun_hub_unpublish_file": "Hủy xuất bản tệp",
         "rerun_hub_list_published": "Liệt kê tệp đã xuất bản",
+        "rerun_hub_show_published": "Hiển thị trang đã xuất bản",
         "task_complete": "Hoàn tất tác vụ",
         "list_spaces": "Liệt kê Boxes",
         "list_agents": "Liệt kê coworker",
@@ -189,13 +190,16 @@
         "request_computer_access": "Đã xin dùng #{computer}",
         "request_computer_link": "Đã nhờ liên kết máy tính của bạn",
         "remote_job": "Đã kiểm tra một tác vụ trên #{computer}",
+        "join_meeting": "Đã tham gia một cuộc gọi",
+        "meeting_chat_send": "Đã viết trong chat cuộc gọi",
+        "leave_meeting": "Đã rời cuộc gọi",
+        "meeting_recap": "Đã viết bản tóm tắt cuộc gọi",
         "remote_file_list": "Đã liệt kê tệp trên #{computer}",
         "remote_file_read": "Đã đọc một tệp trên #{computer}",
         "remote_file_write": "Đã ghi một tệp trên #{computer}",
         "remote_transfer": "Đã sao chép một tệp với #{computer}",
         "remote_screen": "{action, select, look {Đã xem #{computer}} click {Đã bấm trên #{computer}} double_click {Đã bấm trên #{computer}} right_click {Đã bấm trên #{computer}} type {Đã gõ trên #{computer}} key {Đã nhấn phím trên #{computer}} scroll {Đã cuộn trên #{computer}} done {Đã trả lại màn hình của #{computer}} other {Đã dùng màn hình của #{computer}}}",
-        "request_feature": "Đã soạn một yêu cầu gửi đội ngũ {brand}",
-        "rerun_hub_show_published": "Hiển thị trang đã xuất bản"
+        "request_feature": "Đã soạn một yêu cầu gửi đội ngũ {brand}"
     },
     "activities": {
         "shell_exec": "Đang chạy một lệnh",

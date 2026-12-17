@@ -97,6 +97,7 @@
         "rerun_hub_publish_file": "Publier un fichier",
         "rerun_hub_unpublish_file": "Dépublier un fichier",
         "rerun_hub_list_published": "Lister les fichiers publiés",
+        "rerun_hub_show_published": "Afficher une page publiée",
         "task_complete": "Tâche terminée",
         "list_spaces": "Lister les Boxes",
         "list_agents": "Lister les coworkers",
@@ -189,13 +190,16 @@
         "request_computer_access": "A demandé à utiliser #{computer}",
         "request_computer_link": "A demandé à lier votre ordinateur",
         "remote_job": "A vérifié une tâche sur #{computer}",
+        "join_meeting": "A rejoint un appel",
+        "meeting_chat_send": "A écrit dans le chat de l'appel",
+        "leave_meeting": "A quitté l'appel",
+        "meeting_recap": "A rédigé le résumé de l'appel",
         "remote_file_list": "A listé des fichiers sur #{computer}",
         "remote_file_read": "A lu un fichier sur #{computer}",
         "remote_file_write": "A écrit un fichier sur #{computer}",
         "remote_transfer": "A copié un fichier avec #{computer}",
         "remote_screen": "{action, select, look {A regardé #{computer}} click {A cliqué sur #{computer}} double_click {A cliqué sur #{computer}} right_click {A cliqué sur #{computer}} type {A saisi du texte sur #{computer}} key {A appuyé sur des touches sur #{computer}} scroll {A défilé sur #{computer}} done {A rendu l'écran de #{computer}} other {A utilisé l'écran de #{computer}}}",
-        "request_feature": "A rédigé une demande pour l'équipe {brand}",
-        "rerun_hub_show_published": "Afficher une page publiée"
+        "request_feature": "A rédigé une demande pour l'équipe {brand}"
     },
     "activities": {
         "shell_exec": "Exécution d'une commande",

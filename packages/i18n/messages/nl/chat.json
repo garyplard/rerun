@@ -741,6 +741,26 @@
         "answered": "Beantwoord",
         "viewReport": "Rapport bekijken"
     },
+    "meeting": {
+        "event": {
+            "joined": "Deelgenomen",
+            "waiting": "Wacht om binnengelaten te worden",
+            "admitted": "Binnengelaten",
+            "posted": "Schreef in de gespreks-chat",
+            "left": "Vertrokken",
+            "recapSent": "Samenvatting verstuurd",
+            "failed": "Deelnemen mislukt"
+        },
+        "failure": {
+            "invalidLink": "Deze link opent geen gesprek",
+            "denied": "De host heeft hem niet binnengelaten",
+            "removed": "Uit het gesprek verwijderd"
+        },
+        "open": "Gesprek openen",
+        "leave": "Verlaten",
+        "retry": "Opnieuw proberen",
+        "actions": "{count, plural, =0 {Geen acties} one {# actie} other {# acties}}"
+    },
     "featureRequest": {
         "kinds": {
             "feature": "Functie",

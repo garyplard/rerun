@@ -426,3 +426,34 @@ export async function routeChoices(client: Client): Promise<void> {
     await ensureColumns(client, 'sessions', ['route_json TEXT'])
     await ensureColumns(client, 'runs', ['route_json TEXT'])
 }
+
+// The video calls a coworker sat in, through the bot the hub sent: where it stands, what it did there
+// (`events_json`), the summary it wrote after (`recap_json`), when the end woke it, and the time of a
+// call joined later (`join_at`).
+const MEETINGS_DDL = `
+CREATE TABLE IF NOT EXISTS meetings (
+    id TEXT PRIMARY KEY,
+    session_id TEXT NOT NULL,
+    bot_id TEXT,
+    provider TEXT NOT NULL,
+    title TEXT NOT NULL,
+    url TEXT NOT NULL,
+    state TEXT NOT NULL,
+    failure TEXT,
+    events_json TEXT NOT NULL DEFAULT '[]',
+    recap_json TEXT,
+    transcript_path TEXT,
+    started_at TEXT NOT NULL,
+    live_at TEXT,
+    ended_at TEXT,
+    end_woke_at TEXT,
+    join_at TEXT
+);
+CREATE INDEX IF NOT EXISTS meetings_session_idx ON meetings(session_id);
+CREATE INDEX IF NOT EXISTS meetings_bot_idx ON meetings(bot_id);
+`
+
+export async function meetings(client: Client): Promise<void> {
+    await client.executeMultiple(MEETINGS_DDL)
+    await ensureColumns(client, 'meetings', ['join_at TEXT'])
+}

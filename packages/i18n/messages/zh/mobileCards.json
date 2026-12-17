@@ -21,6 +21,27 @@
         "installed": "已安装 {name}",
         "availableNextTurn": "下一轮可用：{tools}"
     },
+    "meeting": {
+        "event": {
+            "joined": "已加入",
+            "waiting": "等待放行",
+            "admitted": "已放行",
+            "posted": "在通话聊天中发了消息",
+            "left": "已离开",
+            "recapSent": "摘要已发送",
+            "failed": "无法加入"
+        },
+        "failure": {
+            "invalidLink": "此链接无法打开通话",
+            "denied": "主持人未放行",
+            "removed": "已被移出通话"
+        },
+        "open": "打开通话",
+        "leave": "离开",
+        "retry": "重试",
+        "actions": "{count, plural, =0 {无行动事项} other {# 项行动事项}}",
+        "actionFailed": "无法连接到通话"
+    },
     "event": {
         "notification": "向您发送了一条通知",
         "setUp": "{name} 已设置完成",
@@ -97,6 +118,7 @@
         "copy": "复制链接",
         "copied": "已复制",
         "open": "打开",
+        "reload": "重新加载",
         "updateFailed": "无法更新链接",
         "fallbackCoworker": "您的同事",
         "fallbackWorkspace": "工作区",
@@ -105,8 +127,7 @@
             "workspace": "{workspace} 的成员",
             "password": "任何拥有密码的人",
             "invited": "仅限您邀请的人"
-        },
-        "reload": "重新加载"
+        }
     },
     "routineOffer": {
         "title": "{name} 完成了第一项任务",

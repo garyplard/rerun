@@ -21,6 +21,27 @@
         "installed": "{name} instalado",
         "availableNextTurn": "Disponível no próximo turno: {tools}"
     },
+    "meeting": {
+        "event": {
+            "joined": "Entrou",
+            "waiting": "Aguardando para entrar",
+            "admitted": "Admitido",
+            "posted": "Escreveu no chat da chamada",
+            "left": "Saiu",
+            "recapSent": "Resumo enviado",
+            "failed": "Não conseguiu entrar"
+        },
+        "failure": {
+            "invalidLink": "Este link não abre uma chamada",
+            "denied": "O anfitrião não permitiu a entrada",
+            "removed": "Removido da chamada"
+        },
+        "open": "Abrir a chamada",
+        "leave": "Sair",
+        "retry": "Tentar novamente",
+        "actions": "{count, plural, =0 {Nenhuma ação} one {# ação} many {# de ações} other {# ações}}",
+        "actionFailed": "Não foi possível acessar a chamada"
+    },
     "event": {
         "notification": "Enviou uma notificação para você",
         "setUp": "{name} está configurado",
@@ -97,6 +118,7 @@
         "copy": "Copiar link",
         "copied": "Copiado",
         "open": "Abrir",
+        "reload": "Recarregar",
         "updateFailed": "Não foi possível atualizar o link",
         "fallbackCoworker": "Seu coworker",
         "fallbackWorkspace": "Workspace",
@@ -105,8 +127,7 @@
             "workspace": "Membros de {workspace}",
             "password": "Qualquer pessoa com a senha",
             "invited": "Só pessoas que você convidar"
-        },
-        "reload": "Recarregar"
+        }
     },
     "routineOffer": {
         "title": "{name} concluiu sua primeira tarefa",

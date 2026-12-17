@@ -21,6 +21,27 @@
         "installed": "{name} kuruldu",
         "availableNextTurn": "Sonraki turda kullanılabilir: {tools}"
     },
+    "meeting": {
+        "event": {
+            "joined": "Katıldı",
+            "waiting": "Alınmayı bekliyor",
+            "admitted": "İçeri alındı",
+            "posted": "Arama sohbetine yazdı",
+            "left": "Ayrıldı",
+            "recapSent": "Özet gönderildi",
+            "failed": "Katılamadı"
+        },
+        "failure": {
+            "invalidLink": "Bu bağlantı bir aramayı açmıyor",
+            "denied": "Toplantı sahibi içeri almadı",
+            "removed": "Aramadan çıkarıldı"
+        },
+        "open": "Aramayı aç",
+        "leave": "Ayrıl",
+        "retry": "Tekrar dene",
+        "actions": "{count, plural, =0 {Aksiyon yok} one {# aksiyon} other {# aksiyon}}",
+        "actionFailed": "Aramaya ulaşılamadı"
+    },
     "event": {
         "notification": "Size bir bildirim gönderdi",
         "setUp": "{name} kuruldu",
@@ -97,6 +118,7 @@
         "copy": "Bağlantıyı kopyala",
         "copied": "Kopyalandı",
         "open": "Aç",
+        "reload": "Yeniden yükle",
         "updateFailed": "Bağlantı güncellenemedi",
         "fallbackCoworker": "Coworker'ınız",
         "fallbackWorkspace": "Çalışma alanı",
@@ -105,8 +127,7 @@
             "workspace": "{workspace} üyeleri",
             "password": "Parolaya sahip herkes",
             "invited": "Yalnızca davet ettiğiniz kişiler"
-        },
-        "reload": "Yeniden yükle"
+        }
     },
     "routineOffer": {
         "title": "{name} ilk işini tamamladı",

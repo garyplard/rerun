@@ -378,3 +378,18 @@ describe('system.db v20 to v21', () => {
         expect({ ...(await client.execute('SELECT id, curated_through_id, curated_through_at FROM sessions')).rows[0] }).toEqual({ id: 's1', curated_through_id: null, curated_through_at: null })
     })
 })
+
+describe('system.db v21 to v22', () => {
+    it('adds the meetings, keeps the conversations already there, and replays without harm', async () => {
+        const client = freshFile('v21-system')
+        await migrateSqlite(client, SYSTEM_DB_MIGRATIONS.slice(0, 21), 'v21-system.db')
+        await client.execute("INSERT INTO sessions (id, agent_id, created_at, updated_at) VALUES ('s1', 'a1', '2026-12-17T00:00:00.000Z', '2026-12-17T00:00:00.000Z')")
+        await migrateSystemDb(client, 'v21-system.db')
+        expect(await sqliteVersion(client)).toBe(SYSTEM_DB_VERSION)
+        await client.execute("INSERT INTO meetings (id, session_id, provider, title, url, state, started_at) VALUES ('m1', 's1', 'meet', 'Weekly', 'https://meet.google.com/abc-defg-hij', 'joining', '2026-12-17T14:00:00.000Z')")
+        await SYSTEM_DB_MIGRATIONS[21].up(client)
+        expect(await columns(client, 'meetings')).toEqual(['id', 'session_id', 'bot_id', 'provider', 'title', 'url', 'state', 'failure', 'events_json', 'recap_json', 'transcript_path', 'started_at', 'live_at', 'ended_at', 'end_woke_at', 'join_at'])
+        expect({ ...(await client.execute('SELECT id, events_json FROM meetings')).rows[0] }).toEqual({ id: 'm1', events_json: '[]' })
+        expect((await client.execute('SELECT count(*) AS n FROM sessions')).rows[0].n).toBe(1)
+    })
+})
