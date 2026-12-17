@@ -9,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   discover:
-    if: github.repository == 'garyplard/rerun' && github.ref == 'refs/heads/dev'
+    if: github.repository == 'garyplard/rerun' && github.ref == 'refs/heads/fork-ci' && github.event.repository.default_branch == 'fork-ci' && vars.ENABLE_STRICT_MIRROR == 'true'
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -57,6 +57,7 @@ jobs:
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
   mirror:
     needs: discover
+    environment: fork-mirror
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -65,21 +66,15 @@ jobs:
         with:
           fetch-depth: 0
           fetch-tags: false
-      - name: Fast-forward only the stable branch
+      - name: Prepare mirror, rebase CI and atomically align refs
         env:
           TIP: ${{ needs.discover.outputs.tip }}
           TAG: ${{ needs.discover.outputs.tag }}
           MATRIX: ${{ needs.discover.outputs.matrix }}
         run: |
-          set -euo pipefail
-          git fetch --no-tags https://github.com/rerun-build/rerun.git "refs/tags/$TAG"
-          test "$(git rev-parse 'FETCH_HEAD^{commit}')" = "$TIP"
-          for sha in $(jq -r '.[].sha' <<< "$MATRIX"); do
-            git merge-base --is-ancestor "$sha" "$TIP"
-          done
-          # No force, no tag push, no checkout or execution of upstream code here.
-          git -c push.followTags=false push origin "$TIP:refs/heads/stable"
-          test "$(git ls-remote origin refs/heads/stable | cut -f1)" = "$TIP"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 .github/scripts/align-fork.py
   publish:
     needs: [discover, mirror]
     if: needs.discover.outputs.matrix != '[]'
