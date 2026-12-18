@@ -108,6 +108,23 @@ jobs:
         run: |
           set -eu
           : "${NEXT_PUBLIC_APP_URL:?missing app URL}" "${NEXT_PUBLIC_SUPABASE_URL:?missing Supabase URL}" "${NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:?missing publishable key}"
+          dockerfile=apps/ui/Dockerfile
+          heap_env='ENV NODE_OPTIONS=--max-old-space-size=12288'
+          build_run='^RUN --mount=type=cache,id=rerun-ui-next-cache,'
+          if grep -q NODE_OPTIONS "$dockerfile"; then
+            echo "::error::$dockerfile now sets NODE_OPTIONS upstream: review the Node heap patch" >&2
+            exit 1
+          fi
+          if [ "$(grep -c "$build_run" "$dockerfile")" != 1 ]; then
+            echo "::error::$dockerfile no longer has exactly one rerun-ui-next-cache build step: review the Node heap patch" >&2
+            exit 1
+          fi
+          sed -i "/$build_run/i $heap_env" "$dockerfile"
+          placement=$(awk -v env="$heap_env" '/^FROM /{stage=$NF; base=$2} $0==env{at=stage} END{print at, base}' "$dockerfile")
+          if [ "$(grep -cxF "$heap_env" "$dockerfile")" != 1 ] || [ "$placement" != "build base" ]; then
+            echo "::error::Node heap patch of $dockerfile did not land once in the build stage with a final stage from base ($placement): review it" >&2
+            exit 1
+          fi
           docker build --platform linux/amd64 -f apps/ui/Dockerfile \
             --build-arg NEXT_PUBLIC_APP_URL \
             --build-arg NEXT_PUBLIC_SUPABASE_URL \
