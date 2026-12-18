@@ -4,9 +4,9 @@ Après fusion sur `fork-ci`, définir les variables GitHub Actions du dépôt. O
 
 Ces valeurs sont intégrées à l’image. Ne jamais importer le .env de production, une clé service_role ou un secret. Ne renseigner ADMIN_EMAILS que si ces adresses peuvent être divulguées.
 
-Une fois actif sur fork-ci, le workflow vérifie toutes les heures, à l’heure pile, les releases stables vX.Y.Z du dépôt officiel, depuis v0.38.1 incluse. Le premier passage rattrape les versions déjà sorties. Brouillons, préreleases et versions déjà publiées sont ignorés. Jusqu’à 32 versions manquantes par passage ; un échec est retenté au passage suivant. Le lancement manuel effectue le même contrôle.
+Une fois actif sur fork-ci, le workflow n’a plus de passage planifié : il vérifie les releases stables vX.Y.Z du dépôt officiel, depuis v0.38.1 incluse, à chaque lancement (workflow_dispatch). Le premier passage rattrape les versions déjà sorties. Brouillons, préreleases et versions déjà publiées sont ignorés. Jusqu’à 32 versions manquantes par lancement ; un échec est retenté au lancement suivant.
 
-Chaque image linux/amd64 est construite au commit exact du tag et publiée sous ghcr.io/garyplard/rerun-app:X.Y.Z. Vérifier la visibilité et les droits du package ; utiliser le digest du résumé. Aucun tag latest, aucune copie ni promotion du moteur : le package ghcr.io/garyplard/rerun-engine n’est plus alimenté, le moteur se tire directement depuis ghcr.io/rerun-build/rerun-engine:X.Y.Z. Aucune migration ni aucun déploiement. GitHub peut suspendre le planning après 60 jours sans activité sur le dépôt public.
+Chaque image linux/amd64 est construite au commit exact du tag et publiée sous ghcr.io/garyplard/rerun-app:X.Y.Z. Vérifier la visibilité et les droits du package ; utiliser le digest du résumé. Aucun tag latest, aucune copie ni promotion du moteur : le package ghcr.io/garyplard/rerun-engine n’est plus alimenté, le moteur se tire directement depuis ghcr.io/rerun-build/rerun-engine:X.Y.Z. Aucune migration ni aucun déploiement.
 
 ## Miroir strict
 
