@@ -220,5 +220,70 @@
         "required": "Give this account a name.",
         "taken": "Another {app} account already has this name.",
         "save": "Save"
+    },
+    "apps": {
+        "title": "Apps",
+        "search": "Search apps",
+        "custom": "Custom",
+        "connected": "Connected",
+        "featured": "Featured",
+        "seeAll": "See all",
+        "connect": "Connect",
+        "manage": "Manage",
+        "noMatch": "No app matches “{query}”",
+        "signIn": "Sign in again",
+        "accounts": "Accounts",
+        "addAccount": "Add account",
+        "coworkers": "Coworkers",
+        "whoUses": "Coworkers that can use {app}",
+        "credentials": "Credentials",
+        "moreApps": "{count, plural, one {# more app} other {# more apps}}",
+        "categoryHeads": {
+            "productivity": {
+                "title": "Where the work happens",
+                "line": "Mail, calendars, docs and chats."
+            },
+            "payments": {
+                "title": "Follow the money",
+                "line": "Payments, invoices and bank accounts."
+            },
+            "ecommerce": {
+                "title": "Run the shop",
+                "line": "Orders, products and storefronts."
+            },
+            "crm": {
+                "title": "Know every customer",
+                "line": "Contacts, deals and conversations."
+            },
+            "marketing": {
+                "title": "Get the word out",
+                "line": "Posts, campaigns and ads."
+            },
+            "seo": {
+                "title": "Climb the rankings",
+                "line": "Keywords, audits and positions."
+            },
+            "analytics": {
+                "title": "Read the numbers",
+                "line": "Traffic, funnels and usage."
+            },
+            "dev": {
+                "title": "Ship it",
+                "line": "Code, issues, deploys and errors."
+            },
+            "other": {
+                "title": "Everything else",
+                "line": "More apps for your coworkers."
+            }
+        },
+        "actionsThisWeek": "{count, plural, one {action this week} other {actions this week}}",
+        "noActivity": "No coworker has used it yet.",
+        "toolCount": "{count, plural, one {# tool} other {# tools}}",
+        "toolsChange": "{count, plural, =0 {All of them only read} one {# of them changes things} other {# of them change things}}",
+        "installed": "Installed",
+        "categories": "Categories",
+        "appCount": "{count, plural, one {# app} other {# apps}}",
+        "results": "{count, plural, =0 {No app} one {# app} other {# apps}}",
+        "discover": "Discover"
     }
 }
