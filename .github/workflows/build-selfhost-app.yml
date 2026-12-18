@@ -2,7 +2,7 @@ name: Build stable self-host apps
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 * * * *'
+    - cron: '17 */3 * * *'
 permissions: {}
 concurrency:
   group: build-selfhost-app
