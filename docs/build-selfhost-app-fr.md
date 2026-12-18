@@ -6,7 +6,7 @@ Ces valeurs sont intégrées à l’image. Ne jamais importer le .env de product
 
 Une fois actif sur fork-ci, le workflow n’a plus de passage planifié : il vérifie les releases stables vX.Y.Z du dépôt officiel, depuis v0.38.1 incluse, à chaque lancement (workflow_dispatch). Le premier passage rattrape les versions déjà sorties. Brouillons, préreleases et versions déjà publiées sont ignorés. Jusqu’à 32 versions manquantes par lancement ; un échec est retenté au lancement suivant.
 
-Chaque image linux/amd64 est construite au commit exact du tag et publiée sous ghcr.io/garyplard/rerun-app:X.Y.Z. Vérifier la visibilité et les droits du package ; utiliser le digest du résumé. Aucun tag latest, aucune copie ni promotion du moteur : le package ghcr.io/garyplard/rerun-engine n’est plus alimenté, le moteur se tire directement depuis ghcr.io/rerun-build/rerun-engine:X.Y.Z. Aucune migration ni aucun déploiement.
+Chaque image linux/amd64 est construite au commit exact du tag et publiée sous ghcr.io/garyplard/rerun-app:X.Y.Z. Le workflow relève la limite de heap Node du build à 12 Go en patchant la copie du Dockerfile sur le runner, sans toucher au code amont ; ce patch échoue explicitement si le Dockerfile amont change. Vérifier la visibilité et les droits du package ; utiliser le digest du résumé. Aucun tag latest, aucune copie ni promotion du moteur : le package ghcr.io/garyplard/rerun-engine n’est plus alimenté, le moteur se tire directement depuis ghcr.io/rerun-build/rerun-engine:X.Y.Z. Aucune migration ni aucun déploiement.
 
 ## Miroir strict
 
