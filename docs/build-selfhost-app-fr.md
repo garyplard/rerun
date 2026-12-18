@@ -4,9 +4,9 @@ Après fusion sur `fork-ci`, définir les variables GitHub Actions du dépôt. O
 
 Ces valeurs sont intégrées à l’image. Ne jamais importer le .env de production, une clé service_role ou un secret. Ne renseigner ADMIN_EMAILS que si ces adresses peuvent être divulguées.
 
-Une fois actif sur fork-ci, le workflow vérifie à la minute 17 de chaque heure les releases stables vX.Y.Z du dépôt officiel, depuis v0.38.1 incluse. Le premier passage rattrape les versions déjà sorties. Brouillons, préreleases et versions déjà publiées sont ignorés. Jusqu’à 32 versions manquantes par passage ; un échec est retenté au passage suivant. Le lancement manuel effectue le même contrôle.
+Une fois actif sur fork-ci, le workflow vérifie toutes les heures, à l’heure pile, les releases stables vX.Y.Z du dépôt officiel, depuis v0.38.1 incluse. Le premier passage rattrape les versions déjà sorties. Brouillons, préreleases et versions déjà publiées sont ignorés. Jusqu’à 32 versions manquantes par passage ; un échec est retenté au passage suivant. Le lancement manuel effectue le même contrôle.
 
-Chaque image linux/amd64 est construite au commit exact du tag et publiée sous ghcr.io/garyplard/rerun-app:X.Y.Z. Vérifier la visibilité et les droits du package ; utiliser le digest du résumé et le moteur officiel de même version. Aucune migration ni aucun déploiement. GitHub peut suspendre le planning après 60 jours sans activité sur le dépôt public.
+Chaque image linux/amd64 est construite au commit exact du tag et publiée sous ghcr.io/garyplard/rerun-app:X.Y.Z. Vérifier la visibilité et les droits du package ; utiliser le digest du résumé. Aucun tag latest, aucune copie ni promotion du moteur : le package ghcr.io/garyplard/rerun-engine n’est plus alimenté, le moteur se tire directement depuis ghcr.io/rerun-build/rerun-engine:X.Y.Z. Aucune migration ni aucun déploiement. GitHub peut suspendre le planning après 60 jours sans activité sur le dépôt public.
 
 ## Miroir strict
 
@@ -19,7 +19,7 @@ Chaque passage rebase localement les commits propres à fork-ci sur le nouveau d
 ## Mettre à jour le VPS sans compiler
 
 1. Depuis le répertoire de l'instance, conserver le `.env` local, le projet Compose `rerun` et le volume existant `rerun_engine-data`. Ajouter `docker-compose.ghcr.yml` à côté du Compose d'origine.
-2. Les deux images utilisent `latest` par défaut. Avant la bascule, vérifier que les deux tags correspondent à la même release et à la bonne architecture. Exporter `RERUN_IMAGE_TAG` avec cette version exacte pour garder la même paire pendant toute l'intervention.
+2. `RERUN_IMAGE_TAG` est obligatoire, sans valeur par défaut : Compose refuse de démarrer sans lui. Il fixe le même numéro de version pour l'app (`ghcr.io/garyplard/rerun-app`) et le moteur officiel (`ghcr.io/rerun-build/rerun-engine`). Avant la bascule, vérifier que les deux tags existent pour cette release et la bonne architecture, puis exporter `RERUN_IMAGE_TAG` pour toute l'intervention.
 3. Valider la configuration avec `docker compose -p rerun -f docker-compose.ghcr.yml config --quiet`, puis télécharger les images avec la même commande Compose suivie de `pull app engine` (à la place de `config --quiet`). Vérifier l'espace après chaque téléchargement. Ne pas purger les images ou volumes pour faire de la place sans identifier ce qu'il faut conserver.
 4. Lire les notes de mise à jour de toutes les versions traversées. Vérifier les migrations en attente avec la CLI Supabase et les fichiers SQL de la release exacte. Conserver les anciennes images, suspendre les écritures, sauvegarder la base et le volume moteur et vérifier les sommes de contrôle. Appliquer ensuite les migrations avant de démarrer les nouvelles images.
 5. Démarrer avec `docker compose -p rerun -f docker-compose.ghcr.yml up -d --no-build`. Vérifier les images actives, l'app, le moteur, l'accès aux données et Smart routing. Le retour arrière après migration nécessite aussi la restauration des données d'avant bascule, pas seulement les anciennes images.
