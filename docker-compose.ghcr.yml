@@ -1,10 +1,10 @@
-# Both images default to latest; set RERUN_IMAGE_TAG=X.Y.Z to pin a published version.
+# RERUN_IMAGE_TAG=X.Y.Z is required: the app from garyplard, the official rerun-build engine, same version.
 # Run from the directory containing the existing .env.
 name: rerun
 
 services:
   app:
-    image: ghcr.io/garyplard/rerun-app:${RERUN_IMAGE_TAG:-latest}
+    image: ghcr.io/garyplard/rerun-app:${RERUN_IMAGE_TAG:?Set RERUN_IMAGE_TAG=X.Y.Z}
     env_file: .env
     environment:
       RERUN_ENGINE_URL: http://engine:3000
@@ -17,7 +17,7 @@ services:
     restart: unless-stopped
 
   engine:
-    image: ghcr.io/garyplard/rerun-engine:${RERUN_IMAGE_TAG:-latest}
+    image: ghcr.io/rerun-build/rerun-engine:${RERUN_IMAGE_TAG:?Set RERUN_IMAGE_TAG=X.Y.Z}
     environment:
       RERUN_API_KEY: ${RERUN_ENGINE_API_KEY:?Set RERUN_ENGINE_API_KEY in .env}
       RERUN_HUB_BASE_URL: http://app:3000
