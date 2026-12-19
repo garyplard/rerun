@@ -45,6 +45,14 @@
             "antigravity": {
                 "title": "Google AI Pro або Ultra",
                 "hint": "Увійдіть з акаунтом Google"
+            },
+            "azure": {
+                "title": "Microsoft Azure",
+                "hint": "Бюджет Azure вашої компанії"
+            },
+            "microsoft": {
+                "title": "Microsoft 365 Copilot",
+                "hint": "Увійдіть робочим обліковим записом"
             }
         },
         "summary": "{kind} · {count, plural, one {# модель} few {# моделі} many {# моделей} other {# моделі}}",
@@ -82,7 +90,9 @@
             "codexOutdated": "Codex CLI на цій машині застарів",
             "notInChatgptPlan": "Немає у вашому тарифі ChatGPT",
             "notInGrokPlan": "Немає у вашому тарифі Grok",
-            "notInGooglePlan": "Немає у вашому тарифі Google AI"
+            "notInGooglePlan": "Немає у вашому тарифі Google AI",
+            "azureNoQuota": "Немає квоти у вашій підписці Azure",
+            "notInCopilotLicense": "Немає у вашій ліцензії Copilot"
         },
         "pricePerMillion": "{input} вхід · {output} вихід /млн",
         "guide": {
@@ -496,14 +506,14 @@
             "unreachableCloud": "Не вдалося звʼязатися з {host}. Це має бути публічна адреса, яка відповідає.",
             "unreachableLocal": "Не вдалося звʼязатися з {host}. Перевірте, чи сервер працює й доступний для engine.",
             "unauthorized": "Сервер відхилив цей ключ. Перевірте, чи його скопійовано повністю.",
-            "unauthorizedHeaders": "Сервер відхилив запит ({status}). Перевірте, чи ключ і заголовки скопійовано повністю.",
-            "cloudflareAccess": "Cloudflare Access відхилив запит. Додайте його сервісний токен як заголовки: CF-Access-Client-Id і CF-Access-Client-Secret.",
             "forbiddenNoKey": "Сервер відхилив запит без ключа ({status}). За тунелем Ollama потребує --http-host-header localhost:11434 на тунелі. За Cloudflare Access додайте його сервісний токен як заголовки. Інакше вставте ключ, який очікує сервер.",
             "notListed": "Цей сервер не показує список моделей. Введіть ID потрібної.",
             "refused": "Сервер відхилив {model}: {detail}",
             "refusedPlain": "Сервер відхилив {model}.",
             "refusedUnnamedDetail": "Сервер відхилив цю модель: {detail}",
-            "refusedUnnamed": "Сервер відхилив цю модель."
+            "refusedUnnamed": "Сервер відхилив цю модель.",
+            "unauthorizedHeaders": "Сервер відхилив запит ({status}). Перевірте, чи ключ і заголовки скопійовано повністю.",
+            "cloudflareAccess": "Cloudflare Access відхилив запит. Додайте його сервісний токен як заголовки: CF-Access-Client-Id і CF-Access-Client-Secret."
         },
         "headers": {
             "add": "Додати заголовки",
@@ -568,6 +578,73 @@
             "title": "Використовувати {plan} у {brand}?",
             "titleMany": "Використовувати ваші плани ШІ у {brand}?",
             "linked": "Ваш план ШІ підключено до {brand}"
+        }
+    },
+    "azure": {
+        "endpoint": "Кінцева точка",
+        "deployments": "Розгортання",
+        "connect": "Підключити",
+        "endpointInvalid": "Вставте кінцеву точку вашого ресурсу Azure AI Foundry.",
+        "limits": "Ліміти",
+        "perMinute": "{requests} запитів · {tokens} токенів за хвилину",
+        "noQuota": "Квоти ще немає",
+        "requestQuota": "Квота запитів",
+        "addHint": "Розгортання, створене в Azure AI Foundry пізніше.",
+        "deploymentPlaceholder": "назва розгортання",
+        "addDeployment": "Додати розгортання",
+        "signInStep": "Увійти через Microsoft",
+        "signIn": "Увійти через Microsoft",
+        "pickStep": "Підписка та моделі",
+        "createStep": "Створити",
+        "subscription": "Підписка",
+        "resource": "Ресурс",
+        "newResource": "Новий ресурс, Sweden Central (ЄС)",
+        "models": "Моделі",
+        "anyRegion": "Може працювати за межами ЄС",
+        "alreadyDeployed": "Уже розгорнуто",
+        "create": "Створити",
+        "useKey": "Використати кінцеву точку та ключ",
+        "useMicrosoft": "Увійти через Microsoft",
+        "signInFailed": "Вхід через Microsoft не завершився.",
+        "setupFailed": "Azure не зміг завершити налаштування.",
+        "partner": {
+            "organization": "Організація",
+            "country": "Країна",
+            "industry": "Галузь"
+        },
+        "progress": {
+            "creating": "Створення {name}",
+            "reused": "Використання {name}",
+            "deployed": "{model} розгорнуто",
+            "notDeployed": "{model} не розгорнуто: {reason}",
+            "tooSlow": "Azure відповідає надто довго. Спробуйте ще раз за кілька хвилин."
+        },
+        "remarks": {
+            "idle": "Увійдіть за допомогою облікового запису вашої підписки Azure.",
+            "signing-in": "Очікування Microsoft…",
+            "choosing": "Виберіть, де працюватимуть ваші колеги.",
+            "creating": "Налаштування…",
+            "connected": "Ваші колеги можуть працювати на цьому.",
+            "retry": "Щось пішло не так. Спробуйте ще раз."
+        }
+    },
+    "microsoft": {
+        "codeStep": "Отримайте код від Microsoft",
+        "approveStep": "Підтвердьте на сайті Microsoft",
+        "getCode": "Отримати код",
+        "gettingCode": "Отримання коду…",
+        "newCode": "Отримати новий код",
+        "copyCode": "Копіювати код",
+        "enterCode": "Введіть його на <link>сторінці Microsoft</link> і увійдіть робочим обліковим записом. Це вікно саме все підхопить.",
+        "opening": "Microsoft відкривається в новій вкладці",
+        "plans": "Працює з платною ліцензією Microsoft 365 Copilot.",
+        "remarks": {
+            "connected": "Ваші колеги можуть працювати на Copilot.",
+            "starting": "Отримую код",
+            "waiting": "Чекаю на Microsoft",
+            "expired": "Термін дії коду минув.",
+            "retry": "Спробуймо ще раз.",
+            "grabCode": "Спершу отримайте код."
         }
     }
 }

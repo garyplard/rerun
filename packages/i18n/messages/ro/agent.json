@@ -628,7 +628,8 @@
     "modelsShared": {
         "boxManageReason": "Doar un administrator sau un manager al acestui Box poate modifica această setare",
         "creditPaused": "Creditele {brand} sunt suspendate",
-        "creditNotIncluded": "Planul dumneavoastră nu include credite {brand}"
+        "creditNotIncluded": "Planul dumneavoastră nu include credite {brand}",
+        "requestQuota": "Cotă de solicitări"
     },
     "modelSelector": {
         "setUp": "Configurați un model",
@@ -687,6 +688,11 @@
                 "plan": "Google AI Pro sau Ultra",
                 "hint": "Conectați-vă cu contul Google",
                 "nudge": "Aveți Google AI Pro?"
+            },
+            "microsoft": {
+                "plan": "Microsoft 365 Copilot",
+                "hint": "Conectați-vă cu contul de serviciu",
+                "nudge": "Aveți Microsoft 365 Copilot?"
             }
         },
         "hints": {
@@ -697,7 +703,9 @@
             "google": "Modele Gemini",
             "openrouter": "Toate modelele",
             "grok": "SuperGrok",
-            "antigravity": "Pro sau Ultra"
+            "antigravity": "Pro sau Ultra",
+            "azure": "Bugetul companiei dumneavoastră",
+            "microsoft": "Business sau Enterprise"
         },
         "pitchHeading": "Folosiți abonamentul pe care îl plătiți deja",
         "connect": "Conectați",

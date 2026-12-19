@@ -808,7 +808,8 @@
             "claude": "Claude Pro hoặc Max",
             "codex": "ChatGPT Plus hoặc Pro",
             "grok": "SuperGrok",
-            "antigravity": "Google AI"
+            "antigravity": "Google AI",
+            "microsoft": "Microsoft 365 Copilot"
         },
         "arguments": {
             "ownPlan": {

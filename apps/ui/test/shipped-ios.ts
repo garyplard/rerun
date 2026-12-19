@@ -25,7 +25,13 @@ export const shippedIosAgentModelsSchema = shippedIos.agentModels
 export const shippedIosAgentViewSchema = shippedIos.agentView
 
 // Every build, iOS and Android, from before Grok.
-export const shippedBeforeGrok = shippedSchemas(providerSchema.exclude(['grok', 'antigravity']))
+export const shippedBeforeGrok = shippedSchemas(providerSchema.exclude(['grok', 'antigravity', 'azure', 'microsoft']))
 
 // Every build, iOS and Android, from before Gemini by the Google AI plan (Antigravity).
-export const shippedBeforeAntigravity = shippedSchemas(providerSchema.exclude(['antigravity']))
+export const shippedBeforeAntigravity = shippedSchemas(providerSchema.exclude(['antigravity', 'azure', 'microsoft']))
+
+// Every build, iOS and Android, from before Microsoft Azure.
+export const shippedBeforeAzure = shippedSchemas(providerSchema.exclude(['azure', 'microsoft']))
+
+// Every build, iOS and Android, from before Microsoft 365 Copilot.
+export const shippedBeforeMicrosoft = shippedSchemas(providerSchema.exclude(['microsoft']))

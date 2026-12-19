@@ -3,6 +3,7 @@ import { siteOfInput } from './browser-sites.js'
 import { coworkerLookSchema } from './coworker-look.js'
 import { OPENCODE_DEFAULT_MODEL } from './opencode.js'
 import { AGY_DEFAULT_MODEL } from './antigravity.js'
+import { COPILOT_DEFAULT_MODEL } from './microsoft.js'
 import { modelRouteListSchema } from './model-route.js'
 import { reasoningEffortSchema } from './reasoning-effort.js'
 import { tokenAuthMethodSchema } from './mcp-oauth-client.js'
@@ -84,7 +85,7 @@ export const SELF_IMPROVEMENT_KEYS = Object.keys(selfImprovementSchema.shape) as
 // acts outside or writes beyond its own notes. `self` is `selfImprovement.enabled`.
 export const READ_ONLY_OFF_TOOLS: readonly (ToolKey | 'self')[] = ['shell', 'computer', 'remoteComputers', 'sharedDb', 'schedule', 'trigger', 'callAgent', 'createAgent', 'delegate', 'paidData', 'hub', 'self']
 
-export const providerSchema = z.enum(['rerun', 'anthropic', 'claude', 'codex', 'openai', 'google', 'openrouter', 'opencode', 'custom', 'grok', 'antigravity'])
+export const providerSchema = z.enum(['rerun', 'anthropic', 'claude', 'codex', 'openai', 'google', 'openrouter', 'opencode', 'custom', 'grok', 'antigravity', 'azure', 'microsoft'])
 export type Provider = z.infer<typeof providerSchema>
 
 // The names the boxes know the Rerun models by. Aliases, not OpenRouter ids: the hub proxy resolves
@@ -133,6 +134,10 @@ export const DEFAULT_PROVIDER_MODEL: Record<Provider, string> = {
     custom: '',
     grok: 'grok-4.6',
     antigravity: AGY_DEFAULT_MODEL,
+    // An Azure resource serves the deployments its owner created, under names of their own: a
+    // connection runs the first one it lists, as a custom endpoint does.
+    azure: '',
+    microsoft: COPILOT_DEFAULT_MODEL,
 }
 
 // How much prose the agent addresses to the user, independent of how much work it does. `normal`

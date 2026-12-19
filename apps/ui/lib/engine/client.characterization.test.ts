@@ -407,6 +407,8 @@ describe('engine capabilities', () => {
             [
                 'supportsAgentBackups',
                 'supportsAntigravity',
+                'supportsAzure',
+                'supportsMicrosoft',
                 'supportsApprover',
                 'supportsAutomationEffort',
                 'supportsBrainSearch',

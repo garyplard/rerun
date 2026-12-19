@@ -7,11 +7,13 @@ import { useClaudeOAuth } from '@/components/connections/use-claude-oauth'
 import { useCodexDeviceAuth } from '@/components/connections/use-codex-device-auth'
 import { useGrokDeviceAuth, type GrokSignInTarget } from '@/components/connections/use-grok-device-auth'
 import { useAntigravitySignIn } from '@/components/connections/use-antigravity-sign-in'
+import { useMicrosoftSignIn } from '@/components/connections/use-microsoft-sign-in'
 
 import { ChatGptPlanSteps } from './ChatGptPlanSteps'
 import { ClaudePlanSteps } from './ClaudePlanSteps'
 import { GrokPlanSteps } from './GrokPlanSteps'
 import { AntigravityPlanSteps } from './AntigravityPlanSteps'
+import { MicrosoftPlanSteps } from './MicrosoftPlanSteps'
 import type { TrackStep } from './ForemanTrack'
 
 type MutationResult = { success: boolean; error?: string }
@@ -31,6 +33,7 @@ type PlanConnectProps = {
 export function PlanConnect({ provider, ...props }: PlanConnectProps) {
     if (provider === 'grok') return <GrokPlanConnect {...props} />
     if (provider === 'antigravity') return <AntigravityPlanConnect {...props} />
+    if (provider === 'microsoft') return <MicrosoftPlanConnect {...props} />
     return provider === 'claude' ? <ClaudePlanConnect {...props} /> : <ChatGptPlanConnect {...props} />
 }
 
@@ -49,6 +52,11 @@ function ChatGptPlanConnect({ onKeys, surface, lastStep }: ProviderConnectProps)
 function GrokPlanConnect({ onSignedIn, target, surface, lastStep }: ProviderConnectProps) {
     const auth = useGrokDeviceAuth(onSignedIn, surface, target)
     return <GrokPlanSteps auth={auth} lastStep={lastStep} />
+}
+
+function MicrosoftPlanConnect({ onSignedIn, target, surface, lastStep }: ProviderConnectProps) {
+    const auth = useMicrosoftSignIn(onSignedIn, surface, target)
+    return <MicrosoftPlanSteps auth={auth} lastStep={lastStep} />
 }
 
 function AntigravityPlanConnect({ onSignedIn, target, surface, lastStep }: ProviderConnectProps) {

@@ -628,7 +628,8 @@
     "modelsShared": {
         "boxManageReason": "Nur ein Admin oder Manager dieser Box kann das ändern",
         "creditPaused": "{brand}-Guthaben ist pausiert",
-        "creditNotIncluded": "Dein Tarif enthält kein {brand}-Guthaben"
+        "creditNotIncluded": "Dein Tarif enthält kein {brand}-Guthaben",
+        "requestQuota": "Anfragekontingent"
     },
     "modelSelector": {
         "setUp": "Modell einrichten",
@@ -687,6 +688,11 @@
                 "plan": "Google AI Pro oder Ultra",
                 "hint": "Mit deinem Google-Konto anmelden",
                 "nudge": "Hast du Google AI Pro?"
+            },
+            "microsoft": {
+                "plan": "Microsoft 365 Copilot",
+                "hint": "Melde dich mit deinem Arbeitskonto an",
+                "nudge": "Hast du Microsoft 365 Copilot?"
             }
         },
         "hints": {
@@ -697,7 +703,9 @@
             "google": "Gemini-Modelle",
             "openrouter": "Alle Modelle",
             "grok": "SuperGrok",
-            "antigravity": "Pro oder Ultra"
+            "antigravity": "Pro oder Ultra",
+            "azure": "Das Budget deines Unternehmens",
+            "microsoft": "Business oder Enterprise"
         },
         "pitchHeading": "Nutze den Plan, für den du schon zahlst",
         "connect": "Verbinden",

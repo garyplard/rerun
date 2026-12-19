@@ -5,6 +5,8 @@ import { OPENCODE_DEFAULT_MODEL, isFreeOpencodeModel, providerModelSchema, type 
 import { OPENCODE_SNAPSHOT } from './opencode-snapshot.js'
 import { AGY_DEFAULT_MODEL, agyModelId } from './antigravity.js'
 import { reasoningEffortSchema } from './reasoning-effort.js'
+import { azureConfigSchema } from './azure.js'
+import { COPILOT_DEFAULT_MODEL, COPILOT_TONES } from './microsoft.js'
 
 // The API a `custom` endpoint is spoken to in. Azure's reasoning models refuse tools over chat
 // completions and take them over Responses.
@@ -32,6 +34,9 @@ export const connectionConfigSchema = z.object({
     vision: z.boolean().optional(),
     // Absent is `chat`, what every endpoint was spoken to in before the choice existed.
     wire: customWireSchema.optional(),
+    // The deployments of a Microsoft Azure resource, their format and their limits, and the models its
+    // subscription had no quota for. Absent on every other provider.
+    azure: azureConfigSchema.optional(),
     createdAt: z.string(),
 })
 export type ConnectionConfig = z.infer<typeof connectionConfigSchema>
@@ -111,7 +116,7 @@ export type CliModels = z.infer<typeof cliModelsSchema>
 // The 1M-context variants of a Claude model run on the same binary entry as the model itself.
 const cliModelKey = (id: string): string => id.replace(/\[1m\]$/, '')
 
-const ACCOUNT_LISTED_PROVIDERS: ReadonlySet<Provider> = new Set(['codex', 'grok', 'antigravity'])
+const ACCOUNT_LISTED_PROVIDERS: ReadonlySet<Provider> = new Set(['codex', 'grok', 'antigravity', 'microsoft'])
 
 // Without a reading nothing is refused: a probe that failed must never lock models that work.
 export function cliServesModel(provider: Provider, cliModels: CliModels | null | undefined, id: string): boolean {
@@ -188,15 +193,7 @@ export const connectionsListSchema = z.object({
 })
 export type ConnectionsList = z.infer<typeof connectionsListSchema>
 
-export const createConnectionSchema = z.object({
-    name: z.string().min(1),
-    provider: providerSchema,
-    models: z.array(z.string()).default([]),
-    baseUrl: z.url().or(z.literal('')).optional(),
-    extraModels: z.array(z.string()).default([]),
-    contextWindow: z.number().int().positive().nullable().optional(),
-    vision: z.boolean().optional(),
-    wire: customWireSchema.optional(),
+export const createConnectionSchema = connectionConfigSchema.omit({ createdAt: true }).extend({
     keys: z.record(z.string(), z.string()).default({}),
 })
 export type CreateConnectionInput = z.infer<typeof createConnectionSchema>
@@ -211,6 +208,7 @@ export const updateConnectionSchema = z.object({
     contextWindow: z.number().int().positive().nullable().optional(),
     vision: z.boolean().optional(),
     wire: customWireSchema.optional(),
+    azure: azureConfigSchema.optional(),
 })
 export type UpdateConnectionInput = z.infer<typeof updateConnectionSchema>
 
@@ -257,6 +255,10 @@ export const CONNECTION_TOKEN_KEY: Record<z.infer<typeof providerSchema>, string
     // The Google refresh token `agy` signed in with. The CLI keeps it in its own file, which the
     // engine writes back from here when the folder is gone (a restored data-dir, a moved box).
     antigravity: 'ANTIGRAVITY_OAUTH_REFRESH_TOKEN',
+    // The key of the Azure resource, one of the two `listKeys` gives.
+    azure: 'AZURE_API_KEY',
+    // The access token of the Microsoft 365 web app's sign-in, refreshed by the engine.
+    microsoft: 'MICROSOFT_OAUTH_TOKEN',
 }
 
 // What is wrong with a value about to be stored as a Claude subscription token, or null when it
@@ -288,6 +290,10 @@ export const CONNECTION_SATELLITE_KEYS: Record<z.infer<typeof providerSchema>, s
     grok: ['GROK_OAUTH_REFRESH_TOKEN', 'GROK_OAUTH_ID_TOKEN', 'GROK_OAUTH_ACCOUNT_ID', 'GROK_OAUTH_EXPIRES_AT'],
     // The Google account it signed in as: one account per connection, a second sign-in of it is refused.
     antigravity: ['ANTIGRAVITY_ACCOUNT_EMAIL'],
+    azure: [],
+    // `ACCOUNT` is the work account it signed in as (one account per connection), `AGENT_ID` its Copilot
+    // Studio agent, `MODELS` the models its licence served when it signed in.
+    microsoft: ['MICROSOFT_OAUTH_REFRESH_TOKEN', 'MICROSOFT_OAUTH_EXPIRES_AT', 'MICROSOFT_ACCOUNT', 'MICROSOFT_AGENT_ID', 'MICROSOFT_MODELS'],
 }
 
 // Every env var name that used to live on an agent and now belongs to a connection. What the boot
@@ -382,6 +388,11 @@ export const DEFAULT_CONNECTION_MODELS: Record<z.infer<typeof providerSchema>, s
     // a connection runs (`cliServesModel`). The Orchestrator models drive Antigravity's own sub-agents,
     // which Rerun closes: they are never offered.
     antigravity: [AGY_DEFAULT_MODEL, agyModelId('gemini-4-neon'), agyModelId('gemini-4-carbon'), agyModelId('claude-sonnet-5-5'), agyModelId('claude-opus-5-5'), agyModelId('gemini-4-argon'), agyModelId('gpt-oss-120b')],
+    // The resource's deployments, read off it or created with it.
+    azure: [],
+    // GPT-5.6 Think first: the model that follows Rerun's tools best (16/12/2026). What the licence serves
+    // the account decides (`cliServesModel`).
+    microsoft: [COPILOT_DEFAULT_MODEL, ...Object.keys(COPILOT_TONES).filter(model => model !== COPILOT_DEFAULT_MODEL)],
 }
 
 // How a connection names itself when nobody has yet: the boot migration builds "Claude (Theo)"
@@ -398,6 +409,8 @@ export const PROVIDER_LABELS: Record<z.infer<typeof providerSchema>, string> = {
     custom: 'Custom',
     grok: 'Grok',
     antigravity: 'Gemini',
+    azure: 'Microsoft Azure',
+    microsoft: 'Microsoft 365 Copilot',
 }
 
 // The model the app's picker offers for one coworker, grouped and labelled by the hub with the web
@@ -553,42 +566,3 @@ export const workspaceDefaultInputSchema = z.union([modelChoiceSchema, z.object(
 export type WorkspaceDefaultInput = z.infer<typeof workspaceDefaultInputSchema>
 
 export const aiConnectionCreatedSchema = z.object({ connectionId: z.string() })
-
-// `ticket` is what the hub keeps of the sign-in (the PKCE pair, the device code), sealed and bound to
-// the person who started it: the phone carries it back, it never reads it.
-export const claudeSignInStartSchema = z.object({ authorizeUrl: z.string(), ticket: z.string() })
-export type ClaudeSignInStart = z.infer<typeof claudeSignInStartSchema>
-
-// The exchange and the write happen in the same hub call, so the subscription tokens never reach
-// the phone. `connectionId` signs an existing connection in again instead of adding one.
-export const claudeSignInFinishInputSchema = z.object({
-    code: z.string().trim().min(1),
-    ticket: z.string().min(1),
-    connectionId: z.string().optional(),
-    name: z.string().trim().min(1).optional(),
-})
-export type ClaudeSignInFinishInput = z.infer<typeof claudeSignInFinishInputSchema>
-
-export const codexSignInStartSchema = z.object({ ticket: z.string(), userCode: z.string(), verificationUrl: z.string(), pollIntervalMs: z.number(), expiresAt: z.number() })
-export type CodexSignInStart = z.infer<typeof codexSignInStartSchema>
-
-export const codexSignInPollInputSchema = z.object({
-    ticket: z.string().min(1),
-    connectionId: z.string().optional(),
-    name: z.string().trim().min(1).optional(),
-})
-export type CodexSignInPollInput = z.infer<typeof codexSignInPollInputSchema>
-
-export const codexSignInPollSchema = z.discriminatedUnion('status', [z.object({ status: z.literal('pending') }), z.object({ status: z.literal('connected'), connectionId: z.string() })])
-export type CodexSignInPoll = z.infer<typeof codexSignInPollSchema>
-
-// Grok signs in with a device code as well, and the hub answers in the same shapes: the code to type
-// with a sealed ticket, then pending until the connection is stored. The tokens never leave the hub.
-// `slowDown` is xAI asking for more room between polls (RFC 8628): whoever polls adds
-// `GROK_SLOW_DOWN_STEP_MS` to its interval, for this poll and every one after it.
-export const grokSignInStartSchema = codexSignInStartSchema
-export type GrokSignInStart = CodexSignInStart
-export const grokSignInPollInputSchema = codexSignInPollInputSchema
-export type GrokSignInPollInput = CodexSignInPollInput
-export const grokSignInPollSchema = z.discriminatedUnion('status', [z.object({ status: z.literal('pending'), slowDown: z.boolean().optional() }), z.object({ status: z.literal('connected'), connectionId: z.string() })])
-export type GrokSignInPoll = z.infer<typeof grokSignInPollSchema>

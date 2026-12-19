@@ -3,6 +3,8 @@ import { z } from 'zod'
 import { featureRequestSendSchema } from './chat-hitl.js'
 import { hubForemanSideQuestionRequestSchema, hubSideQuestionRequestSchema, sideQuestionErrorSchema, sideQuestionReplySchema } from './chat-side-question.js'
 import { antigravitySignInFinishInputSchema, antigravitySignInStartSchema } from './antigravity.js'
+import { microsoftSignInPollInputSchema, microsoftSignInStartInputSchema, microsoftSignInStartSchema, microsoftSignInStatusSchema } from './microsoft.js'
+import { claudeSignInFinishInputSchema, claudeSignInStartSchema, codexSignInPollInputSchema, codexSignInPollSchema, codexSignInStartSchema, grokSignInPollInputSchema, grokSignInPollSchema, grokSignInStartSchema } from './plan-sign-in.js'
 import { agentKeysListSchema, createCoworkerSchema, createdCoworkerSchema, updateAgentKeysSchema, updateCoworkerSchema } from './agent.js'
 import { accountDeletionStatusSchema, appSessionSchema, backupCodeRequestSchema, deleteAccountRequestSchema, emailCodePreparedSchema, emailCodeRequestSchema, passkeyAloneSignInRequestSchema, passkeyOptionsSchema, passkeySignInRequestSchema, phoneCodeRequestSchema, phoneCodeSentSchema, phoneSignInRequestSchema, raisedSessionSchema, signInRefusalSchema } from './app-auth.js'
 import { agentViewSchema, boardAgentSchema, boxSchema, coworkerEmailViewSchema, workspaceSummarySchema } from './board.js'
@@ -16,14 +18,6 @@ import {
     agentModelsSchema,
     aiConnectionCreatedSchema,
     aiConnectionsViewSchema,
-    claudeSignInFinishInputSchema,
-    claudeSignInStartSchema,
-    codexSignInPollInputSchema,
-    codexSignInPollSchema,
-    codexSignInStartSchema,
-    grokSignInPollInputSchema,
-    grokSignInPollSchema,
-    grokSignInStartSchema,
     connectionUsageSchema,
     modelPinInputSchema,
     modelPinsSchema,
@@ -379,6 +373,8 @@ export const mobileApi = {
     pollGrokSignIn: hubEndpoint({ method: 'POST', path: '/api/v1/ai-connections/grok/poll', body: grokSignInPollInputSchema, response: grokSignInPollSchema, errors: { 400: hubErrorSchema, ...NO_PLAN } }),
     startAntigravitySignIn: hubEndpoint({ method: 'POST', path: '/api/v1/ai-connections/antigravity/start', response: antigravitySignInStartSchema, errors: { 400: hubErrorSchema, ...NO_PLAN } }),
     finishAntigravitySignIn: hubEndpoint({ method: 'POST', path: '/api/v1/ai-connections/antigravity/finish', body: antigravitySignInFinishInputSchema, response: aiConnectionCreatedSchema, errors: { 400: hubErrorSchema, 404: hubErrorSchema, ...NO_PLAN } }),
+    startMicrosoftSignIn: hubEndpoint({ method: 'POST', path: '/api/v1/ai-connections/microsoft/start', body: microsoftSignInStartInputSchema, response: microsoftSignInStartSchema, errors: { 400: hubErrorSchema, ...NO_PLAN } }),
+    pollMicrosoftSignIn: hubEndpoint({ method: 'POST', path: '/api/v1/ai-connections/microsoft/poll', body: microsoftSignInPollInputSchema, response: microsoftSignInStatusSchema, errors: { 400: hubErrorSchema, 404: hubErrorSchema, ...NO_PLAN } }),
 
     // The pop-in that offers to connect an AI plan (`planNudgeDue`): when it was shown on the workspace,
     // and one more show, kept before it opens and refused while the last one is too recent.

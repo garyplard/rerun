@@ -320,10 +320,14 @@ function StuckHint({ expired, workspacePlan }: { expired: boolean; workspacePlan
     )
 }
 
-export type GrokPhase = 'idle' | 'starting' | 'waiting' | 'connected'
+export type DeviceCodePhase = 'idle' | 'starting' | 'waiting' | 'connected'
+export type GrokPhase = DeviceCodePhase
+export type MicrosoftPhase = DeviceCodePhase
 
-type GrokSignInProps = {
-    phase: GrokPhase
+type DeviceCodeLabels = { codeStep: string; approveStep: string; getCode: string; gettingCode: string; getNewCode: string; copyCode: string; openProvider: string; enterHint: string; plans: string; expired: string }
+
+type DeviceCodeSignInProps = {
+    phase: DeviceCodePhase
     pending: { userCode: string; verificationUrl: string } | null
     expired: boolean
     error: string | null
@@ -332,11 +336,10 @@ type GrokSignInProps = {
     onBack: () => void
 }
 
-// The web's GrokPlanSteps: get a code, approve it on xAI's page. Nothing to switch on first, unlike
-// ChatGPT: xAI takes a code from any account it signs in.
-export function GrokSignIn({ phase, pending, expired, error, onGetCode, ending, onBack }: GrokSignInProps) {
+// Get a code, approve it on the provider's own page in the phone's browser: Grok and Microsoft 365
+// Copilot sign in the same way, their words carried in `labels`.
+function DeviceCodeSignIn({ title, provider, testID, labels, phase, pending, expired, error, onGetCode, ending, onBack }: DeviceCodeSignInProps & { title: string; provider: 'grok' | 'microsoft'; testID: string; labels: DeviceCodeLabels }) {
     const theme = useTheme()
-    const t = useTranslations('mobileProviders.grok')
     const tEnding = useTranslations('mobileProviders.ending')
     const [copied, setCopied] = useState(false)
     const linked = phase === 'connected'
@@ -350,44 +353,44 @@ export function GrokSignIn({ phase, pending, expired, error, onGetCode, ending, 
     }
 
     return (
-        <SheetFrame title="Grok" onBack={onBack}>
+        <SheetFrame title={title} onBack={onBack}>
             <StepTrack
                 at={linked ? 2 : waiting ? 1 : 0}
                 done={linked ? 3 : waiting ? 1 : 0}
                 steps={[
                     {
-                        title: t('codeStep'),
+                        title: labels.codeStep,
                         body:
                             linked || waiting ? null : (
                                 <View style={{ gap: spacing.sm }}>
                                     <View style={{ alignSelf: 'flex-start' }}>
-                                        <Button label={phase === 'starting' ? t('gettingCode') : expired || error ? t('getNewCode') : t('getCode')} icon={<ProviderLogo provider="grok" size={16} color={theme.primaryForeground} />} onPress={onGetCode} loading={phase === 'starting'} />
+                                        <Button label={phase === 'starting' ? labels.gettingCode : expired || error ? labels.getNewCode : labels.getCode} icon={<ProviderLogo provider={provider} size={16} color={theme.primaryForeground} />} onPress={onGetCode} loading={phase === 'starting'} />
                                     </View>
                                     <AppText variant="footnote" tone="muted">
-                                        {expired ? t('expired') : t('plans')}
+                                        {expired ? labels.expired : labels.plans}
                                     </AppText>
                                     <ErrorLine error={error} />
                                 </View>
                             ),
                     },
                     {
-                        title: t('approveStep'),
+                        title: labels.approveStep,
                         // The code stays in sight here: the step that handed it out is folded once it is done.
                         body: waiting ? (
                             <View style={{ gap: spacing.md }}>
-                                <Pressable onPress={copy} accessibilityRole="button" accessibilityLabel={t('copyCode')} testID="grok-code" style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, borderRadius: radius.md, borderCurve: 'continuous', paddingVertical: spacing.md, paddingLeft: spacing.lg, paddingRight: spacing.md, backgroundColor: pressed ? theme.secondary : theme.muted })}>
+                                <Pressable onPress={copy} accessibilityRole="button" accessibilityLabel={labels.copyCode} testID={testID} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, borderRadius: radius.md, borderCurve: 'continuous', paddingVertical: spacing.md, paddingLeft: spacing.lg, paddingRight: spacing.md, backgroundColor: pressed ? theme.secondary : theme.muted })}>
                                     <AppText numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.2} style={{ flex: 1, fontFamily: fonts.mono, fontSize: 22, lineHeight: 28, letterSpacing: 4, color: theme.foreground, writingDirection: 'ltr' }}>
                                         {pending.userCode}
                                     </AppText>
                                     <Icon name={copied ? 'check' : 'copy'} size={17} color={theme.foreground} />
                                 </Pressable>
                                 <View style={{ alignSelf: 'flex-start' }}>
-                                    <Button label={t('openXai')} symbol="arrow-up-right" variant="outline" onPress={() => WebBrowser.openBrowserAsync(pending.verificationUrl)} />
+                                    <Button label={labels.openProvider} symbol="arrow-up-right" variant="outline" onPress={() => WebBrowser.openBrowserAsync(pending.verificationUrl)} />
                                 </View>
                                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
                                     <ActivityIndicator size="small" color={theme.mutedForeground} />
                                     <AppText variant="footnote" tone="muted" style={{ flex: 1 }}>
-                                        {t('enterHint')}
+                                        {labels.enterHint}
                                     </AppText>
                                 </View>
                             </View>
@@ -398,4 +401,19 @@ export function GrokSignIn({ phase, pending, expired, error, onGetCode, ending, 
             />
         </SheetFrame>
     )
+}
+
+// Get a code, approve it on xAI's page. Nothing to switch on first, unlike ChatGPT.
+export function GrokSignIn(props: DeviceCodeSignInProps) {
+    const t = useTranslations('mobileProviders.grok')
+    const labels: DeviceCodeLabels = { codeStep: t('codeStep'), approveStep: t('approveStep'), getCode: t('getCode'), gettingCode: t('gettingCode'), getNewCode: t('getNewCode'), copyCode: t('copyCode'), openProvider: t('openXai'), enterHint: t('enterHint'), plans: t('plans'), expired: t('expired') }
+    return <DeviceCodeSignIn {...props} title="Grok" provider="grok" testID="grok-code" labels={labels} />
+}
+
+// The person types a short code on Microsoft's page and signs in with their work account (two-step
+// included); the machine polls for the approval and makes the connection.
+export function MicrosoftSignIn(props: DeviceCodeSignInProps) {
+    const t = useTranslations('mobileProviders.microsoft')
+    const labels: DeviceCodeLabels = { codeStep: t('codeStep'), approveStep: t('approveStep'), getCode: t('getCode'), gettingCode: t('gettingCode'), getNewCode: t('getNewCode'), copyCode: t('copyCode'), openProvider: t('openMicrosoft'), enterHint: t('enterHint'), plans: t('plans'), expired: t('expired') }
+    return <DeviceCodeSignIn {...props} title="Microsoft 365 Copilot" provider="microsoft" testID="microsoft-code" labels={labels} />
 }

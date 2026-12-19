@@ -36,7 +36,7 @@ export type DeviceCodeSignIn<Code extends DeviceCode> = {
 }
 
 export type DeviceCodeSignInOptions<Code extends DeviceCode, Approval> = {
-    provider: 'codex' | 'grok'
+    provider: 'codex' | 'grok' | 'microsoft'
     surface: AiConnectionSurface
     start: () => Promise<DeviceCodeStart<Code>>
     poll: (code: Code) => Promise<DeviceCodePoll<Approval>>

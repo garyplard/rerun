@@ -628,7 +628,8 @@
     "modelsShared": {
         "boxManageReason": "רק מנהל מערכת או מנהל של ה-Box הזה יכול לשנות את זה",
         "creditPaused": "קרדיטי {brand} מושהים",
-        "creditNotIncluded": "המנוי שלך לא כולל קרדיטים של {brand}"
+        "creditNotIncluded": "המנוי שלך לא כולל קרדיטים של {brand}",
+        "requestQuota": "מכסת בקשות"
     },
     "modelSelector": {
         "setUp": "להגדיר מודל",
@@ -687,6 +688,11 @@
                 "plan": "Google AI Pro או Ultra",
                 "hint": "התחברו עם חשבון Google שלכם",
                 "nudge": "יש לכם Google AI Pro?"
+            },
+            "microsoft": {
+                "plan": "Microsoft 365 Copilot",
+                "hint": "התחבר עם חשבון העבודה שלך",
+                "nudge": "יש לך Microsoft 365 Copilot?"
             }
         },
         "hints": {
@@ -697,7 +703,9 @@
             "google": "מודלים של Gemini",
             "openrouter": "כל המודלים",
             "grok": "SuperGrok",
-            "antigravity": "Pro או Ultra"
+            "antigravity": "Pro או Ultra",
+            "azure": "התקציב של החברה שלך",
+            "microsoft": "Business או Enterprise"
         },
         "pitchHeading": "לפעול על התוכנית שאתה כבר משלם עליה",
         "connect": "להתחבר",

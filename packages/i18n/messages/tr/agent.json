@@ -628,7 +628,8 @@
     "modelsShared": {
         "boxManageReason": "Bunu yalnızca bu Box'ın yöneticisi veya sorumlusu değiştirebilir",
         "creditPaused": "{brand} kredileri duraklatıldı",
-        "creditNotIncluded": "Planınız {brand} kredisi içermiyor"
+        "creditNotIncluded": "Planınız {brand} kredisi içermiyor",
+        "requestQuota": "İstek kotası"
     },
     "modelSelector": {
         "setUp": "Model kur",
@@ -687,6 +688,11 @@
                 "plan": "Google AI Pro veya Ultra",
                 "hint": "Google hesabınızla giriş yapın",
                 "nudge": "Google AI Pro'nuz var mı?"
+            },
+            "microsoft": {
+                "plan": "Microsoft 365 Copilot",
+                "hint": "Çalışma hesabınızla oturum açın",
+                "nudge": "Microsoft 365 Copilot var mı?"
             }
         },
         "hints": {
@@ -697,7 +703,9 @@
             "google": "Gemini modelleri",
             "openrouter": "Tüm modeller",
             "grok": "SuperGrok",
-            "antigravity": "Pro veya Ultra"
+            "antigravity": "Pro veya Ultra",
+            "azure": "Şirketinizin bütçesi",
+            "microsoft": "Business veya Enterprise"
         },
         "pitchHeading": "Zaten ödediğiniz planla çalıştırın",
         "connect": "Bağla",

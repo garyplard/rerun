@@ -45,6 +45,14 @@
             "antigravity": {
                 "title": "Google AI Pro oder Ultra",
                 "hint": "Mit deinem Google-Konto anmelden"
+            },
+            "azure": {
+                "title": "Microsoft Azure",
+                "hint": "Das Azure-Budget deines Unternehmens"
+            },
+            "microsoft": {
+                "title": "Microsoft 365 Copilot",
+                "hint": "Melde dich mit deinem Arbeitskonto an"
             }
         },
         "summary": "{kind} · {count, plural, one {# Modell} other {# Modelle}}",
@@ -82,7 +90,9 @@
             "codexOutdated": "Codex CLI auf dieser Box veraltet",
             "notInChatgptPlan": "Nicht in deinem ChatGPT-Tarif",
             "notInGrokPlan": "Nicht in deinem Grok-Abo enthalten",
-            "notInGooglePlan": "Nicht in deinem Google-AI-Abo enthalten"
+            "notInGooglePlan": "Nicht in deinem Google-AI-Abo enthalten",
+            "azureNoQuota": "Kein Kontingent in deinem Azure-Abonnement",
+            "notInCopilotLicense": "Nicht in deiner Copilot-Lizenz"
         },
         "pricePerMillion": "{input} rein · {output} raus /M",
         "guide": {
@@ -496,14 +506,14 @@
             "unreachableCloud": "{host} war nicht erreichbar. Es muss eine öffentliche Adresse sein, die antwortet.",
             "unreachableLocal": "{host} war nicht erreichbar. Prüfe, ob der Server läuft und von der Engine erreichbar ist.",
             "unauthorized": "Der Server hat diesen Schlüssel abgelehnt. Prüfe, ob er vollständig kopiert wurde.",
-            "unauthorizedHeaders": "Der Server hat die Anfrage abgelehnt ({status}). Prüfe, ob der Schlüssel und die Header vollständig kopiert wurden.",
-            "cloudflareAccess": "Cloudflare Access hat die Anfrage abgewiesen. Füge sein Service-Token als Header hinzu: CF-Access-Client-Id und CF-Access-Client-Secret.",
             "forbiddenNoKey": "Der Server hat die Anfrage ohne Schlüssel abgelehnt ({status}). Hinter einem Tunnel braucht Ollama --http-host-header localhost:11434 am Tunnel. Hinter Cloudflare Access füge dessen Service-Token als Header hinzu. Sonst füge den Schlüssel ein, den der Server erwartet.",
             "notListed": "Dieser Server listet seine Modelle nicht auf. Gib die ID des Modells ein, das laufen soll.",
             "refused": "Der Server hat {model} abgelehnt: {detail}",
             "refusedPlain": "Der Server hat {model} abgelehnt.",
             "refusedUnnamedDetail": "Der Server hat dieses Modell abgelehnt: {detail}",
-            "refusedUnnamed": "Der Server hat dieses Modell abgelehnt."
+            "refusedUnnamed": "Der Server hat dieses Modell abgelehnt.",
+            "unauthorizedHeaders": "Der Server hat die Anfrage abgelehnt ({status}). Prüfe, ob der Schlüssel und die Header vollständig kopiert wurden.",
+            "cloudflareAccess": "Cloudflare Access hat die Anfrage abgewiesen. Füge sein Service-Token als Header hinzu: CF-Access-Client-Id und CF-Access-Client-Secret."
         },
         "headers": {
             "add": "Header hinzufügen",
@@ -568,6 +578,73 @@
             "title": "{plan} in {brand} verwenden?",
             "titleMany": "Deine KI-Abos in {brand} verwenden?",
             "linked": "Dein KI-Abo mit {brand} verbunden"
+        }
+    },
+    "azure": {
+        "endpoint": "Endpunkt",
+        "deployments": "Bereitstellungen",
+        "connect": "Verbinden",
+        "endpointInvalid": "Füge den Endpunkt deiner Azure-AI-Foundry-Ressource ein.",
+        "limits": "Limits",
+        "perMinute": "{requests} Anfragen · {tokens} Tokens pro Minute",
+        "noQuota": "Noch kein Kontingent",
+        "requestQuota": "Anfragekontingent",
+        "addHint": "Eine seitdem in Azure AI Foundry erstellte Bereitstellung.",
+        "deploymentPlaceholder": "Name der Bereitstellung",
+        "addDeployment": "Bereitstellung hinzufügen",
+        "signInStep": "Mit Microsoft anmelden",
+        "signIn": "Mit Microsoft anmelden",
+        "pickStep": "Abonnement und Modelle",
+        "createStep": "Erstellen",
+        "subscription": "Abonnement",
+        "resource": "Ressource",
+        "newResource": "Neue Ressource, Sweden Central (EU)",
+        "models": "Modelle",
+        "anyRegion": "Läuft eventuell außerhalb der EU",
+        "alreadyDeployed": "Bereits bereitgestellt",
+        "create": "Erstellen",
+        "useKey": "Endpunkt und Schlüssel verwenden",
+        "useMicrosoft": "Mit Microsoft anmelden",
+        "signInFailed": "Die Microsoft-Anmeldung wurde nicht abgeschlossen.",
+        "setupFailed": "Azure konnte die Einrichtung nicht abschließen.",
+        "partner": {
+            "organization": "Organisation",
+            "country": "Land",
+            "industry": "Branche"
+        },
+        "progress": {
+            "creating": "{name} wird erstellt",
+            "reused": "{name} wird verwendet",
+            "deployed": "{model} bereitgestellt",
+            "notDeployed": "{model} nicht bereitgestellt: {reason}",
+            "tooSlow": "Azure braucht zu lange. Versuche es in ein paar Minuten erneut."
+        },
+        "remarks": {
+            "idle": "Melde dich mit dem Konto deines Azure-Abonnements an.",
+            "signing-in": "Warten auf Microsoft…",
+            "choosing": "Wähle, wo deine Coworker laufen.",
+            "creating": "Wird eingerichtet…",
+            "connected": "Deine Coworker können darauf laufen.",
+            "retry": "Fehler. Versuche es erneut."
+        }
+    },
+    "microsoft": {
+        "codeStep": "Hol dir einen Code von Microsoft",
+        "approveStep": "Bestätige ihn bei Microsoft",
+        "getCode": "Code holen",
+        "gettingCode": "Code wird geholt…",
+        "newCode": "Neuen Code holen",
+        "copyCode": "Code kopieren",
+        "enterCode": "Gib ihn auf <link>der Seite von Microsoft</link> ein und melde dich mit deinem Arbeitskonto an. Dieses Fenster erkennt es von selbst.",
+        "opening": "Microsoft öffnet sich in einem neuen Tab",
+        "plans": "Mit kostenpflichtiger Microsoft 365 Copilot-Lizenz.",
+        "remarks": {
+            "connected": "Deine Coworker können auf Copilot laufen.",
+            "starting": "Code wird geholt",
+            "waiting": "Warte auf Microsoft",
+            "expired": "Dieser Code ist abgelaufen.",
+            "retry": "Versuchen wir es noch mal.",
+            "grabCode": "Hol dir zuerst einen Code."
         }
     }
 }

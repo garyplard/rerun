@@ -45,6 +45,14 @@
             "antigravity": {
                 "title": "Google AI Pro sau Ultra",
                 "hint": "Conectați-vă cu contul Google"
+            },
+            "azure": {
+                "title": "Microsoft Azure",
+                "hint": "Bugetul Azure al firmei"
+            },
+            "microsoft": {
+                "title": "Microsoft 365 Copilot",
+                "hint": "Conectați-vă cu contul de serviciu"
             }
         },
         "summary": "{kind} · {count, plural, one {# model} few {# modele} other {# de modele}}",
@@ -82,7 +90,9 @@
             "codexOutdated": "Codex CLI învechit pe această mașină",
             "notInChatgptPlan": "Nu este inclus în planul ChatGPT",
             "notInGrokPlan": "Nu este inclus în planul Grok",
-            "notInGooglePlan": "Nu este inclus în planul Google AI"
+            "notInGooglePlan": "Nu este inclus în planul Google AI",
+            "azureNoQuota": "Nicio cotă pe abonamentul Azure",
+            "notInCopilotLicense": "Nu este în licența Copilot"
         },
         "pricePerMillion": "{input} intrare · {output} ieșire /M",
         "guide": {
@@ -496,14 +506,14 @@
             "unreachableCloud": "{host} nu a putut fi accesat. Trebuie să fie o adresă publică ce răspunde.",
             "unreachableLocal": "{host} nu a putut fi accesat. Verificați dacă serverul rulează și poate fi accesat de motor.",
             "unauthorized": "Serverul a respins această cheie. Verificați dacă a fost copiată integral.",
-            "unauthorizedHeaders": "Serverul a respins cererea ({status}). Verificați dacă cheia și anteturile au fost copiate integral.",
-            "cloudflareAccess": "Cloudflare Access a respins cererea. Adăugați tokenul său de serviciu ca anteturi: CF-Access-Client-Id și CF-Access-Client-Secret.",
             "forbiddenNoKey": "Serverul a respins cererea fără cheie ({status}). În spatele unui tunel, Ollama are nevoie de --http-host-header localhost:11434 pe tunel. În spatele Cloudflare Access, adăugați tokenul său de serviciu ca anteturi. Altfel, lipiți cheia pe care o așteaptă serverul.",
             "notListed": "Acest server nu își listează modelele. Introduceți ID-ul celui de rulat.",
             "refused": "Serverul a refuzat {model}: {detail}",
             "refusedPlain": "Serverul a refuzat {model}.",
             "refusedUnnamedDetail": "Serverul a refuzat acest model: {detail}",
-            "refusedUnnamed": "Serverul a refuzat acest model."
+            "refusedUnnamed": "Serverul a refuzat acest model.",
+            "unauthorizedHeaders": "Serverul a respins cererea ({status}). Verificați dacă cheia și anteturile au fost copiate integral.",
+            "cloudflareAccess": "Cloudflare Access a respins cererea. Adăugați tokenul său de serviciu ca anteturi: CF-Access-Client-Id și CF-Access-Client-Secret."
         },
         "headers": {
             "add": "Adăugați anteturi",
@@ -568,6 +578,73 @@
             "title": "Folosești {plan} în {brand}?",
             "titleMany": "Folosești planurile tale AI în {brand}?",
             "linked": "Planul tău AI conectat la {brand}"
+        }
+    },
+    "azure": {
+        "endpoint": "Endpoint",
+        "deployments": "Implementări",
+        "connect": "Conectați",
+        "endpointInvalid": "Lipiți endpoint-ul resursei Azure AI Foundry.",
+        "limits": "Limite",
+        "perMinute": "{requests} solicitări · {tokens} tokeni pe minut",
+        "noQuota": "Încă nicio cotă",
+        "requestQuota": "Cotă de solicitări",
+        "addHint": "O implementare făcută de atunci în Azure AI Foundry.",
+        "deploymentPlaceholder": "numele implementării",
+        "addDeployment": "Adăugați o implementare",
+        "signInStep": "Conectați-vă cu Microsoft",
+        "signIn": "Conectați-vă cu Microsoft",
+        "pickStep": "Abonament și modele",
+        "createStep": "Creați",
+        "subscription": "Abonament",
+        "resource": "Resursă",
+        "newResource": "Resursă nouă, Sweden Central (UE)",
+        "models": "Modele",
+        "anyRegion": "Poate rula în afara UE",
+        "alreadyDeployed": "Deja implementat",
+        "create": "Creați",
+        "useKey": "Folosiți un endpoint și o cheie",
+        "useMicrosoft": "Conectați-vă cu Microsoft",
+        "signInFailed": "Conectarea cu Microsoft nu s-a încheiat.",
+        "setupFailed": "Azure nu a putut încheia configurarea.",
+        "partner": {
+            "organization": "Organizație",
+            "country": "Țară",
+            "industry": "Domeniu"
+        },
+        "progress": {
+            "creating": "Se creează {name}",
+            "reused": "Se folosește {name}",
+            "deployed": "{model} implementat",
+            "notDeployed": "{model} neimplementat: {reason}",
+            "tooSlow": "Azure durează prea mult. Reîncercați peste câteva minute."
+        },
+        "remarks": {
+            "idle": "Conectați-vă cu contul abonamentului Azure.",
+            "signing-in": "Se așteaptă Microsoft…",
+            "choosing": "Alegeți unde rulează coworkerii.",
+            "creating": "Se configurează…",
+            "connected": "Coworkerii dumneavoastră pot rula pe el.",
+            "retry": "A apărut o eroare. Reîncercați."
+        }
+    },
+    "microsoft": {
+        "codeStep": "Obțineți un cod de la Microsoft",
+        "approveStep": "Aprobați-l pe Microsoft",
+        "getCode": "Obțineți codul",
+        "gettingCode": "Se obține codul…",
+        "newCode": "Obțineți un cod nou",
+        "copyCode": "Copiați codul",
+        "enterCode": "Introduceți-l pe <link>pagina Microsoft</link> și conectați-vă cu contul de serviciu. Această fereastră îl preia automat.",
+        "opening": "Microsoft se deschide într-o filă nouă",
+        "plans": "Funcționează cu o licență Microsoft 365 Copilot plătită.",
+        "remarks": {
+            "connected": "Coworkerii dumneavoastră pot rula pe Copilot.",
+            "starting": "Obțin un cod",
+            "waiting": "Aștept Microsoft",
+            "expired": "Codul a expirat.",
+            "retry": "Să încercăm din nou.",
+            "grabCode": "Mai întâi obțineți un cod."
         }
     }
 }
