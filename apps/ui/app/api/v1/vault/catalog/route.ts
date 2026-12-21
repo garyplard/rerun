@@ -15,6 +15,6 @@ export const GET = apiRoute(mobileApi.browseVaultCatalog, { auth: 'member' }, as
     const locale = callerLocale(req, ctx)
     return apps.map((app): VaultCatalogAppView => {
         const view = withCatalogCopy({ slug: app.slug, name: app.name, category: app.category, summary: app.summary, icon: app.icon, multiInstance: app.multiInstance, thirdParty: app.thirdParty, authMethods: app.authMethods }, copy.get(app.slug), locale)
-        return { ...view, can: view.can ?? '', featuredRank: view.featuredRank ?? null }
+        return { ...view, can: view.can ?? '', featuredRank: view.featuredRank ?? null, ...(app.usagePrice ? { usagePrice: app.usagePrice } : {}) }
     })
 })

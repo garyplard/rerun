@@ -42,3 +42,8 @@ export async function setVaultEntryAccess(caller: Caller, itemId: string, access
 export async function removeVaultEntry(caller: Caller, itemId: string): Promise<void> {
     await hub(mobileApi.deleteVaultEntry, { ...caller, params: { id: itemId } })
 }
+
+// "Ask before posting" on an app that has it (X).
+export async function setVaultEntryApproval(caller: Caller, itemId: string, askBeforeWriting: boolean): Promise<void> {
+    await hub(mobileApi.setVaultEntryApproval, { ...caller, params: { id: itemId }, body: { askBeforeWriting } })
+}

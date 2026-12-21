@@ -29,6 +29,9 @@ export const workspaceVaultEntrySchema = z.object({
     canChange: z.boolean(),
     // A server's host or a secret's variable, for the entries that are not catalog apps.
     detail: z.string().nullable(),
+    // An app that asks before what a coworker posts or sends through it (X): whether it still does. Absent
+    // on an app without the setting.
+    askBeforeWriting: z.boolean().optional(),
 })
 export type WorkspaceVaultEntry = z.infer<typeof workspaceVaultEntrySchema>
 
@@ -50,6 +53,9 @@ export const workspaceVaultSchema = z.object({
 })
 export type WorkspaceVault = z.infer<typeof workspaceVaultSchema>
 
+export const vaultUsagePriceSchema = z.object({ operation: z.string(), billedMicros: z.number().int().nonnegative() })
+export type VaultUsagePriceView = z.infer<typeof vaultUsagePriceSchema>
+
 // An app of the catalog as the Vault offers it, with its sign-in methods (a key app's form is drawn
 // from them) and the sentences of its "Connect" sheet in the caller's language.
 export const vaultCatalogAppSchema = z.object({
@@ -63,6 +69,8 @@ export const vaultCatalogAppSchema = z.object({
     multiInstance: z.boolean(),
     thirdParty: z.boolean(),
     authMethods: z.array(authMethodSummarySchema),
+    // An app Rerun pays per call (X): what one unit of it (`post`) takes off the Rerun credit.
+    usagePrice: vaultUsagePriceSchema.optional(),
 })
 export type VaultCatalogAppView = z.infer<typeof vaultCatalogAppSchema>
 
@@ -73,6 +81,8 @@ export const addVaultServiceInputSchema = z.object({
     authMethodId: z.string().optional(),
     agentIds: z.array(z.string()).optional(),
 })
+
+export const setVaultEntryApprovalInputSchema = z.object({ askBeforeWriting: z.boolean() })
 
 export const configureVaultEntryInputSchema = z.object({
     values: z.record(z.string(), z.string()),

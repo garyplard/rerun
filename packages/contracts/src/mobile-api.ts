@@ -98,7 +98,7 @@ import { skillProposalDecideRequestSchema, skillProposalSchema, skillProposalsLi
 import { skillSummariesViewSchema } from './skill.js'
 import { attachVaultAccountInputSchema, coworkerVaultAccountsSchema } from './vault.js'
 import { voiceCallSchema } from './voice-call.js'
-import { addVaultServiceInputSchema, configureVaultEntryInputSchema, setVaultEntryAccessInputSchema, vaultAddResultSchema, vaultCatalogAppSchema, workspaceVaultSchema } from './workspace-vault.js'
+import { addVaultServiceInputSchema, configureVaultEntryInputSchema, setVaultEntryAccessInputSchema, setVaultEntryApprovalInputSchema, vaultAddResultSchema, vaultCatalogAppSchema, workspaceVaultSchema } from './workspace-vault.js'
 
 // The bodies and queries of the calls that had no schema of their own: the hub read them by hand, or
 // declared them in its route file, and the app sent an object literal.
@@ -348,6 +348,8 @@ export const mobileApi = {
     connectVaultEntry: hubEndpoint({ method: 'POST', path: '/api/v1/vault/{id}/connect', response: connectTargetSchema }),
     claimVaultSignIn: hubEndpoint({ method: 'POST', path: '/api/v1/vault/{id}/authorized', body: signInClaimSchema, response: 'none' }),
     setVaultEntryAccess: hubEndpoint({ method: 'POST', path: '/api/v1/vault/{id}/coworkers', body: setVaultEntryAccessInputSchema, response: 'none' }),
+    // "Ask before posting" on an app that has it (X).
+    setVaultEntryApproval: hubEndpoint({ method: 'POST', path: '/api/v1/vault/{id}/approval', body: setVaultEntryApprovalInputSchema, response: 'none' }),
     deleteVaultEntry: hubEndpoint({ method: 'DELETE', path: '/api/v1/vault/{id}', response: 'none' }),
 
     // 304: the transcript the app holds, named by the ETag it sent back, has not changed.
