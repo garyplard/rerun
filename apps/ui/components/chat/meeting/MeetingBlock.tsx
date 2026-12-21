@@ -12,10 +12,14 @@ import { cn } from '@/lib/utils'
 type MeetingBlockProps = {
     meeting: Meeting
     busy?: boolean
+    // On the composer during the call: as wide as it, and only the latest steps.
+    docked?: boolean
     onOpen?: () => void
     onLeave?: () => void
     onRetry?: () => void
 }
+
+const DOCKED_EVENTS = 2
 
 const PROVIDER_LOGO: Record<MeetingProvider, string> = {
     meet: '/services/google-meet.svg',
@@ -23,13 +27,15 @@ const PROVIDER_LOGO: Record<MeetingProvider, string> = {
     zoom: '/services/zoom.svg',
 }
 
-export function MeetingBlock({ meeting, busy = false, onOpen, onLeave, onRetry }: MeetingBlockProps) {
+export function MeetingBlock({ meeting, busy = false, docked = false, onOpen, onLeave, onRetry }: MeetingBlockProps) {
     const t = useTranslations('chat.meeting')
     const locale = useLocale()
     const ongoing = isMeetingOngoing(meeting.state)
+    const skipped = docked ? Math.max(0, meeting.events.length - DOCKED_EVENTS) : 0
+    const events = meeting.events.slice(skipped)
 
     return (
-        <div className="w-full max-w-md overflow-hidden rounded-lg border border-border bg-muted/30">
+        <div className={cn('w-full overflow-hidden rounded-lg border border-border bg-muted/30', !docked && 'max-w-md')}>
             <div className="flex items-center gap-3 p-3">
                 <MeetingProviderMark provider={meeting.provider} />
                 <div className="min-w-0 flex-1">
@@ -41,11 +47,11 @@ export function MeetingBlock({ meeting, busy = false, onOpen, onLeave, onRetry }
                 </div>
                 <MeetingActions meeting={meeting} busy={busy} onOpen={onOpen} onLeave={onLeave} onRetry={onRetry} />
             </div>
-            {meeting.events.length > 0 && (
+            {events.length > 0 && (
                 <AnimatedList as="ol" appearOnMount={false} className="flex flex-col border-t border-border px-3 pt-2.5">
-                    {meeting.events.map((event, index) => {
-                        const first = index === 0
-                        const last = index === meeting.events.length - 1
+                    {events.map((event, index) => {
+                        const first = index === 0 && skipped === 0
+                        const last = index === events.length - 1
                         const tone = meetingStepTone(event.kind, last && ongoing)
                         return (
                             <AnimatedListItem as="li" key={`${event.at}-${event.kind}`} className="grid grid-cols-[12px_1fr] gap-x-3">
