@@ -95,6 +95,35 @@ jobs:
           repository: garyplard/rerun
           ref: ${{ matrix.release.sha }}
           persist-credentials: false
+      - name: Patch upstream meetingSlots stub
+        run: |
+          set -eu
+          route=apps/ui/app/api/meetings/route.ts
+          stub=apps/ui/cloud-oss/engines.ts
+          broken='export async function meetingSlots(): Promise<number | null> {'
+          fixed='export async function meetingSlots(_workspaceId: number): Promise<number | null> {'
+          if [ ! -f "$route" ]; then
+            echo "::notice::$route does not exist in this release: no meetingSlots patch needed"
+            exit 0
+          fi
+          if [ ! -f "$stub" ] || [ "$(grep -cE 'function meetingSlots\b' "$stub")" != 1 ]; then
+            echo "::error::$stub no longer declares meetingSlots exactly once: review the meetingSlots patch" >&2
+            exit 1
+          fi
+          if grep -qE '^export async function meetingSlots\([[:space:]]*[A-Za-z_]' "$stub"; then
+            echo "::notice::meetingSlots already takes a parameter in $stub: fixed upstream, this patch can be removed"
+            exit 0
+          fi
+          if ! grep -qxF "$broken" "$stub"; then
+            echo "::error::$stub declares meetingSlots with an unexpected signature: review the meetingSlots patch" >&2
+            exit 1
+          fi
+          sed -i "s/^$broken\$/$fixed/" "$stub"
+          if [ "$(grep -cxF "$fixed" "$stub")" != 1 ]; then
+            echo "::error::meetingSlots patch of $stub did not land exactly once: review it" >&2
+            exit 1
+          fi
+          echo "Patched the meetingSlots signature in $stub"
       - name: Build app
         env:
           NEXT_PUBLIC_APP_URL: ${{ vars.NEXT_PUBLIC_APP_URL }}
