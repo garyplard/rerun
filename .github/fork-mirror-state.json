@@ -1,5 +1,5 @@
 {
-  "base": "f8981533038fc719126c758996315a5948747252",
+  "base": "b9c0c22c9814667e2303376e2eeb83ecab9ab6c7",
   "managed": [
     "refs/heads/ClementJanssens/azure-1-contracts",
     "refs/heads/ClementJanssens/azure-2-engine-model",
@@ -151,6 +151,7 @@
     "refs/tags/v0.46.1",
     "refs/tags/v0.46.2",
     "refs/tags/v0.47.0",
+    "refs/tags/v0.47.1",
     "refs/tags/v0.5.0",
     "refs/tags/v0.6.0",
     "refs/tags/v0.7.0",
