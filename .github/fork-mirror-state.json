@@ -1,5 +1,5 @@
 {
-  "base": "b9c0c22c9814667e2303376e2eeb83ecab9ab6c7",
+  "base": "620cadda452660fb7c7585a4e6269e422d6df3ad",
   "managed": [
     "refs/heads/ClementJanssens/azure-1-contracts",
     "refs/heads/ClementJanssens/azure-2-engine-model",
@@ -38,6 +38,7 @@
     "refs/heads/ClementJanssens/vault-redesign-design",
     "refs/heads/ClementJanssens/voice-call-mobile-test-prod-bench",
     "refs/heads/ClementJanssens/workspace-switcher-rail",
+    "refs/heads/TheoLouro/rer-1622-live-fixes",
     "refs/heads/cla-signatures",
     "refs/heads/clementjanssens/rer-5-gmail-affiche-connecte-mais-lecture",
     "refs/heads/dev",
@@ -152,6 +153,7 @@
     "refs/tags/v0.46.2",
     "refs/tags/v0.47.0",
     "refs/tags/v0.47.1",
+    "refs/tags/v0.48.0",
     "refs/tags/v0.5.0",
     "refs/tags/v0.6.0",
     "refs/tags/v0.7.0",
