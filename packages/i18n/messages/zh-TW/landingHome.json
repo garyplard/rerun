@@ -426,9 +426,9 @@
             "work": "同事整天幫您找潛在客戶、做內容、處理行政等等，闔上筆電也不停。"
         },
         "reviews": {
-            "worthTenThousand": {
-                "value": "$10,000",
-                "label": "120 美元 Claude 方案的價值"
+            "newsletter": {
+                "value": "10",
+                "label": "期電子報一夜完成"
             },
             "notTechnical": {
                 "value": "2",

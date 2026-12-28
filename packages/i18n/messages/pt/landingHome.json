@@ -426,9 +426,9 @@
             "work": "Seus Coworkers encontram leads, criam conteúdo, cuidam do administrativo e muito mais, o dia todo, mesmo com o notebook fechado."
         },
         "reviews": {
-            "worthTenThousand": {
-                "value": "US$ 10.000",
-                "label": "o que vira um plano Claude de US$ 120"
+            "newsletter": {
+                "value": "10",
+                "label": "edições de newsletter prontas em uma noite"
             },
             "notTechnical": {
                 "value": "2",

@@ -466,9 +466,9 @@
             "work": "Your Coworkers find leads, create content, handle the admin and much more, all day, even with your laptop closed."
         },
         "reviews": {
-            "worthTenThousand": {
-                "value": "$10,000",
-                "label": "what a $120 Claude plan becomes"
+            "newsletter": {
+                "value": "10",
+                "label": "newsletter issues done in one night"
             },
             "notTechnical": {
                 "value": "2",

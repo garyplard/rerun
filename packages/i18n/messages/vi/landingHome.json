@@ -426,9 +426,9 @@
             "work": "Coworker của bạn tìm khách hàng tiềm năng, tạo nội dung, lo việc hành chính và nhiều hơn nữa, cả ngày, kể cả khi bạn gập laptop."
         },
         "reviews": {
-            "worthTenThousand": {
-                "value": "10.000 USD",
-                "label": "giá trị của gói Claude 120 USD"
+            "newsletter": {
+                "value": "10",
+                "label": "số bản tin hoàn thành trong một đêm"
             },
             "notTechnical": {
                 "value": "2",

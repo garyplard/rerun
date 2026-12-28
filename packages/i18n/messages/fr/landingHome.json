@@ -426,9 +426,9 @@
             "work": "Vos Coworkers trouvent des prospects, créent du contenu, gèrent l’administratif et bien plus, toute la journée, même ordinateur fermé."
         },
         "reviews": {
-            "worthTenThousand": {
-                "value": "10 000 $",
-                "label": "ce que devient un forfait Claude à 120 $"
+            "newsletter": {
+                "value": "10",
+                "label": "numéros de newsletter bouclés en une nuit"
             },
             "notTechnical": {
                 "value": "2",

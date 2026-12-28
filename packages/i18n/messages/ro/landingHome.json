@@ -426,9 +426,9 @@
             "work": "Coworkerii găsesc clienți potențiali, creează conținut, se ocupă de administrativ și multe altele, toată ziua, chiar și cu laptopul închis."
         },
         "reviews": {
-            "worthTenThousand": {
-                "value": "10.000 $",
-                "label": "ce devine un abonament Claude de 120 $"
+            "newsletter": {
+                "value": "10",
+                "label": "ediții de newsletter gata într-o noapte"
             },
             "notTechnical": {
                 "value": "2",

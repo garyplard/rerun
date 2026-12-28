@@ -426,9 +426,9 @@
             "work": "동료가 하루 종일 리드 발굴, 콘텐츠 제작, 관리 업무 등을 해요. 노트북을 닫아도요."
         },
         "reviews": {
-            "worthTenThousand": {
-                "value": "$10,000",
-                "label": "120달러 Claude 요금제의 가치"
+            "newsletter": {
+                "value": "10",
+                "label": "하룻밤에 완성한 뉴스레터"
             },
             "notTechnical": {
                 "value": "2",

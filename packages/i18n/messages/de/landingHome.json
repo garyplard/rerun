@@ -426,9 +426,9 @@
             "work": "Deine Coworker finden Interessenten, erstellen Inhalte, erledigen die Verwaltung und vieles mehr, den ganzen Tag, auch bei zugeklapptem Laptop."
         },
         "reviews": {
-            "worthTenThousand": {
-                "value": "10.000 $",
-                "label": "was aus einem Claude-Abo für 120 $ wird"
+            "newsletter": {
+                "value": "10",
+                "label": "Newsletter-Ausgaben in einer Nacht fertig"
             },
             "notTechnical": {
                 "value": "2",

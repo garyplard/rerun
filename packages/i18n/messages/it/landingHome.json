@@ -426,9 +426,9 @@
             "work": "I tuoi coworker trovano clienti, creano contenuti, gestiscono l’amministrazione e molto altro, tutto il giorno, anche a portatile chiuso."
         },
         "reviews": {
-            "worthTenThousand": {
-                "value": "10.000 $",
-                "label": "ciò che diventa un piano Claude da 120 $"
+            "newsletter": {
+                "value": "10",
+                "label": "numeri di newsletter pronti in una notte"
             },
             "notTechnical": {
                 "value": "2",
