@@ -25920,6 +25920,7 @@
                                                                     "brain",
                                                                     "caches",
                                                                     "logs",
+                                                                    "home",
                                                                     "system"
                                                                 ],
                                                                 "type": "string"
@@ -26064,6 +26065,9 @@
                                                                     "type": "object"
                                                                 },
                                                                 "type": "array"
+                                                            },
+                                                            "rerunBytes": {
+                                                                "type": "number"
                                                             }
                                                         },
                                                         "required": [
@@ -26296,6 +26300,7 @@
                                                                     "brain",
                                                                     "caches",
                                                                     "logs",
+                                                                    "home",
                                                                     "system"
                                                                 ],
                                                                 "type": "string"
@@ -26440,6 +26445,9 @@
                                                                     "type": "object"
                                                                 },
                                                                 "type": "array"
+                                                            },
+                                                            "rerunBytes": {
+                                                                "type": "number"
                                                             }
                                                         },
                                                         "required": [
