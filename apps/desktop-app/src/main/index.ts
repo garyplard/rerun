@@ -95,6 +95,8 @@ app.on('web-contents-created', (_event, contents) => {
 })
 
 app.on('activate', () => {
+    // start() opens the window: Electron refuses a session before `ready`.
+    if (!app.isReady()) return
     if (getMainWindow()) showMainWindow()
     else createMainWindow(serverOrigin())
 })
