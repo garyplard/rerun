@@ -69,6 +69,8 @@ const CALL_NEEDS: Partial<Record<MobileCall, FeatureNeed>> = {
     removeWhatsappSender: connectApps,
     connectSlackWorkspace: connectApps,
     addCoworkerToSlack: connectApps,
+    getTeamsSetup: connectApps,
+    addCoworkerToTeams: connectApps,
     lendPaidAppAccount: connectApps,
     takeBackPaidAppAccount: connectApps,
     getPublishedLink: { feature: 'publish' },

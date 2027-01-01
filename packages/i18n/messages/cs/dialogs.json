@@ -979,6 +979,21 @@
             "done": "Hotovo"
         }
     },
+    "teams": {
+        "signIn": "Pokračovat s Microsoft",
+        "signInAgain": "Přihlásit se znovu",
+        "account": "Tvůj Microsoft 365",
+        "once": "Správce Teams se přihlásí jen jednou.",
+        "adminLink": "Kopírovat odkaz pro správce",
+        "waitingAdmin": "Čeká se na správce",
+        "waitingAdminHint": "Jakmile to schválí, stránka bude sama pokračovat.",
+        "expired": "Pro přidání a přejmenování kolegů se přihlas znovu. Ti v Teams fungují dál.",
+        "signInFirst": "Nejdřív se přihlas přes Microsoft",
+        "coworkers": "Kolegové",
+        "wakes": "Probudí se při",
+        "adding": "Přidávání…",
+        "inTeams": "V Teams"
+    },
     "deleteWorkspace": {
         "title": "Smazat {name}?",
         "description": "Tuto akci nelze vrátit.",

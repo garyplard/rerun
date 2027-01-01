@@ -979,6 +979,21 @@
             "done": "تم"
         }
     },
+    "teams": {
+        "signIn": "المتابعة باستخدام Microsoft",
+        "signInAgain": "تسجيل الدخول مجددًا",
+        "account": "حسابك في Microsoft 365",
+        "once": "يسجّل مسؤول Teams الدخول مرة واحدة.",
+        "adminLink": "نسخ رابط لمسؤولك",
+        "waitingAdmin": "بانتظار مسؤولك",
+        "waitingAdminHint": "تتابع هذه الصفحة تلقائيًا بمجرد موافقته.",
+        "expired": "سجّل الدخول مجددًا لإضافة زملاء أو إعادة تسميتهم. من هم في Teams يواصلون العمل.",
+        "signInFirst": "سجّل الدخول باستخدام Microsoft أولًا",
+        "coworkers": "الزملاء",
+        "wakes": "يستيقظ عند",
+        "adding": "جارٍ الإضافة…",
+        "inTeams": "في Teams"
+    },
     "deleteWorkspace": {
         "title": "حذف {name}؟",
         "description": "لا يمكن التراجع عن هذا.",
