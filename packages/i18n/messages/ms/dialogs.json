@@ -992,7 +992,8 @@
         "coworkers": "Coworker",
         "wakes": "Bangun apabila",
         "adding": "Menambah…",
-        "inTeams": "Dalam Teams"
+        "inTeams": "Dalam Teams",
+        "disconnectDescription": "{count, plural, other {# coworker}} keluar daripada Teams untuk semua orang, serta-merta."
     },
     "deleteWorkspace": {
         "title": "Padam {name}?",

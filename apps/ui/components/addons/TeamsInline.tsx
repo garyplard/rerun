@@ -14,7 +14,7 @@ import { FOREMAN_AGENT_ID } from '@rerun/contracts'
 
 import { ADDON_EVENTS, withEvent, type AddonBlockProps, type AddonCoworker, type AddonMember } from './addon'
 import { CostBlock } from './AddonBlocks'
-import { useLockReason } from './AddonConnection'
+import { AccountMenu, useLockReason } from './AddonConnection'
 import { RulesBlock } from './AddonRules'
 import { useAddonText } from './useAddonText'
 
@@ -28,11 +28,12 @@ type TeamsInlineProps = AddonBlockProps & {
     joining: string[]
     onSignIn: () => void
     onAdminLinkCopied: () => void
+    onDisconnect: () => void
     onJoin: (coworkerId: string) => void
     onLeave: (coworkerId: string) => void
 }
 
-function MicrosoftSection({ microsoft, onSignIn, onAdminLinkCopied }: { microsoft: MicrosoftAccount } & Pick<TeamsInlineProps, 'onSignIn' | 'onAdminLinkCopied'>) {
+function MicrosoftSection({ microsoft, joining, onSignIn, onAdminLinkCopied, onDisconnect }: { microsoft: MicrosoftAccount } & Pick<TeamsInlineProps, 'joining' | 'onSignIn' | 'onAdminLinkCopied' | 'onDisconnect'>) {
     const t = useTranslations('dialogs.teams')
     const { t: tAddons } = useAddonText()
     const line = ACCOUNT_LINE[microsoft.status]
@@ -47,14 +48,17 @@ function MicrosoftSection({ microsoft, onSignIn, onAdminLinkCopied }: { microsof
                     title={microsoft.organization ?? (waiting ? t('waitingAdmin') : t('account'))}
                     description={line && t(line)}
                     actions={
-                        connected ? (
-                            <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                                <StatusDot tone="success" />
-                                {tAddons('connection.connected')}
-                            </span>
-                        ) : (
-                            !waiting && <MicrosoftSignInButton microsoft={microsoft} onSignIn={onSignIn} />
-                        )
+                        <>
+                            {connected ? (
+                                <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                                    <StatusDot tone="success" />
+                                    {tAddons('connection.connected')}
+                                </span>
+                            ) : (
+                                !waiting && <MicrosoftSignInButton microsoft={microsoft} onSignIn={onSignIn} />
+                            )}
+                            {microsoft.organization && <AccountMenu name={microsoft.organization} disabled={joining.length > 0} onSelect={onDisconnect} />}
+                        </>
                     }
                 />
             </PanelList>
@@ -105,11 +109,11 @@ function CoworkerRow({ member, addon, onChange, microsoft, joining, onJoin, onLe
 // what wakes it. The Chief of Staff keeps one conversation per person, which a thread is not.
 export function TeamsInline(props: TeamsInlineProps) {
     const t = useTranslations('dialogs.teams')
-    const { addon, onChange, microsoft, onSignIn, onAdminLinkCopied } = props
+    const { addon, onChange, microsoft, joining, onSignIn, onAdminLinkCopied, onDisconnect } = props
     const coworkers = addon.team.filter(member => member.id !== FOREMAN_AGENT_ID)
     return (
         <div className="flex flex-col gap-6 @container/addon">
-            {microsoft && <MicrosoftSection microsoft={microsoft} onSignIn={onSignIn} onAdminLinkCopied={onAdminLinkCopied} />}
+            {microsoft && <MicrosoftSection microsoft={microsoft} joining={joining} onSignIn={onSignIn} onAdminLinkCopied={onAdminLinkCopied} onDisconnect={onDisconnect} />}
             {coworkers.length > 0 && (
                 <PanelSection label={t('coworkers')}>
                     <PanelList>

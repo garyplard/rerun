@@ -992,7 +992,8 @@
         "coworkers": "עמיתים",
         "wakes": "מה מעיר אותו",
         "adding": "מוסיף…",
-        "inTeams": "ב-Teams"
+        "inTeams": "ב-Teams",
+        "disconnectDescription": "{count, plural, one {עמית אחד עוזב} two {שני עמיתים עוזבים} other {# עמיתים עוזבים}} את Teams אצל כולם, מיד."
     },
     "deleteWorkspace": {
         "title": "למחוק את {name}?",

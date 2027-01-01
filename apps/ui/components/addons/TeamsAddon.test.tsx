@@ -3,6 +3,8 @@ import { act, createElement as h } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { toast } from 'sonner'
+
 import { READ_LIMIT_MS } from '@/lib/reads/time-limit'
 import { answerHub, BLOCKED } from '@/test/hub-fetch'
 
@@ -12,19 +14,24 @@ vi.unmock('@/lib/boot/read-boot-part')
 vi.mock('motion/react', async original => (await import('@/test/motion-mock')).motionMock({ original: await original<object>() }))
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }))
 const addCoworkerToTeamsAction = vi.hoisted(() => vi.fn())
-vi.mock('@/app/api/_actions/apps.actions', () => ({ addCoworkerToTeamsAction }))
+const disconnectTeamsAction = vi.hoisted(() => vi.fn())
+vi.mock('@/app/api/_actions/apps.actions', () => ({ addCoworkerToTeamsAction, disconnectTeamsAction }))
+vi.mock('@/components/dialogs/ConfirmDialog', () => ({
+    ConfirmDialog: ({ title, description, onConfirm }: { title: string; description?: string; onConfirm: (event: { preventDefault: () => void }) => void }) => h('div', null, `${title} ${description ?? 'nobody leaves'}`, h('button', { onClick: onConfirm }, 'confirm')),
+}))
 vi.mock('@/app/api/_actions/addons.actions', () => ({}))
 const disconnect = vi.hoisted(() => vi.fn())
 vi.mock('./addon-actions', () => ({ useAddonActions: () => ({ disconnect }) }))
 vi.mock('@/supabase/session/SessionProvider', () => ({ useSession: () => ({ workspace: { id: 1, timezone: 'UTC' } }) }))
 vi.mock('./TeamsInline', () => ({
-    TeamsInline: ({ microsoft, joining, onSignIn, onAdminLinkCopied, onJoin, onLeave }: { microsoft: { status: string; organization: string | null } | null; joining: string[]; onSignIn: () => void; onAdminLinkCopied: () => void; onJoin: (id: string) => void; onLeave: (id: string) => void }) =>
+    TeamsInline: ({ microsoft, joining, onSignIn, onAdminLinkCopied, onDisconnect, onJoin, onLeave }: { microsoft: { status: string; organization: string | null } | null; joining: string[]; onSignIn: () => void; onAdminLinkCopied: () => void; onDisconnect: () => void; onJoin: (id: string) => void; onLeave: (id: string) => void }) =>
         h(
             'div',
             null,
             `status:${microsoft?.status ?? 'none'} joining:${joining.join()}`,
             h('button', { onClick: onSignIn }, 'sign in'),
             h('button', { onClick: onAdminLinkCopied }, 'copied'),
+            h('button', { onClick: onDisconnect }, 'disconnect'),
             h('button', { onClick: () => onJoin('nora') }, 'join'),
             h('button', { onClick: () => onLeave('leo') }, 'leave')
         ),
@@ -146,6 +153,35 @@ describe('Teams in the add-ons', () => {
         await open()
         await press('leave')
         expect(disconnect).toHaveBeenCalledWith(addon, { id: 'bot', name: 'Leo', status: 'connected' })
+    })
+
+    it('disconnects Microsoft once confirmed, saying how many coworkers leave, then reads where it stands', async () => {
+        let value: object = { ...setup, status: 'connected', organization: 'Acme' }
+        answerHub(() => ({ ok: true, value }))
+        disconnectTeamsAction.mockImplementation(async () => {
+            value = setup
+            return { ok: true, value: null }
+        })
+        await open()
+        await press('disconnect')
+        expect(shown()).toContain('Disconnect Acme? 1 coworker leaves Teams')
+        expect(disconnectTeamsAction).not.toHaveBeenCalled()
+        await press('confirm')
+        await pass(1_000)
+        expect(shown()).toContain('status:new')
+        expect(shown()).not.toContain('Disconnect Acme?')
+    })
+
+    it('says so when Microsoft could not be disconnected, and stays connected', async () => {
+        answerHub(() => ({ ok: true, value: { ...setup, status: 'connected', organization: 'Acme' } }))
+        disconnectTeamsAction.mockResolvedValue({ ok: false, code: 'disconnectAccountFailed' })
+        await open({ ...addon, coworkers: [] })
+        await press('disconnect')
+        expect(shown()).toContain('Disconnect Acme? nobody leaves')
+        await press('confirm')
+        await pass(1_000)
+        expect(toast.error).toHaveBeenCalledWith('Could not disconnect this account')
+        expect(shown()).toContain('status:connected')
     })
 
     it('asks nothing of Microsoft for someone who may not connect it', async () => {

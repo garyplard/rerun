@@ -1,15 +1,18 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useTranslations } from 'next-intl'
+import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 
-import { addCoworkerToTeamsAction } from '@/app/api/_actions/apps.actions'
+import { addCoworkerToTeamsAction, disconnectTeamsAction } from '@/app/api/_actions/apps.actions'
+import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { ReadError } from '@/components/ui/read-error'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useActionRead } from '@/hooks/useActionRead'
 import { RefusalError, useErrorText } from '@/hooks/useErrorText'
 import { readBootPart } from '@/lib/boot/read-boot-part'
 import { useAddonsStore } from '@/stores/addons.store'
+import { usePaidAppsStore } from '@/stores/paid-apps.store'
 import { useTeamsSetupStore, type TeamsAsked } from '@/stores/teams-setup.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 
@@ -52,6 +55,7 @@ export function TeamsAddon({ addon, onChange }: AddonBlockProps) {
     const { setup, error, retry, following, follow } = useMicrosoft(workspace?.id, mayConnect)
     const joining = useTeamsSetupStore(s => s.joining)
     const setJoining = useTeamsSetupStore(s => s.setJoining)
+    const [disconnecting, setDisconnecting] = useState(false)
 
     if (mayConnect && !setup) return error ? <ReadError error={error} onRetry={retry} /> : <TeamsSkeleton />
 
@@ -82,15 +86,53 @@ export function TeamsAddon({ addon, onChange }: AddonBlockProps) {
     }
 
     return (
-        <TeamsInline
-            addon={addon}
-            onChange={onChange}
-            microsoft={setup ? { status: following === 'admin' ? 'waitingAdmin' : setup.status, organization: setup.organization, adminLink: setup.adminLink } : null}
-            joining={joining}
-            onSignIn={signIn}
-            onAdminLinkCopied={() => follow('admin')}
-            onJoin={coworkerId => void join(coworkerId)}
-            onLeave={leave}
+        <>
+            <TeamsInline
+                addon={addon}
+                onChange={onChange}
+                microsoft={setup ? { status: following === 'admin' ? 'waitingAdmin' : setup.status, organization: setup.organization, adminLink: setup.adminLink } : null}
+                joining={joining}
+                onSignIn={signIn}
+                onAdminLinkCopied={() => follow('admin')}
+                onDisconnect={() => setDisconnecting(true)}
+                onJoin={coworkerId => void join(coworkerId)}
+                onLeave={leave}
+            />
+            {disconnecting && setup?.organization && <DisconnectMicrosoft organization={setup.organization} coworkers={addon.coworkers.length} onClose={() => setDisconnecting(false)} onDisconnected={retry} />}
+        </>
+    )
+}
+
+function DisconnectMicrosoft({ organization, coworkers, onClose, onDisconnected }: { organization: string; coworkers: number; onClose: () => void; onDisconnected: () => void }) {
+    const t = useTranslations('dialogs.teams')
+    const tAccounts = useTranslations('apps.accounts')
+    const errorText = useErrorText()
+    const bumpRevision = usePaidAppsStore(s => s.bumpRevision)
+    const [pending, setPending] = useState(false)
+
+    const disconnect = async () => {
+        setPending(true)
+        const result = await disconnectTeamsAction()
+        setPending(false)
+        onClose()
+        // Refused halfway, some coworkers may have left already.
+        bumpRevision()
+        onDisconnected()
+        if (!result.ok) toast.error(errorText(result))
+    }
+
+    return (
+        <ConfirmDialog
+            open
+            onOpenChange={next => !next && !pending && onClose()}
+            title={tAccounts('disconnectTitle', { name: organization })}
+            description={coworkers > 0 ? t('disconnectDescription', { count: coworkers }) : undefined}
+            confirmLabel={tAccounts('disconnect')}
+            pending={pending}
+            onConfirm={event => {
+                event.preventDefault()
+                void disconnect()
+            }}
         />
     )
 }

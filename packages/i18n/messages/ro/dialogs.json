@@ -992,7 +992,8 @@
         "coworkers": "Coworkeri",
         "wakes": "Se trezește la",
         "adding": "Se adaugă…",
-        "inTeams": "În Teams"
+        "inTeams": "În Teams",
+        "disconnectDescription": "{count, plural, one {# coworker iese} few {# coworkeri ies} other {# de coworkeri ies}} din Teams pentru toată lumea, imediat."
     },
     "deleteWorkspace": {
         "title": "Ștergeți {name}?",

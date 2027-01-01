@@ -992,7 +992,8 @@
         "coworkers": "同事",
         "wakes": "喚醒條件",
         "adding": "正在新增…",
-        "inTeams": "已在 Teams 中"
+        "inTeams": "已在 Teams 中",
+        "disconnectDescription": "{count, plural, other {# 位同事}}會立即從 Teams 移除，對所有人生效。"
     },
     "deleteWorkspace": {
         "title": "要刪除 {name} 嗎？",

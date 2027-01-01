@@ -4,6 +4,8 @@ import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { assertPermissionOnAgent } from '@/app/api/_auth/permissions'
 import { readCoworkerAppAccess } from '@/app/api/_services/coworker-app-access.service'
 import { installService } from '@/app/api/_services/services.service'
+import { reportWorkspaceEvent } from '@/lib/apps/analytics'
+import { unbindConnection } from '@/lib/apps/bindings'
 import { openBotSecrets, sealBotSecrets } from '@/lib/apps/teams/connections'
 import { sealAdminInvite, sealSignInState } from '@/lib/apps/teams/oauth-state'
 import { forgetAppTokens } from '@/lib/apps/teams/tokens'
@@ -11,7 +13,7 @@ import { sealSecret } from '@/lib/auth/two-step/seal'
 import { fakeMicrosoft, type MicrosoftAnswer, type MicrosoftCall } from '@/test/fake-microsoft'
 import { withServiceRole } from '@/test/service-role'
 import { fakeTables } from '@/test/supabase-fake'
-import { addCoworkerToTeams, finishTeamsSignIn, getTeamsSetup, readTeamsInvite, removeCoworkerFromTeams, startTeamsSignIn } from './teams-apps.service'
+import { addCoworkerToTeams, disconnectTeams, finishTeamsSignIn, getTeamsSetup, readTeamsInvite, removeCoworkerFromTeams, startTeamsSignIn } from './teams-apps.service'
 
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/app/api/_auth/access', () => ({ memberActor: vi.fn(), can: (actor: { may: boolean }) => actor.may }))
@@ -169,9 +171,9 @@ describe('addCoworkerToTeams', () => {
     })
 })
 
-describe('removeCoworkerFromTeams', () => {
-    const inTeams = () => ({ id: 'c1', workspace_id: 7, app_slug: 'teams', status: 'connected', provider_account_id: 'bot-lea', provider_credentials: sealBotSecrets({ tenantId: 'acme', objectId: 'obj-1', botName: 'rerun-c1', clientSecret: 's', catalogAppId: 'cat-1', version: 1 }) })
+const inTeams = () => ({ id: 'c1', workspace_id: 7, app_slug: 'teams', status: 'connected', provider_account_id: 'bot-lea', provider_credentials: sealBotSecrets({ tenantId: 'acme', objectId: 'obj-1', botName: 'rerun-c1', clientSecret: 's', catalogAppId: 'cat-1', version: 1 }) })
 
+describe('removeCoworkerFromTeams', () => {
     it('takes everything off at Microsoft', async () => {
         workspace({ app_connections: [inTeams()] })
         await removeCoworkerFromTeams('c1')
@@ -189,5 +191,40 @@ describe('removeCoworkerFromTeams', () => {
     it('knows no account of another workspace', async () => {
         workspace({ app_connections: [{ ...inTeams(), workspace_id: 8 }] })
         await expect(removeCoworkerFromTeams('c1')).rejects.toThrow('accountNotFound')
+    })
+})
+
+describe('disconnectTeams', () => {
+    const second = () => ({ ...inTeams(), id: 'c2', status: 'connecting', provider_account_id: 'bot-tom', provider_credentials: sealBotSecrets({ tenantId: 'acme', objectId: 'obj-2', botName: 'rerun-c2', clientSecret: 's', catalogAppId: 'cat-2', version: 1 }) })
+
+    it('takes every coworker off at Microsoft, then forgets the organization', async () => {
+        workspace({ app_connections: [inTeams(), second()] })
+        await disconnectTeams()
+        for (const row of tables.app_connections) expect(row).toMatchObject({ status: 'deleted', provider_credentials: null })
+        expect(microsoft.calls.filter(call => call.method === 'DELETE' && call.url.includes('/teamsApps/')).map(call => call.token)).toEqual(['admin-token', 'admin-token'])
+        expect(tables.workspace_apps[0]).toMatchObject({ provider_team_id: null, provider_team_name: null, provider_credentials: null })
+        expect(await getTeamsSetup()).toMatchObject({ status: 'new', organization: null })
+        expect(reportWorkspaceEvent).toHaveBeenCalledWith(expect.anything(), 7, 'app_teams_signed_out', { coworkers: 2 })
+    })
+
+    it('stops the coworkers and forgets the organization once the sign-in ran out too', async () => {
+        workspace({ workspace_apps: [{ ...SIGNED_IN(), provider_credentials: null }], app_connections: [inTeams()] })
+        await disconnectTeams()
+        expect(tables.app_connections[0].status).toBe('deleted')
+        expect(await getTeamsSetup()).toMatchObject({ status: 'new', organization: null })
+    })
+
+    it('keeps the sign-in when a coworker could not be taken out, so it can be asked again', async () => {
+        workspace({ app_connections: [inTeams()] })
+        vi.mocked(unbindConnection).mockRejectedValueOnce(new Error('down'))
+        await expect(disconnectTeams()).rejects.toThrow('down')
+        expect(await getTeamsSetup()).toMatchObject({ status: 'connected', organization: 'Acme' })
+    })
+
+    it('leaves the other workspaces as they were', async () => {
+        workspace({ workspace_apps: [SIGNED_IN(), { ...SIGNED_IN(), workspace_id: 8 }], app_connections: [inTeams(), { ...second(), workspace_id: 8, status: 'connected' }] })
+        await disconnectTeams()
+        expect(tables.app_connections[1].status).toBe('connected')
+        expect(tables.workspace_apps[1]).toMatchObject({ provider_team_id: 'acme' })
     })
 })

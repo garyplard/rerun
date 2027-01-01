@@ -992,7 +992,8 @@
         "coworkers": "الزملاء",
         "wakes": "يستيقظ عند",
         "adding": "جارٍ الإضافة…",
-        "inTeams": "في Teams"
+        "inTeams": "في Teams",
+        "disconnectDescription": "{count, plural, zero {لا يغادر أي زميل} one {يغادر زميل واحد} two {يغادر زميلان} few {يغادر # زملاء} many {يغادر # زميلًا} other {يغادر # زميل}} Teams لدى الجميع فورًا."
     },
     "deleteWorkspace": {
         "title": "حذف {name}؟",

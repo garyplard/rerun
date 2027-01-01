@@ -992,7 +992,8 @@
         "coworkers": "Coworkers",
         "wakes": "Réveillé par",
         "adding": "Ajout…",
-        "inTeams": "Dans Teams"
+        "inTeams": "Dans Teams",
+        "disconnectDescription": "{count, plural, one {# coworker quitte} many {# coworkers quittent} other {# coworkers quittent}} Teams pour tout le monde, immédiatement."
     },
     "deleteWorkspace": {
         "title": "Supprimer {name} ?",

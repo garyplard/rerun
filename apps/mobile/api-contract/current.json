@@ -14008,6 +14008,66 @@
             }
         },
         "/api/v1/apps/{app}/organization": {
+            "delete": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "app",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Success"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        },
+                                        "reason": {
+                                            "enum": [
+                                                "needs_slot",
+                                                "not_entitled",
+                                                "paused",
+                                                "too_many_attempts",
+                                                "refused",
+                                                "trial_used",
+                                                "duplicate",
+                                                "unknown"
+                                            ],
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "disconnectTeams"
+            },
             "get": {
                 "parameters": [
                     {

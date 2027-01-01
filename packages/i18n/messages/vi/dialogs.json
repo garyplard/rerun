@@ -992,7 +992,8 @@
         "coworkers": "Coworker",
         "wakes": "Thức dậy khi có",
         "adding": "Đang thêm…",
-        "inTeams": "Trong Teams"
+        "inTeams": "Trong Teams",
+        "disconnectDescription": "{count, plural, other {# coworker}} rời Teams ngay, với tất cả mọi người."
     },
     "deleteWorkspace": {
         "title": "Xóa {name}?",

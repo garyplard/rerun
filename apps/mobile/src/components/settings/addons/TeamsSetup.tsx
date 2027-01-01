@@ -4,7 +4,7 @@ import { Fragment, useEffect, useState } from 'react'
 import { Alert, AppState, Platform, Share, View } from 'react-native'
 import { useTranslations } from 'use-intl'
 
-import { addCoworkerToTeams, disconnectPaidAppAccount, readTeamsSetup, type TeamsSetup as Setup } from '@/api/paid-apps'
+import { addCoworkerToTeams, disconnectPaidAppAccount, disconnectTeams, readTeamsSetup, type TeamsSetup as Setup } from '@/api/paid-apps'
 import { useCan } from '@/auth/AuthProvider'
 import { useCaller } from '@/auth/useCaller'
 import { AppText } from '@/components/ui/AppText'
@@ -24,12 +24,29 @@ const FOLLOW_EVERY_MS = 4_000
 // Microsoft answers in the browser, or on the admin's own device: the page asks the hub until it did.
 type Following = 'signIn' | 'admin' | null
 
-function Microsoft({ setup, following, onFollow, reload }: { setup: Setup; following: Following; onFollow: (following: Following) => void; reload: () => Promise<unknown> }) {
+type MicrosoftProps = {
+    setup: Setup
+    following: Following
+    onFollow: (following: Following) => void
+    reload: () => Promise<unknown>
+    disconnecting: boolean
+    // Null while a coworker is on its way in or out.
+    onDisconnect: (() => void) | null
+}
+
+function Microsoft({ setup, following, onFollow, reload, disconnecting, onDisconnect }: MicrosoftProps) {
     const t = useTranslations('mobileSettings.addOns.teams')
+    const disconnect = setup.organization && (
+        <>
+            <Separator />
+            <SettingsRow testID="teams-disconnect" icon="log-out" label={t('disconnect')} tone="destructive" loading={disconnecting} disabled={disconnecting || !onDisconnect} onPress={() => onDisconnect?.()} />
+        </>
+    )
     if (setup.status === 'connected')
         return (
             <Card>
                 <SettingsRow testID="teams-organization" icon="connect" label={setup.organization ?? t('account')} value={t('connected')} />
+                {disconnect}
             </Card>
         )
 
@@ -57,6 +74,7 @@ function Microsoft({ setup, following, onFollow, reload }: { setup: Setup; follo
                 <SettingsRow testID="teams-sign-in" icon="connect" label={setup.status === 'expired' ? t('signInAgain') : t('signIn')} accessory="external" onPress={() => void signIn().catch(failed)} />
                 <Separator />
                 <SettingsRow testID="teams-admin-link" icon="share" label={t('adminLink')} onPress={() => void sendLink().catch(failed)} />
+                {disconnect}
             </Card>
             <CardFooter>{following === 'admin' ? t('waitingAdmin') : setup.status === 'expired' ? t('expired') : t('once')}</CardFooter>
         </>
@@ -74,6 +92,7 @@ export function TeamsSetup({ addOn, change, reload }: { addOn: AddonSummary; cha
     const setup = useHub(caller && mayConnect ? `teams-setup:${caller.workspaceId}` : null, () => readTeamsSetup(caller!))
     const [asked, setAsked] = useState<Following>(null)
     const [moving, setMoving] = useState<Record<string, 'adding' | 'leaving'>>({})
+    const [disconnecting, setDisconnecting] = useState(false)
 
     // The Chief of Staff keeps one conversation per person, which a thread is not.
     const coworkers = addOn.team.filter(member => member.id !== FOREMAN_AGENT_ID)
@@ -109,6 +128,26 @@ export function TeamsSetup({ addOn, change, reload }: { addOn: AddonSummary; cha
         ])
     }
 
+    const disconnect = async (name: string) => {
+        if (!caller) return
+        setDisconnecting(true)
+        try {
+            await disconnectTeams(caller)
+        } catch (err) {
+            Alert.alert(tTeams('disconnectFailed', { name }), err instanceof Error ? err.message : tCommon('errors.tryAgainShortly'))
+        }
+        await Promise.all([reloadSetup(), reload()])
+        setDisconnecting(false)
+    }
+
+    const askDisconnect = () => {
+        const name = setup.value?.organization ?? tTeams('account')
+        Alert.alert(tTeams('disconnectTitle', { name }), addOn.coworkers.length > 0 ? tTeams('disconnectBody', { count: addOn.coworkers.length }) : undefined, [
+            { text: tCommon('actions.cancel'), style: 'cancel' },
+            { text: tTeams('disconnect'), style: 'destructive', onPress: () => void disconnect(name) },
+        ])
+    }
+
     if (mayConnect && !setup.value)
         return setup.failed ? (
             <View style={{ alignItems: 'center', gap: spacing.md, paddingVertical: spacing.xl }}>
@@ -126,7 +165,7 @@ export function TeamsSetup({ addOn, change, reload }: { addOn: AddonSummary; cha
 
     return (
         <>
-            {setup.value && <Microsoft setup={setup.value} following={following} onFollow={setAsked} reload={reloadSetup} />}
+            {setup.value && <Microsoft setup={setup.value} following={following} onFollow={setAsked} reload={reloadSetup} disconnecting={disconnecting} onDisconnect={Object.keys(moving).length > 0 ? null : askDisconnect} />}
             {coworkers.length > 0 && (
                 <View style={{ gap: spacing.md }}>
                     <SectionTitle>{tTeams('coworkers')}</SectionTitle>
@@ -138,7 +177,7 @@ export function TeamsSetup({ addOn, change, reload }: { addOn: AddonSummary; cha
                         return (
                             <Card key={member.id}>
                                 <AddOnCoworkerRow coworker={member} detail={way ? tTeams(way) : row ? tTeams('inTeams') : null}>
-                                    <Switch testID={`teams-${member.id}`} value={way ? way === 'adding' : !!row} onValueChange={on => toggle(member, on)} disabled={locked || !!way || (!row && !connected)} accessibilityLabel={member.name} />
+                                    <Switch testID={`teams-${member.id}`} value={way ? way === 'adding' : !!row} onValueChange={on => toggle(member, on)} disabled={locked || disconnecting || !!way || (!row && !connected)} accessibilityLabel={member.name} />
                                 </AddOnCoworkerRow>
                                 {row && !way
                                     ? ADDON_EVENTS.teams.map(event => (

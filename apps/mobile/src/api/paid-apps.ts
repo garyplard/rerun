@@ -68,6 +68,10 @@ export function readTeamsSetup(caller: Caller): Promise<TeamsSetup> {
     return hub(mobileApi.getTeamsSetup, { ...caller, params: { app: 'teams' } })
 }
 
+export async function disconnectTeams(caller: Caller): Promise<void> {
+    await hub(mobileApi.disconnectTeams, { ...caller, params: { app: 'teams' } })
+}
+
 export async function addCoworkerToTeams(caller: Caller, agentId: string): Promise<void> {
     await hub(mobileApi.addCoworkerToTeams, { ...caller, params: { id: agentId, app: 'teams' } })
 }

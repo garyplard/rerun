@@ -992,7 +992,8 @@
         "coworkers": "Коллеги",
         "wakes": "Просыпается на",
         "adding": "Добавление…",
-        "inTeams": "В Teams"
+        "inTeams": "В Teams",
+        "disconnectDescription": "{count, plural, one {# коллега сразу исчезнет} few {# коллеги сразу исчезнут} many {# коллег сразу исчезнут} other {# коллеги сразу исчезнут}} из Teams для всех."
     },
     "deleteWorkspace": {
         "title": "Удалить {name}?",

@@ -431,6 +431,8 @@ export const mobileApi = {
     addCoworkerToSlack: hubEndpoint({ method: 'POST', path: '/api/v1/agents/{id}/apps/{app}', response: slackCoworkerAddedSchema, errors: { 422: paidAppRefusalSchema } }),
     addTelegramBot: hubEndpoint({ method: 'POST', path: '/api/v1/agents/{id}/apps/{app}/bot', body: telegramBotRequestSchema, response: telegramBotAddedSchema, errors: { 422: paidAppRefusalSchema } }),
     getTeamsSetup: hubEndpoint({ method: 'GET', path: '/api/v1/apps/{app}/organization', response: teamsSetupSchema, errors: { 422: paidAppRefusalSchema } }),
+    // Takes every coworker out of Teams, then forgets the organization.
+    disconnectTeams: hubEndpoint({ method: 'DELETE', path: '/api/v1/apps/{app}/organization', response: 'none', errors: { 422: paidAppRefusalSchema } }),
     addCoworkerToTeams: hubEndpoint({ method: 'POST', path: '/api/v1/agents/{id}/apps/{app}/presence', response: teamsCoworkerAddedSchema, errors: { 422: paidAppRefusalSchema } }),
     lendPaidAppAccount: hubEndpoint({ method: 'PUT', path: '/api/v1/agents/{id}/apps/{app}/connections/{connectionId}', response: 'none', errors: { 422: paidAppRefusalSchema } }),
     takeBackPaidAppAccount: hubEndpoint({ method: 'DELETE', path: '/api/v1/agents/{id}/apps/{app}/connections/{connectionId}', response: 'none' }),

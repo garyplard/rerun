@@ -992,7 +992,8 @@
         "coworkers": "Колеге",
         "wakes": "Буди се на",
         "adding": "Додавање…",
-        "inTeams": "У апликацији Teams"
+        "inTeams": "У апликацији Teams",
+        "disconnectDescription": "{count, plural, one {# колега одмах напушта} few {# колеге одмах напуштају} other {# колега одмах напушта}} Teams за све."
     },
     "deleteWorkspace": {
         "title": "Избрисати {name}?",

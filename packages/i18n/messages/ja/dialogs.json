@@ -992,7 +992,8 @@
         "coworkers": "コワーカー",
         "wakes": "起動条件",
         "adding": "追加中…",
-        "inTeams": "Teamsに参加中"
+        "inTeams": "Teamsに参加中",
+        "disconnectDescription": "{count, plural, other {#人のコワーカー}}がすぐに全員のTeamsから退出します。"
     },
     "deleteWorkspace": {
         "title": "{name}を削除しますか？",

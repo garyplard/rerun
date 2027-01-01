@@ -992,7 +992,8 @@
         "coworkers": "Coworker'lar",
         "wakes": "Şunlarla uyanır",
         "adding": "Ekleniyor…",
-        "inTeams": "Teams'de"
+        "inTeams": "Teams'de",
+        "disconnectDescription": "{count, plural, one {# coworker} other {# coworker}} herkes için Teams'den hemen ayrılır."
     },
     "deleteWorkspace": {
         "title": "{name} silinsin mi?",

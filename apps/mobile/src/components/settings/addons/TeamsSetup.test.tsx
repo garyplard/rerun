@@ -4,7 +4,7 @@ import * as WebBrowser from 'expo-web-browser'
 import { Alert, Share } from 'react-native'
 
 import { fetchAddOns } from '@/api/addons'
-import { addCoworkerToTeams, disconnectPaidAppAccount, readTeamsSetup } from '@/api/paid-apps'
+import { addCoworkerToTeams, disconnectPaidAppAccount, disconnectTeams, readTeamsSetup } from '@/api/paid-apps'
 import { forgetHub } from '@/data/hub-store'
 import { isSwitchDisabled, isSwitchOn } from '@/test/switch'
 
@@ -18,7 +18,7 @@ jest.mock('@/auth/useCaller', () => ({ useCaller: () => mockCaller }))
 let mockMayConnect = true
 jest.mock('@/auth/AuthProvider', () => ({ useCan: () => mockMayConnect }))
 jest.mock('@/api/addons', () => ({ fetchAddOns: jest.fn(), setAddOnEvents: jest.fn(), setAddOnCoworker: jest.fn() }))
-jest.mock('@/api/paid-apps', () => ({ readTeamsSetup: jest.fn(), addCoworkerToTeams: jest.fn(), disconnectPaidAppAccount: jest.fn() }))
+jest.mock('@/api/paid-apps', () => ({ readTeamsSetup: jest.fn(), addCoworkerToTeams: jest.fn(), disconnectPaidAppAccount: jest.fn(), disconnectTeams: jest.fn() }))
 jest.mock('@/components/settings/email/useCoworkerDomain', () => ({ useCoworkerDomain: () => null }))
 jest.mock('@/components/connectors/useConnectors', () => ({ useConnectors: () => ({ connectors: [] }) }))
 
@@ -93,6 +93,35 @@ describe('Teams on the phone', () => {
         const remove = alert.mock.calls[0][2]!.find(button => button.style === 'destructive')!
         await act(async () => remove.onPress!())
         expect(disconnectPaidAppAccount).toHaveBeenCalledWith(mockCaller, 'teams', 'bot')
+    })
+
+    it('disconnects the organization once confirmed, and offers the sign-in again', async () => {
+        jest.mocked(fetchAddOns).mockResolvedValue([withNora])
+        const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {})
+        jest.mocked(disconnectTeams).mockImplementation(async () => {
+            jest.mocked(readTeamsSetup).mockResolvedValue(setup({ status: 'new', organization: null }))
+            jest.mocked(fetchAddOns).mockResolvedValue([without])
+        })
+        await render(<AddOnScreen slug="teams" />)
+        await fireEvent.press(await screen.findByTestId('teams-disconnect'))
+        expect(disconnectTeams).not.toHaveBeenCalled()
+        expect(alert.mock.calls[0].slice(0, 2)).toEqual(['Disconnect Acme?', '1 coworker leaves Teams for everyone, right away.'])
+        const confirm = alert.mock.calls[0][2]!.find(button => button.style === 'destructive')!
+        await act(async () => confirm.onPress!())
+        expect(disconnectTeams).toHaveBeenCalledWith(mockCaller)
+        expect(await screen.findByTestId('teams-sign-in')).toBeTruthy()
+        expect(screen.queryByTestId('teams-disconnect')).toBeNull()
+    })
+
+    it('stays connected and says why when it could not be disconnected', async () => {
+        const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {})
+        jest.mocked(disconnectTeams).mockRejectedValue(new Error('Try later'))
+        await render(<AddOnScreen slug="teams" />)
+        await fireEvent.press(await screen.findByTestId('teams-disconnect'))
+        expect(alert.mock.calls[0][1]).toBeUndefined()
+        await act(async () => alert.mock.calls[0][2]!.find(button => button.style === 'destructive')!.onPress!())
+        expect(alert).toHaveBeenCalledWith('Could not disconnect Acme', 'Try later')
+        expect(screen.getByText('Acme')).toBeTruthy()
     })
 
     it('shows who is in Teams, and nothing to connect, to someone who may not', async () => {

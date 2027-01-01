@@ -1,5 +1,5 @@
 import 'server-only'
-import { ADDON_EVENTS, agentKindPolicy, PAID_APP_SERVICE_SLUGS, type TeamsSetup } from '@rerun/contracts'
+import { ADDON_EVENTS, agentKindPolicy, mapWithConcurrency, PAID_APP_SERVICE_SLUGS, type TeamsSetup } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { can, memberActor } from '@/app/api/_auth/access'
 import { AuthorizationError, requireWorkspaceContext } from '@/app/api/_auth/ownership'
@@ -26,7 +26,7 @@ import { teamsConnectUrl, teamsSignInUrl, type TeamsSignInFailure } from '@/lib/
 import { DAILY_COWORKERS_ADDED_LIMIT } from '@/lib/apps/teams/quotas'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { selectCount, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { selectAll, selectCount, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { installService } from './services.service'
 
 type Client = SupabaseClient<Database>
@@ -35,6 +35,7 @@ type ConnectionUpdate = Database['public']['Tables']['app_connections']['Update'
 type BindingInsert = Database['public']['Tables']['app_connection_agents']['Insert']
 
 const SLUG = TEAMS_APP_SLUG
+const LEAVING_AT_ONCE = 4
 
 // --- The organization's Microsoft 365 ---
 
@@ -240,4 +241,23 @@ export async function removeCoworkerFromTeams(connectionId: string): Promise<voi
     const { data: row } = await selectMaybeSingle(supabase, 'app_connections', ['id', 'status'] as const, { id: connectionId, workspace_id: workspace.id, app_slug: SLUG })
     if (!row || row.status === 'deleted') throw new AuthorizationError('accountNotFound')
     await takeOut(supabase, workspace.id, row.id)
+}
+
+/**
+ * Forgets the organization's Microsoft 365, with every coworker in its Teams. They leave first: taking an app
+ * off the organization's catalogue needs the admin's sign-in.
+ */
+export async function disconnectTeams(): Promise<void> {
+    const { workspace, supabase } = await requireWorkspaceContext()
+    const { data: inTeams, error: unread } = await selectAll(supabase, 'app_connections', ['id'] as const, { workspace_id: workspace.id, app_slug: SLUG, status: { neq: 'deleted' } })
+    if (unread) throw new Error(`Failed to read who of workspace ${workspace.id} is in Teams: ${unread.message}`)
+    const leaving = inTeams ?? []
+    await mapWithConcurrency(leaving, LEAVING_AT_ONCE, row => takeOut(supabase, workspace.id, row.id))
+    const { error } = await supabase
+        .from('workspace_apps')
+        .update<WorkspaceAppUpdate>({ provider_team_id: null, provider_team_name: null, provider_credentials: null, updated_at: new Date().toISOString() })
+        .eq('workspace_id', workspace.id)
+        .eq('app_slug', SLUG)
+    if (error) throw new Error(error.message)
+    await reportWorkspaceEvent(supabase, workspace.id, 'app_teams_signed_out', { coworkers: leaving.length })
 }

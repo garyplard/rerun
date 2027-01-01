@@ -992,7 +992,8 @@
         "coworkers": "Coworkers",
         "wakes": "É acionado por",
         "adding": "Adicionando…",
-        "inTeams": "No Teams"
+        "inTeams": "No Teams",
+        "disconnectDescription": "{count, plural, one {# coworker sai} many {# coworkers saem} other {# coworkers saem}} do Teams para todos, na hora."
     },
     "deleteWorkspace": {
         "title": "Excluir {name}?",

@@ -22,7 +22,7 @@ const apps = vi.hoisted(() => {
     return { AppActionError, getAppsOverview: vi.fn(), connectLinkedin: vi.fn(), connectWhatsapp: vi.fn(), submitAppCheckpoint: vi.fn(), cancelAppConnect: vi.fn(), resendAppCode: vi.fn(), disconnectConnection: vi.fn() }
 })
 const slack = vi.hoisted(() => ({ getSlackWorkspace: vi.fn(), connectSlackWorkspace: vi.fn(), addCoworkerToSlack: vi.fn(), removeCoworkerFromSlack: vi.fn() }))
-const teams = vi.hoisted(() => ({ getTeamsSetup: vi.fn(), addCoworkerToTeams: vi.fn(), removeCoworkerFromTeams: vi.fn() }))
+const teams = vi.hoisted(() => ({ getTeamsSetup: vi.fn(), addCoworkerToTeams: vi.fn(), removeCoworkerFromTeams: vi.fn(), disconnectTeams: vi.fn() }))
 const telegram = vi.hoisted(() => ({ addCoworkerToTelegram: vi.fn() }))
 const routes = vi.hoisted(() => ({ getSenderRouting: vi.fn(), setUnlistedRoute: vi.fn(), addSenderRoute: vi.fn(), setSenderRouteAgent: vi.fn(), removeSenderRoute: vi.fn() }))
 const lending = vi.hoisted(() => ({ attachVaultPaidAccount: vi.fn(), detachVaultPaidAccount: vi.fn() }))
@@ -266,6 +266,17 @@ describe('Slack and the coworkers an account is lent to', () => {
         const { GET } = await import('@/app/api/v1/apps/[app]/organization/route')
         expect(await expectContract(mobileApi.getTeamsSetup, await callRoute(GET, mobileApi.getTeamsSetup, { params: { app: 'teams' } }))).toEqual(setup)
         await expectContract(mobileApi.getTeamsSetup, await callRoute(GET, mobileApi.getTeamsSetup, { params: { app: 'slack' } }), 404)
+    })
+
+    it("disconnects the customer's Microsoft 365, for a role that may connect it", async () => {
+        const { DELETE } = await import('@/app/api/v1/apps/[app]/organization/route')
+        await expectContract(mobileApi.disconnectTeams, await callRoute(DELETE, mobileApi.disconnectTeams, { params: { app: 'slack' } }), 404)
+        state.ctx = contractContext(fakeSupabase(), { role: 'member' })
+        await expectContract(mobileApi.disconnectTeams, await callRoute(DELETE, mobileApi.disconnectTeams, { params: { app: 'teams' } }), 403)
+        expect(teams.disconnectTeams).not.toHaveBeenCalled()
+        state.ctx = contractContext(fakeSupabase(), { role: 'admin' })
+        await expectContract(mobileApi.disconnectTeams, await callRoute(DELETE, mobileApi.disconnectTeams, { params: { app: 'teams' } }))
+        expect(teams.disconnectTeams).toHaveBeenCalledTimes(1)
     })
 
     it('puts a coworker in Teams, never the Chief of Staff, and says why when it cannot', async () => {
