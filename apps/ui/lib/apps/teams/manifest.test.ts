@@ -12,6 +12,10 @@ describe('coworkerManifest', () => {
         expect(manifest.authorization.permissions.resourceSpecific).toEqual([{ name: 'ChannelMessage.Read.Group', type: 'Application' }])
     })
 
+    it('says it works in every kind of channel, which Microsoft asks of an app made for teams', () => {
+        expect(coworkerManifest(app)).toMatchObject({ manifestVersion: '1.25', supportsChannelFeatures: 'tier1' })
+    })
+
     it('names the brand of the workspace and never another one', () => {
         expect(JSON.stringify(coworkerManifest(app))).not.toMatch(/rerun/i)
     })

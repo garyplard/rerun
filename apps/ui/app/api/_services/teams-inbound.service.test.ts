@@ -201,6 +201,8 @@ describe('handleTeamsActivity', () => {
         expect(tables.app_connection_chats).toEqual([expect.objectContaining({ chat_id: 't-sales', title: 'Acme', directory_id: 'dir-1', left_at: null })])
         await handleTeamsActivity(client, connection(), { ...team, type: 'conversationUpdate', membersAdded: [{ id: '29:paul' }] }, NOW)
         expect(tables.app_connection_chats).toHaveLength(1)
+        await handleTeamsActivity(client, connection(), { ...team, type: 'conversationUpdate', channelData: { ...team.channelData, eventType: 'channelMemberRemoved' }, membersRemoved: [BOT] }, NOW)
+        expect(tables.app_connection_chats[0].left_at).toBeNull()
         await handleTeamsActivity(client, connection(), { ...team, type: 'installationUpdate', action: 'remove' }, NOW)
         expect(tables.app_connection_chats[0].left_at).toBe(NOW.toISOString())
     })

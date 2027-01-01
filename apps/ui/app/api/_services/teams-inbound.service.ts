@@ -112,7 +112,11 @@ function placeName({ channelData }: TeamsActivity): string {
 
 const isBot = (activity: TeamsActivity) => (account: { id?: string }) => !!account.id && account.id === activity.recipient?.id
 
+// Taken out of one private or shared channel, the coworker is still in the team.
+const leftOneChannel = ({ channelData }: TeamsActivity) => channelData?.eventType === 'channelMemberRemoved'
+
 async function followPlaces(supabase: Client, connectionId: string, activity: TeamsActivity, now: Date): Promise<void> {
+    if (leftOneChannel(activity)) return
     const left = activity.type === 'installationUpdate' ? activity.action === 'remove' : !!activity.membersRemoved?.some(isBot(activity))
     if (left) return forgetPlace(supabase, connectionId, activity, now)
     const joined = activity.type === 'installationUpdate' ? activity.action === 'add' : !!activity.membersAdded?.some(isBot(activity)) || activity.channelData?.eventType === 'teamRenamed'

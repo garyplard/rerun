@@ -5,7 +5,8 @@ import { TEAMS_OAUTH_PATH } from './setup'
 // The Teams app of one coworker (https://learn.microsoft.com/microsoftteams/platform/resources/schema).
 // Pure: the same coworker gives the same package, so a rename updates it in place.
 
-const MANIFEST_VERSION = '1.19'
+// The first version that knows `supportsChannelFeatures`, without which Microsoft refuses an app made for teams.
+const MANIFEST_VERSION = '1.25'
 
 const SHORT_NAME_MAX = 30
 const FULL_NAME_MAX = 100
@@ -64,6 +65,8 @@ export function coworkerManifest(app: CoworkerTeamsApp) {
         icons: { color: 'color.png', outline: 'outline.png' },
         accentColor: ACCENT_COLOR,
         bots: [{ botId: app.botAppId, scopes: ['personal', 'team', 'groupChat'], supportsFiles: false, isNotificationOnly: false }],
+        // Private and shared channels too, where someone adds the coworker to the channel itself.
+        supportsChannelFeatures: 'tier1',
         validDomains: [host],
         webApplicationInfo: { id: app.botAppId, resource: app.hubUrl },
         authorization: { permissions: { resourceSpecific: [{ name: 'ChannelMessage.Read.Group', type: 'Application' }] } },
