@@ -1,7 +1,7 @@
 import { workspaceActor } from '@/app/api/_auth/access'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { createMemory, createTrigger, executeDb, getTrigger, listRuns, patchAgent as enginePatchAgent, queryDb } from '@/lib/engine/client'
+import { chat, createMemory, createTrigger, executeDb, getTrigger, listRuns, patchAgent as enginePatchAgent, queryDb, writeFileText } from '@/lib/engine/client'
 import { sendForemanTurnAsMember } from '@/lib/foreman/member-turn'
 import { fakeSupabase, type SupabaseCall } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
@@ -208,6 +208,11 @@ describe('dispatchAccountTool arguments', () => {
             await expect(call('test_trigger', { agentId: AGENT_ID, slug: 'hook', method: 'get' })).rejects.toThrow('This trigger does not accept GET. It accepts: POST.')
         })
 
+        it('says a trigger started by the messages of a Mac has no URL to call', async () => {
+            vi.mocked(getTrigger).mockResolvedValue({ slug: 'imessage', methods: ['POST'], enabled: true, token: '', messages: { computerId: 'mac', chats: null } } as never)
+            await expect(call('test_trigger', { agentId: AGENT_ID, slug: 'imessage' })).rejects.toThrow('it has no URL to call')
+        })
+
         it('asks a new scheduled task for a cron or a time before its name', async () => {
             await expect(call('upsert_schedule', { agentId: AGENT_ID, body: 'b' })).rejects.toThrow('A new scheduled task needs either cron (recurring) or runAt (one-off)')
             await expect(call('upsert_schedule', { agentId: AGENT_ID, body: 'b', cron: '0 9 * * *' })).rejects.toThrow('Missing required argument: name')
@@ -215,6 +220,12 @@ describe('dispatchAccountTool arguments', () => {
     })
 
     describe('objects', () => {
+        it.each([[null], [[{ token: 'x' }]], [42], [true], [''], ['eyJhbGciOi'], ['[1]'], ['null']])('refuses %j as the data of a message, and starts no run', async data => {
+            await expect(call('send_message', { agentId: AGENT_ID, message: 'hi', data })).rejects.toThrow('data must be a JSON object')
+            expect(writeFileText).not.toHaveBeenCalled()
+            expect(chat).not.toHaveBeenCalled()
+        })
+
         it('refuses an empty soul and a malformed setup', async () => {
             await expect(call('update_agent', { agentId: AGENT_ID, soul: '  ' })).rejects.toThrow('soul cannot be empty.')
             await expect(call('update_agent', { agentId: AGENT_ID, setup: 'yes' })).rejects.toThrow('setup must be an object, e.g. {"required": true, "prompt": "..."}.')

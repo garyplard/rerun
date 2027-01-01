@@ -3,6 +3,7 @@
 import { closestCenter, DndContext, MouseSensor, TouchSensor, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core'
 import { horizontalListSortingStrategy, SortableContext, useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
+import { formatContact } from '@rerun/i18n/format'
 import { BorderBeam } from '@rerun/ui'
 import { MOTION, ScrambleText, TRANSITION } from '@rerun/ui/motion'
 import { StatusDot, useScrollFade } from '@rerun/ui/primitives'
@@ -16,7 +17,7 @@ import { isGeneralTab, type SessionTab } from '@/hooks/useSessionTabs'
 import { ATTENTION_STATUSES } from '@/lib/board/attention'
 import type { SessionStatus } from '@/lib/board/types'
 import { alongTheAxis } from '@/lib/dnd'
-import { CircleIcon, CopyIcon, MessagesSquare, PencilIcon, PlusIcon, RefreshCcwIcon, XIcon } from '@/lib/icons'
+import { ArchiveIcon, CircleIcon, CopyIcon, MessagesSquare, PencilIcon, PlusIcon, RefreshCcwIcon, XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { useBoardStore } from '@/stores/board.store'
 
@@ -49,6 +50,8 @@ type OpenChatsTabsProps = {
     onClose: (index: number) => void
     // Every other thread closes but the ones still working.
     onCloseOthers?: (index: number) => void
+    // Sets the conversation aside, where closing its tab only hides it.
+    onArchive?: (index: number) => void
     onCreate: () => void
     // Without it the threads keep their places: none is dragged.
     onMove?: (from: number, to: number) => void
@@ -73,7 +76,7 @@ type OpenChatsTabsProps = {
  * into a field, and a save that failed says so under the row.
  * A thread is dragged left or right to another place, never before General.
  */
-export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCloseOthers, onCreate, onMove, rename, statusOf, unseenIds, onResetGeneral, titlesRead, look = 'chip' }: OpenChatsTabsProps) {
+export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCloseOthers, onArchive, onCreate, onMove, rename, statusOf, unseenIds, onResetGeneral, titlesRead, look = 'chip' }: OpenChatsTabsProps) {
     const t = useTranslations('agent.openChatsTabs')
     const tRename = useTranslations('agent.sessionRename')
     const [scroller, setScroller] = useState<HTMLDivElement | null>(null)
@@ -148,6 +151,7 @@ export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCloseOth
                                                         onSelect={() => onSelect(index)}
                                                         onClose={() => onClose(index)}
                                                         onCloseOthers={onCloseOthers && threads.length > 1 ? () => onCloseOthers(index) : undefined}
+                                                        onArchive={onArchive && sessionId ? () => onArchive(index) : undefined}
                                                         onCopyId={sessionId ? () => void copySessionId(sessionId) : undefined}
                                                         onMarkUnread={markUnreadOf(tab)}
                                                         rename={rename}
@@ -249,6 +253,7 @@ type ThreadTabProps = {
     onClose: () => void
     // Undefined when no other thread is open.
     onCloseOthers?: () => void
+    onArchive?: () => void
     // Undefined on a tab nobody has spoken in yet: there is no conversation to point at, nor to rename.
     onCopyId?: () => void
     onMarkUnread?: () => void
@@ -258,9 +263,11 @@ type ThreadTabProps = {
     titlesRead?: string | number
 }
 
-function ThreadTab({ tab, active, state, unseen, onSelect, onClose, onCloseOthers, onCopyId, onMarkUnread, rename, renaming, titlesRead }: ThreadTabProps) {
+function ThreadTab({ tab, active, state, unseen, onSelect, onClose, onCloseOthers, onArchive, onCopyId, onMarkUnread, rename, renaming, titlesRead }: ThreadTabProps) {
     const t = useTranslations('agent.openChatsTabs')
     const tRename = useTranslations('agent.sessionRename')
+    const tList = useTranslations('agent.agentChatsList')
+    const locale = useLocale()
     const browser = use(RowContext).look === 'browser'
     const shownTitle = useRef<string | null>(null)
     const { id: sessionId, title } = tab
@@ -282,7 +289,7 @@ function ThreadTab({ tab, active, state, unseen, onSelect, onClose, onCloseOther
             {active && <ActiveFill />}
             <button type="button" onClick={onSelect} onDoubleClick={onRename} className="flex min-w-0 items-center gap-1.5 after:absolute after:-inset-x-0.5 after:inset-y-0 after:content-['']">
                 <TabStateMark state={state} />
-                <ScrambleText text={title} shown={shownTitle} readKey={titlesRead} className="max-w-[160px] truncate" />
+                <ScrambleText text={formatContact(title, locale)} shown={shownTitle} readKey={titlesRead} className="max-w-[160px] truncate" />
                 <UnseenDot unseen={unseen} />
             </button>
             <button
@@ -309,6 +316,12 @@ function ThreadTab({ tab, active, state, unseen, onSelect, onClose, onCloseOther
                     {tRename('copySessionId')}
                 </ContextMenuItem>
                 <MarkUnreadItem onSelect={onMarkUnread} />
+                {onArchive && (
+                    <ContextMenuItem onSelect={onArchive}>
+                        <ArchiveIcon className="size-4" />
+                        {state === 'live' ? tList('stopAndArchive') : tList('archive')}
+                    </ContextMenuItem>
+                )}
                 <ContextMenuSeparator />
                 <ContextMenuItem onSelect={onClose}>
                     <XIcon className="size-4" />

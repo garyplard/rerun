@@ -3078,6 +3078,7 @@ export type Database = {
           auto_top_up_paused_at: string | null
           auto_top_up_threshold: number | null
           billing: string
+          billing_currency: string
           billing_url: string | null
           cancel_at: string | null
           chief_of_staff_image_url: string | null
@@ -3139,6 +3140,7 @@ export type Database = {
           auto_top_up_paused_at?: string | null
           auto_top_up_threshold?: number | null
           billing?: string
+          billing_currency?: string
           billing_url?: string | null
           cancel_at?: string | null
           chief_of_staff_image_url?: string | null
@@ -3200,6 +3202,7 @@ export type Database = {
           auto_top_up_paused_at?: string | null
           auto_top_up_threshold?: number | null
           billing?: string
+          billing_currency?: string
           billing_url?: string | null
           cancel_at?: string | null
           chief_of_staff_image_url?: string | null
@@ -3454,6 +3457,7 @@ export type Database = {
           id: string
           invited: string[]
           kind: string
+          last_visited_on: string | null
           password_hash: string | null
           public_url: string
           requested_access: string | null
@@ -3463,6 +3467,7 @@ export type Database = {
           source_scope: string
           space_id: string | null
           storage_key: string
+          stored_on: string
           thumbnail_key: string | null
           title: string | null
           updated_at: string
@@ -3479,6 +3484,7 @@ export type Database = {
           id?: string
           invited?: string[]
           kind?: string
+          last_visited_on?: string | null
           password_hash?: string | null
           public_url: string
           requested_access?: string | null
@@ -3488,6 +3494,7 @@ export type Database = {
           source_scope?: string
           space_id?: string | null
           storage_key: string
+          stored_on?: string
           thumbnail_key?: string | null
           title?: string | null
           updated_at?: string
@@ -3504,6 +3511,7 @@ export type Database = {
           id?: string
           invited?: string[]
           kind?: string
+          last_visited_on?: string | null
           password_hash?: string | null
           public_url?: string
           requested_access?: string | null
@@ -3513,6 +3521,7 @@ export type Database = {
           source_scope?: string
           space_id?: string | null
           storage_key?: string
+          stored_on?: string
           thumbnail_key?: string | null
           title?: string | null
           updated_at?: string
@@ -5852,6 +5861,7 @@ export type Database = {
           created_at: string
           notification_prefs: Json | null
           organization_staff: boolean
+          pinned_conversations: string[]
           pinned_models: Json
           role: Database["public"]["Enums"]["workspace_role"]
           role_id: string
@@ -5864,6 +5874,7 @@ export type Database = {
           created_at?: string
           notification_prefs?: Json | null
           organization_staff?: boolean
+          pinned_conversations?: string[]
           pinned_models?: Json
           role?: Database["public"]["Enums"]["workspace_role"]
           role_id?: string
@@ -5876,6 +5887,7 @@ export type Database = {
           created_at?: string
           notification_prefs?: Json | null
           organization_staff?: boolean
+          pinned_conversations?: string[]
           pinned_models?: Json
           role?: Database["public"]["Enums"]["workspace_role"]
           role_id?: string
@@ -6053,6 +6065,7 @@ export type Database = {
           ai_data: Json | null
           asleep_at: string | null
           attribution: Json | null
+          billing_currency: string
           billing_provider: string | null
           boxes_archived_at: string | null
           boxes_deleted_at: string | null
@@ -6124,6 +6137,7 @@ export type Database = {
           ai_data?: Json | null
           asleep_at?: string | null
           attribution?: Json | null
+          billing_currency?: string
           billing_provider?: string | null
           boxes_archived_at?: string | null
           boxes_deleted_at?: string | null
@@ -6195,6 +6209,7 @@ export type Database = {
           ai_data?: Json | null
           asleep_at?: string | null
           attribution?: Json | null
+          billing_currency?: string
           billing_provider?: string | null
           boxes_archived_at?: string | null
           boxes_deleted_at?: string | null

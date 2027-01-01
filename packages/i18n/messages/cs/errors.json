@@ -244,6 +244,8 @@
     "setRoutesFailed": "Trasy se nepodařilo uložit",
     "setModelPinFailed": "Nepodařilo se připnout model",
     "modelPinsFull": "Připnout jde nejvýš tolik modelů: {max}. Nejdřív jeden odepni.",
+    "setConversationPinFailed": "Připnuté konverzace se nepodařilo aktualizovat",
+    "conversationPinsFull": "Připnout jde nejvýš tolik konverzací: {max}. Nejdřív jednu odepni.",
     "trialToConnectClaude": "Chceš připojit vlastní tarif Claude nebo klíč API? Spusť bezplatné zkušební období.",
     "createConnectionFailed": "Nepodařilo se vytvořit připojení",
     "updateConnectionFailed": "Nepodařilo se aktualizovat připojení",
@@ -302,6 +304,7 @@
     "updateScheduleFailed": "Nepodařilo se aktualizovat plán",
     "renameRoutineNeedsUpdate": "Chceš přejmenovat rutiny? Aktualizuj tohoto kolegu",
     "scriptRoutineNeedsUpdate": "Chceš spouštět příkazy podle plánu? Aktualizuj tohoto kolegu",
+    "messagesTriggerNeedsUpdate": "Stroj tvého pracovního prostoru zatím neumí spustit kolegu z iMessage. Bude to umět po příští aktualizaci.",
     "everyWeeksRoutineNeedsUpdate": "Chceš spouštět rutinu jednou za několik týdnů? Aktualizuj tohoto kolegu",
     "browserSitesNeedUpdate": "Stroj tvého pracovního prostoru zatím neumí omezit prohlížeč na seznam webů. Půjde to po jeho další aktualizaci.",
     "browserSettingNeedsUpdate": "Stroj tvého pracovního prostoru zatím neumí změnit, jak jeho prohlížeč zachází s cookies. Půjde to po jeho další aktualizaci.",
@@ -797,5 +800,9 @@
     "kimiSignInExpired": "Toto přihlášení Kimi vypršelo. Vyžádej si nový kód a přihlas se znovu.",
     "kimiAccountAlreadyConnected": "Tento účet Kimi už je k pracovnímu prostoru připojený.",
     "kimiSignInBusy": "Probíhá příliš mnoho přihlášení Kimi. Zkus to za pár minut znovu.",
-    "kimiRuntimeUnavailable": "Na tomto stroji se nepodařilo spustit přihlášení Kimi. Zkus to za chvíli znovu."
+    "kimiRuntimeUnavailable": "Na tomto stroji se nepodařilo spustit přihlášení Kimi. Zkus to za chvíli znovu.",
+    "currencyLocked": "Měnu teď nejde změnit. Načti stránku znovu a uvidíš proč.",
+    "currencyChangeBusy": "Změna už probíhá. Zkus to znovu za minutu.",
+    "currencyChangeFailed": "Měnu se nepodařilo změnit. Tvůj plán běží dál jako dřív.",
+    "currencyChangeLost": "Předplatné se během změny měny zastavilo. Předplať si znovu nebo kontaktuj podporu: nic se neúčtovalo."
 }

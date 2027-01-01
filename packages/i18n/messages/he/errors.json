@@ -244,6 +244,8 @@
     "setRoutesFailed": "לא ניתן היה לשמור את הנתיבים",
     "setModelPinFailed": "לא ניתן להצמיד את המודל",
     "modelPinsFull": "אפשר להצמיד עד {max} מודלים. בטלו קודם הצמדה של אחד מהם.",
+    "setConversationPinFailed": "לא ניתן לעדכן את השיחות המוצמדות",
+    "conversationPinsFull": "אפשר להצמיד עד {max} שיחות. בטלו קודם הצמדה של אחת מהן.",
     "trialToConnectClaude": "יש להתחיל את תקופת הניסיון החינמית כדי לחבר מינוי Claude או מפתח API משלך.",
     "createConnectionFailed": "יצירת החיבור נכשלה",
     "updateConnectionFailed": "עדכון החיבור נכשל",
@@ -302,6 +304,7 @@
     "updateScheduleFailed": "עדכון התזמון נכשל",
     "renameRoutineNeedsUpdate": "יש לעדכן את העמית הזה כדי לשנות את שמות השגרות שלו",
     "scriptRoutineNeedsUpdate": "יש לעדכן את העמית הזה כדי להריץ פקודות מתוזמנות",
+    "messagesTriggerNeedsUpdate": "המכונה של סביבת העבודה שלך עדיין לא יכולה להפעיל עמית מ-iMessage. זה יתאפשר עם העדכון הבא שלה.",
     "everyWeeksRoutineNeedsUpdate": "יש לעדכן את העמית הזה כדי להריץ שגרה כל כמה שבועות",
     "browserSitesNeedUpdate": "המכונה של סביבת העבודה שלך עדיין לא יכולה להגביל את הדפדפן לרשימת אתרים. היא תוכל בעדכון הבא שלה.",
     "browserSettingNeedsUpdate": "המכונה של סביבת העבודה שלך עדיין לא יכולה לשנות את האופן שבו הדפדפן שלה מטפל בעוגיות. היא תוכל בעדכון הבא שלה.",
@@ -797,5 +800,9 @@
     "kimiSignInExpired": "ההתחברות הזו ל-Kimi פגה. קבלו קוד חדש והתחברו שוב.",
     "kimiAccountAlreadyConnected": "חשבון Kimi הזה כבר מחובר לסביבת העבודה הזו.",
     "kimiSignInBusy": "יותר מדי התחברויות ל-Kimi מתבצעות כרגע. נסו שוב בעוד כמה דקות.",
-    "kimiRuntimeUnavailable": "המכונה הזו לא הצליחה להתחיל את ההתחברות ל-Kimi. נסו שוב בעוד רגע."
+    "kimiRuntimeUnavailable": "המכונה הזו לא הצליחה להתחיל את ההתחברות ל-Kimi. נסו שוב בעוד רגע.",
+    "currencyLocked": "אי אפשר לשנות את המטבע כרגע. אפשר לטעון את הדף מחדש כדי לראות למה.",
+    "currencyChangeBusy": "שינוי כבר מתבצע. אפשר לנסות שוב בעוד דקה.",
+    "currencyChangeFailed": "לא הצלחנו לשנות את המטבע. התוכנית ממשיכה כרגיל.",
+    "currencyChangeLost": "המינוי נעצר בזמן שינוי המטבע. אפשר להירשם מחדש או לפנות לתמיכה: לא בוצע שום חיוב."
 }

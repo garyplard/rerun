@@ -244,6 +244,8 @@
     "setRoutesFailed": "Impossible d’enregistrer les routes",
     "setModelPinFailed": "Impossible d'épingler le modèle",
     "modelPinsFull": "Vous pouvez épingler jusqu’à {max} modèles. Désépinglez-en un d’abord.",
+    "setConversationPinFailed": "Impossible de mettre à jour vos conversations épinglées",
+    "conversationPinsFull": "Vous pouvez épingler jusqu’à {max} conversations. Désépinglez-en une d’abord.",
     "trialToConnectClaude": "Démarrez votre essai gratuit pour connecter votre propre abonnement Claude ou votre clé API.",
     "createConnectionFailed": "Impossible de créer la connexion",
     "updateConnectionFailed": "Impossible de mettre à jour la connexion",
@@ -302,6 +304,7 @@
     "updateScheduleFailed": "Impossible de mettre à jour la routine",
     "renameRoutineNeedsUpdate": "Mettez à jour ce coworker pour renommer ses routines",
     "scriptRoutineNeedsUpdate": "Mettez à jour ce coworker pour lancer des commandes planifiées",
+    "messagesTriggerNeedsUpdate": "La machine de votre workspace ne peut pas encore lancer un coworker depuis iMessage. Ce sera possible avec sa prochaine mise à jour.",
     "everyWeeksRoutineNeedsUpdate": "Mettez à jour ce coworker pour espacer une routine de plusieurs semaines",
     "browserSitesNeedUpdate": "La machine de votre workspace ne peut pas encore limiter le navigateur à une liste de sites. Elle le pourra après sa prochaine mise à jour.",
     "browserSettingNeedsUpdate": "La machine de votre workspace ne peut pas encore changer la façon dont son navigateur gère les cookies. Elle le pourra après sa prochaine mise à jour.",
@@ -797,5 +800,9 @@
     "kimiSignInExpired": "Cette connexion Kimi a expiré. Obtenez un nouveau code et reconnectez-vous.",
     "kimiAccountAlreadyConnected": "Ce compte Kimi est déjà connecté à ce workspace.",
     "kimiSignInBusy": "Trop de connexions Kimi sont en cours. Réessayez dans quelques minutes.",
-    "kimiRuntimeUnavailable": "Cette machine n’a pas pu démarrer la connexion Kimi. Réessayez dans un moment."
+    "kimiRuntimeUnavailable": "Cette machine n’a pas pu démarrer la connexion Kimi. Réessayez dans un moment.",
+    "currencyLocked": "Votre devise ne peut pas être changée pour l’instant. Rechargez la page pour voir pourquoi.",
+    "currencyChangeBusy": "Un changement est déjà en cours. Réessayez dans une minute.",
+    "currencyChangeFailed": "Votre devise n’a pas pu être changée. Votre plan continue comme avant.",
+    "currencyChangeLost": "Votre abonnement s’est arrêté pendant le changement de devise. Abonnez-vous à nouveau ou contactez le support : rien n’a été prélevé."
 }

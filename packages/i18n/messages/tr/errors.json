@@ -244,6 +244,8 @@
     "setRoutesFailed": "Rotalar kaydedilemedi",
     "setModelPinFailed": "Model sabitlenemedi",
     "modelPinsFull": "En fazla {max} model sabitleyebilirsiniz. Önce birinin sabitlemesini kaldırın.",
+    "setConversationPinFailed": "Sabitlenmiş konuşmalarınız güncellenemedi",
+    "conversationPinsFull": "En fazla {max} konuşma sabitlenebilir. Önce birini kaldırın.",
     "trialToConnectClaude": "Kendi Claude planınızı veya API anahtarınızı bağlamak için ücretsiz denemenizi başlatın.",
     "createConnectionFailed": "Bağlantı oluşturulamadı",
     "updateConnectionFailed": "Bağlantı güncellenemedi",
@@ -302,6 +304,7 @@
     "updateScheduleFailed": "Zamanlama güncellenemedi",
     "renameRoutineNeedsUpdate": "Rutinlerini yeniden adlandırmak için bu coworker'ı güncelleyin",
     "scriptRoutineNeedsUpdate": "Zamanlanmış komutları çalıştırmak için bu coworker'ı güncelleyin",
+    "messagesTriggerNeedsUpdate": "Çalışma alanınızın makinesi henüz iMessage'dan coworker başlatamıyor. Sonraki güncellemeyle başlatabilecek.",
     "everyWeeksRoutineNeedsUpdate": "Bir rutini birkaç haftada bir çalıştırmak için bu coworker'ı güncelleyin",
     "browserSitesNeedUpdate": "Çalışma alanınızın makinesi henüz tarayıcıyı bir site listesiyle sınırlayamıyor. Bir sonraki güncellemeyle yapabilecek.",
     "browserSettingNeedsUpdate": "Çalışma alanınızın makinesi henüz tarayıcısının çerezleri nasıl ele aldığını değiştiremiyor. Bir sonraki güncellemeyle yapabilecek.",
@@ -797,5 +800,9 @@
     "kimiSignInExpired": "Bu Kimi girişinin süresi doldu. Yeni bir kod alın ve tekrar oturum açın.",
     "kimiAccountAlreadyConnected": "Bu Kimi hesabı bu çalışma alanına zaten bağlı.",
     "kimiSignInBusy": "Çok fazla Kimi girişi sürüyor. Birkaç dakika sonra tekrar deneyin.",
-    "kimiRuntimeUnavailable": "Bu makine Kimi girişini başlatamadı. Biraz sonra tekrar deneyin."
+    "kimiRuntimeUnavailable": "Bu makine Kimi girişini başlatamadı. Biraz sonra tekrar deneyin.",
+    "currencyLocked": "Para birimin şu anda değiştirilemiyor. Nedenini görmek için sayfayı yenile.",
+    "currencyChangeBusy": "Bir değişiklik zaten sürüyor. Bir dakika sonra tekrar dene.",
+    "currencyChangeFailed": "Para birimin değiştirilemedi. Planın eskisi gibi devam ediyor.",
+    "currencyChangeLost": "Para birimi değişirken aboneliğin durdu. Yeniden abone ol veya desteğe yaz: hiçbir ücret alınmadı."
 }

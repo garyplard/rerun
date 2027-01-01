@@ -96,6 +96,10 @@ export const ENGINE_CAPABILITY_FILES_STREAM = 'files.stream'
 // `GET .../files/zip?path=<folder>` streams a folder back as one ZIP.
 export const ENGINE_CAPABILITY_FILES_ZIP = 'files.zip'
 
+// `/agents/:id/published` keeps what a coworker published on the machine, and `POST .../published/copy`
+// copies a new version there from its folder or the shared one.
+export const ENGINE_CAPABILITY_PUBLISHED_FILES = 'published.files'
+
 // The foreman's own workspace takes the files of a chat message, and its runs can be read back.
 export const ENGINE_CAPABILITY_FOREMAN_FILES = 'foreman.files'
 
@@ -281,6 +285,11 @@ export const ENGINE_CAPABILITY_TRIGGER_JWT = 'triggers.jwt'
 // more (a mail to a coworker set to Strict). A hub never asks it of an older box: that box would run
 // the call with every tool.
 export const ENGINE_CAPABILITY_READ_ONLY_TRIGGER = 'triggers.read-only'
+
+// A trigger may be started by the messages a linked Mac receives (`messages`), and `GET
+// /remote/computers/:id/messages/chats` lists its conversations. An older engine would drop the field and
+// open a webhook instead, so the hub never sends it one.
+export const ENGINE_CAPABILITY_MESSAGES_TRIGGER = 'triggers.messages'
 
 // `POST /agents/:id/sessions/:sid/messages/:mid/fork` opens a new conversation of the coworker on a
 // copy of that message, without a run.

@@ -244,6 +244,8 @@
     "setRoutesFailed": "Gagal menyimpan rute",
     "setModelPinFailed": "Gagal menyematkan model",
     "modelPinsFull": "Maksimal {max} model disematkan. Lepas satu dulu.",
+    "setConversationPinFailed": "Gagal memperbarui percakapan yang disematkan",
+    "conversationPinsFull": "Maksimal {max} percakapan disematkan. Lepas satu dulu.",
     "trialToConnectClaude": "Mulai uji coba gratis untuk menghubungkan paket Claude atau kunci API Anda.",
     "createConnectionFailed": "Gagal membuat koneksi",
     "updateConnectionFailed": "Gagal memperbarui koneksi",
@@ -302,6 +304,7 @@
     "updateScheduleFailed": "Gagal memperbarui jadwal",
     "renameRoutineNeedsUpdate": "Perbarui coworker ini untuk mengganti nama tugas rutinnya",
     "scriptRoutineNeedsUpdate": "Perbarui coworker ini untuk menjalankan perintah terjadwal",
+    "messagesTriggerNeedsUpdate": "Mesin workspace Anda belum bisa menjalankan coworker dari iMessage. Bisa setelah pembaruan berikutnya.",
     "everyWeeksRoutineNeedsUpdate": "Perbarui coworker ini untuk menjalankan tugas rutin tiap beberapa minggu",
     "browserSitesNeedUpdate": "Mesin workspace Anda belum bisa membatasi browser ke daftar situs. Bisa setelah pembaruan berikutnya.",
     "browserSettingNeedsUpdate": "Mesin workspace Anda belum bisa mengubah cara browser menangani cookie. Bisa setelah pembaruan berikutnya.",
@@ -797,5 +800,9 @@
     "kimiSignInExpired": "Proses masuk Kimi ini kedaluwarsa. Minta kode baru dan masuk lagi.",
     "kimiAccountAlreadyConnected": "Akun Kimi ini sudah terhubung ke workspace ini.",
     "kimiSignInBusy": "Terlalu banyak proses masuk Kimi berlangsung. Coba lagi beberapa menit lagi.",
-    "kimiRuntimeUnavailable": "Mesin ini tidak dapat memulai proses masuk Kimi. Coba lagi nanti."
+    "kimiRuntimeUnavailable": "Mesin ini tidak dapat memulai proses masuk Kimi. Coba lagi nanti.",
+    "currencyLocked": "Mata uangmu tidak bisa diubah sekarang. Muat ulang halaman untuk melihat alasannya.",
+    "currencyChangeBusy": "Perubahan sedang berjalan. Coba lagi sebentar lagi.",
+    "currencyChangeFailed": "Mata uangmu tidak bisa diubah. Paketmu tetap berjalan seperti biasa.",
+    "currencyChangeLost": "Langgananmu berhenti saat mata uang diubah. Berlangganan lagi atau hubungi dukungan: tidak ada yang ditagih."
 }

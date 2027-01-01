@@ -14,7 +14,7 @@
     "slots": {
         "footer": "<b>{used} de {total, plural, one {# vaga usada} other {# vagas usadas}}</b>, {description}",
         "subscriberTrial": "a primeira grátis até {date}, depois {price}",
-        "workspaceTrial": "US$ 0 durante o teste, depois {price} cada, além do seu plano Pro ({planPrice})",
+        "workspaceTrial": "{zero} durante o teste, depois {price} cada, além do seu plano Pro ({planPrice})",
         "paid": "{price} cada, cobrado com seu plano",
         "lifetime": "{price} cada, cobrado mensalmente",
         "lifetimeTrial": "grátis durante o teste, depois {price} cada",
@@ -26,7 +26,7 @@
             "detail": "Depois {price} por conta, cobrado com seu plano"
         },
         "workspaceTrial": {
-            "headline": "US$ 0 durante o teste",
+            "headline": "{zero} durante o teste",
             "detail": "Depois {price} por conta, além do seu plano Pro ({planPrice})"
         },
         "lifetimeTrial": {
@@ -49,8 +49,8 @@
     "connectHint": {
         "reconnect": "Entre de novo como {label}",
         "subscriberTrial": "Grátis por {days} dias, depois {price}",
-        "workspaceTrial": "US$ 0 durante o teste, depois {price} + plano Pro ({planPrice})",
-        "lifetimeTrial": "US$ 0 durante o teste, depois {price}",
+        "workspaceTrial": "{zero} durante o teste, depois {price} + plano Pro ({planPrice})",
+        "lifetimeTrial": "{zero} durante o teste, depois {price}",
         "default": "A conta com que seus coworkers agem"
     },
     "addSlot": {
@@ -60,6 +60,11 @@
         "confirm": "Adicionar vaga",
         "button": "Adicionar uma vaga",
         "startTrial": "Começar o teste grátis"
+    },
+    "resumeSlot": {
+        "title": "{count, plural, one {Manter sua vaga?} many {Manter suas # vagas?} other {Manter suas # vagas?}}",
+        "description": "{count, plural, one {Ela não termina mais em {date}: {price} a partir dessa data, até você devolvê-la.} many {Elas não terminam mais em {date}: {price} a partir dessa data, até você devolvê-las.} other {Elas não terminam mais em {date}: {price} a partir dessa data, até você devolvê-las.}}",
+        "confirm": "Manter e conectar"
     },
     "intro": {
         "connect": "Conectar {provider}",
@@ -117,7 +122,7 @@
         "freeSlot": "Vaga livre",
         "freeSlotHint": {
             "subscriberTrial": "Conecte uma conta, grátis por {days} dias",
-            "workspaceTrial": "Conecte uma conta, US$ 0 durante o teste",
+            "workspaceTrial": "Conecte uma conta, {zero} durante o teste",
             "default": "Conecte uma conta {provider} para preenchê-la"
         },
         "addAnother": "Adicionar outra conta",

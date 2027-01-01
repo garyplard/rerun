@@ -244,6 +244,8 @@
     "setRoutesFailed": "Falha ao salvar as rotas",
     "setModelPinFailed": "Não foi possível fixar o modelo",
     "modelPinsFull": "Você pode fixar até {max} modelos. Desafixe um primeiro.",
+    "setConversationPinFailed": "Não foi possível atualizar suas conversas fixadas",
+    "conversationPinsFull": "Você pode fixar até {max} conversas. Desafixe uma primeiro.",
     "trialToConnectClaude": "Comece seu teste grátis para conectar seu próprio plano do Claude ou chave de API.",
     "createConnectionFailed": "Falha ao criar a conexão",
     "updateConnectionFailed": "Falha ao atualizar a conexão",
@@ -302,6 +304,7 @@
     "updateScheduleFailed": "Falha ao atualizar o agendamento",
     "renameRoutineNeedsUpdate": "Atualize este coworker para renomear as rotinas dele",
     "scriptRoutineNeedsUpdate": "Atualize este coworker para executar comandos agendados",
+    "messagesTriggerNeedsUpdate": "A máquina do seu workspace ainda não consegue iniciar um coworker pelo iMessage. Vai conseguir na próxima atualização.",
     "everyWeeksRoutineNeedsUpdate": "Atualize este coworker para executar uma rotina a cada algumas semanas",
     "browserSitesNeedUpdate": "A máquina do seu workspace ainda não consegue limitar o navegador a uma lista de sites. Vai conseguir depois da próxima atualização.",
     "browserSettingNeedsUpdate": "A máquina do seu workspace ainda não consegue mudar como o navegador lida com cookies. Vai conseguir depois da próxima atualização.",
@@ -797,5 +800,9 @@
     "kimiSignInExpired": "Este login do Kimi expirou. Gere um novo código e entre de novo.",
     "kimiAccountAlreadyConnected": "Esta conta do Kimi já está conectada a este workspace.",
     "kimiSignInBusy": "Há logins do Kimi demais em andamento. Tente de novo em alguns minutos.",
-    "kimiRuntimeUnavailable": "Esta máquina não conseguiu iniciar o login do Kimi. Tente de novo daqui a pouco."
+    "kimiRuntimeUnavailable": "Esta máquina não conseguiu iniciar o login do Kimi. Tente de novo daqui a pouco.",
+    "currencyLocked": "Sua moeda não pode ser alterada agora. Recarregue a página para ver o motivo.",
+    "currencyChangeBusy": "Já há uma mudança em andamento. Tente de novo em um minuto.",
+    "currencyChangeFailed": "Não foi possível alterar sua moeda. Seu plano continua como antes.",
+    "currencyChangeLost": "Sua assinatura parou durante a troca de moeda. Assine de novo ou fale com o suporte: nada foi cobrado."
 }

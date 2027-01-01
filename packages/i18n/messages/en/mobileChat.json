@@ -265,6 +265,8 @@
         "viewPayload": "View payload",
         "viewPrompt": "View prompt",
         "webhookReceived": "Webhook received",
+        "messageReceived": "iMessage received",
+        "messageAttachments": "{count, plural, one {# attachment} other {# attachments}}",
         "jobEnded": "Job ended on #{computer}",
         "viewReport": "View report",
         "reportOf": "What #{computer} reported",
@@ -388,7 +390,7 @@
         "open": "Open conversation {title}",
         "opener": {
             "schedule": "Scheduled run · {name}",
-            "trigger": "Webhook · {name}",
+            "trigger": "Trigger · {name}",
             "askedBy": "Asked by {name}",
             "askedByUnknown": "Asked by another coworker",
             "started": "Started a conversation"
@@ -553,11 +555,11 @@
     "car": {
         "coworkers": "Coworkers",
         "recent": "Recent",
-        "others": "Everyone",
         "signedOut": "Sign in to {brand} on your phone",
         "offline": "No connection",
         "microphone": "Allow the microphone on your phone",
         "waitingOnPhone": "{name} needs your OK on your phone",
+        "stillWorking": "{name} is still working",
         "ok": "OK"
     },
     "paused": {

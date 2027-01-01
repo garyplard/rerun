@@ -8,7 +8,7 @@ import {
     AGENT_DB_PATH,
     ARCHIVE_LIMITS,
     CONNECTION_ENV_KEYS,
-    mcpPlaceholderNames,
+    mcpServerVariables,
     parseServiceRegistryKey,
     scanPathForSecrets,
     scanTextForSecrets,
@@ -109,6 +109,12 @@ async function walk(root: string, prefix: string, out: string[]): Promise<void> 
     }
 }
 
+// A trigger started by the messages of a linked Mac names that Mac and the people who write to it: it
+// stays with the coworker it was set on.
+async function localTriggerPaths(id: string): Promise<Set<string>> {
+    return new Set((await listTriggers(id)).filter(trigger => trigger.messages).map(trigger => `${TRIGGERS_PREFIX}${trigger.slug}.md`))
+}
+
 // Generalised over the roots because duplication walks a wider set than a capture does: a copy
 // staying on the box keeps its `mcp/` OAuth bundles, which no archive may ever carry.
 export async function listPathsUnder(id: string, roots: readonly string[]): Promise<string[]> {
@@ -120,7 +126,8 @@ export async function listPathsUnder(id: string, roots: readonly string[]): Prom
         if ((await stat(full)).isDirectory()) await walk(root, entry, paths)
         else paths.push(entry)
     }
-    return paths.sort()
+    const local = await localTriggerPaths(id)
+    return paths.filter(path => !local.has(path)).sort()
 }
 
 export async function listArchivablePaths(id: string): Promise<string[]> {
@@ -203,16 +210,8 @@ export function registryConnectorSlugs(registry: ServiceRegistry | null): string
     return [...new Set(Object.keys(registry?.services ?? {}).map(key => parseServiceRegistryKey(key).slug))].sort()
 }
 
-function placeholdersIn(config: AgentConfig): string[] {
-    const values: string[] = []
-    for (const server of config.mcpServers) {
-        values.push(server.command ?? '', server.url ?? '', ...server.args, ...Object.values(server.env), ...Object.values(server.headers))
-    }
-    return values.flatMap(mcpPlaceholderNames)
-}
-
 export function requiredEnvKeys(agent: LoadedAgent): string[] {
-    const keys = new Set([...Object.keys(agent.env), ...placeholdersIn(agent.config)])
+    const keys = new Set([...Object.keys(agent.env), ...agent.config.mcpServers.flatMap(mcpServerVariables)])
     return [...keys].filter(key => !ENGINE_MANAGED_KEYS.has(key)).sort()
 }
 
@@ -348,7 +347,7 @@ export async function planArchive(id: string, exclude: string[] = []): Promise<A
 
     const skills = await listSkills(id)
     const schedules = await listSchedules(id)
-    const triggers = await listTriggers(id)
+    const triggers = (await listTriggers(id)).filter(trigger => !trigger.messages)
     const { config: scrubbed, strippedKeys } = scrubConfig(agent.config, id)
 
     return {

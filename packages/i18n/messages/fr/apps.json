@@ -14,7 +14,7 @@
     "slots": {
         "footer": "<b>{used} sur {total, plural, one {# emplacement utilisé} other {# emplacements utilisés}}</b>, {description}",
         "subscriberTrial": "le premier offert jusqu’au {date}, puis {price}",
-        "workspaceTrial": "0 $ pendant votre essai, puis {price} chacun en plus de votre plan Pro ({planPrice})",
+        "workspaceTrial": "{zero} pendant votre essai, puis {price} chacun en plus de votre plan Pro ({planPrice})",
         "paid": "{price} chacun, facturé avec votre plan",
         "lifetime": "{price} chacun, facturé chaque mois",
         "lifetimeTrial": "gratuits pendant votre essai, puis {price} chacun",
@@ -26,7 +26,7 @@
             "detail": "Puis {price} par compte, facturé avec votre plan"
         },
         "workspaceTrial": {
-            "headline": "0 $ pendant votre essai",
+            "headline": "{zero} pendant votre essai",
             "detail": "Puis {price} par compte, en plus de votre plan Pro ({planPrice})"
         },
         "lifetimeTrial": {
@@ -49,8 +49,8 @@
     "connectHint": {
         "reconnect": "Reconnectez-vous en tant que {label}",
         "subscriberTrial": "Gratuit pendant {days} jours, puis {price}",
-        "workspaceTrial": "0 $ pendant votre essai, puis {price} + plan Pro ({planPrice})",
-        "lifetimeTrial": "0 $ pendant votre essai, puis {price}",
+        "workspaceTrial": "{zero} pendant votre essai, puis {price} + plan Pro ({planPrice})",
+        "lifetimeTrial": "{zero} pendant votre essai, puis {price}",
         "default": "Le compte avec lequel vos coworkers agissent"
     },
     "addSlot": {
@@ -60,6 +60,11 @@
         "confirm": "Ajouter",
         "button": "Ajouter un emplacement",
         "startTrial": "Commencer l’essai gratuit"
+    },
+    "resumeSlot": {
+        "title": "{count, plural, one {Garder votre emplacement ?} many {Garder vos # emplacements ?} other {Garder vos # emplacements ?}}",
+        "description": "{count, plural, one {Il ne prend plus fin le {date} : {price} à partir de cette date, jusqu’à ce que vous le rendiez.} many {Ils ne prennent plus fin le {date} : {price} à partir de cette date, jusqu’à ce que vous les rendiez.} other {Ils ne prennent plus fin le {date} : {price} à partir de cette date, jusqu’à ce que vous les rendiez.}}",
+        "confirm": "Garder et connecter"
     },
     "intro": {
         "connect": "Connecter {provider}",
@@ -117,7 +122,7 @@
         "freeSlot": "Emplacement libre",
         "freeSlotHint": {
             "subscriberTrial": "Connectez un compte, gratuit pendant {days} jours",
-            "workspaceTrial": "Connectez un compte, 0 $ pendant votre essai",
+            "workspaceTrial": "Connectez un compte, {zero} pendant votre essai",
             "default": "Connectez un compte {provider} pour le remplir"
         },
         "addAnother": "Ajouter un autre compte",

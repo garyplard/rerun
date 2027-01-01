@@ -109,6 +109,7 @@
         "new": "Створити",
         "newWebhook": "Webhook",
         "newAddon": "Подія доповнення",
+        "newMessage": "iMessage",
         "instructions": "Інструкції",
         "none": "Вимкнено",
         "settings": "Налаштування: {name}"

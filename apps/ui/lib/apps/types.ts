@@ -1,4 +1,4 @@
-import { PAID_APP_SLUGS, type AddonKey, type SlotAppSlug } from '@rerun/contracts'
+import { PAID_APP_SLUGS, type AddonKey, type Currency, type SlotAppSlug } from '@rerun/contracts'
 import type { LinkupLinkCode } from './linkup/client'
 import type { ConnectAllowance } from './slots'
 
@@ -87,6 +87,7 @@ export type AppsOverview = {
     slotPriceCents: number
     // The plan a slot is billed on top of, over the same interval: a trial names both prices.
     planPriceCents: number
+    currency: Currency
     interval: 'monthly' | 'yearly'
     workspaceTrialing: boolean
     subscribed: boolean
@@ -100,6 +101,9 @@ export type AppsOverview = {
     // The accounts are given by the organization that runs the workspace: no price, nothing to buy.
     managed: boolean
     slotsEndAt: string | null
+    // Connecting an account takes that end back: every slot billed again from then on, whichever app it
+    // is for, and what they cost together. Null when it takes nothing back.
+    resumes: { slots: number; priceCents: number } | null
     paused: boolean
     subscriberTrialEndsAt: string | null
     allowance: ConnectAllowance

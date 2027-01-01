@@ -74,6 +74,7 @@ agents/<id>/
   workspace/                private root of the fs_* tools and working directory of the shell
                             (which is not confined to it); .rerun/services.json lists its apps,
                             .rerun/tool-results/ keeps whole the tool results cut at 40,000 chars
+  published/<slug>/<version>/  what its published links serve, copied from its files at each publish (never archived)
   skills/<slug>/SKILL.md    reusable procedures, with bundled files beside them
   memory/<id>.md            durable memories (markdown + frontmatter)
   schedules/<slug>.md       scheduled tasks (cron or one-shot)
@@ -306,7 +307,7 @@ are not sent to the model on every step: it finds them with `tool_search` and ru
 `tool_call` ([docs/GUIDE.md](./docs/GUIDE.md#tools-on-demand)).
 
 With `selfImprovement.enabled`, a coworker can also rewrite its soul, set its answer length,
-install packages and register MCP servers, and a curator reading its turns a few at a time can keep
+install packages, register and remove MCP servers, and a curator reading its turns a few at a time can keep
 durable memories (`autoMemory`). Skills are written by the coworker with its skill tools, or offered with
 `skill_propose` for the user to accept or dismiss.
 

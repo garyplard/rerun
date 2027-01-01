@@ -244,6 +244,8 @@
     "setRoutesFailed": "Rutele nu au putut fi salvate",
     "setModelPinFailed": "Modelul nu a putut fi fixat",
     "modelPinsFull": "Poți fixa până la {max} modele. Anulează mai întâi fixarea unuia.",
+    "setConversationPinFailed": "Conversațiile fixate nu au putut fi actualizate",
+    "conversationPinsFull": "Poți fixa până la {max} conversații. Anulează mai întâi fixarea uneia.",
     "trialToConnectClaude": "Începeți perioada de probă gratuită pentru a vă conecta propriul abonament Claude sau propria cheie API.",
     "createConnectionFailed": "Conexiunea nu a putut fi creată",
     "updateConnectionFailed": "Conexiunea nu a putut fi actualizată",
@@ -302,6 +304,7 @@
     "updateScheduleFailed": "Programarea nu a putut fi actualizată",
     "renameRoutineNeedsUpdate": "Actualizați acest coworker pentru a-i redenumi rutinele",
     "scriptRoutineNeedsUpdate": "Actualizați acest coworker pentru a rula comenzi programat",
+    "messagesTriggerNeedsUpdate": "Mașina spațiului dumneavoastră de lucru nu poate încă porni un coworker din iMessage. Va putea după următoarea actualizare.",
     "everyWeeksRoutineNeedsUpdate": "Actualizați acest coworker pentru a rula o rutină la câteva săptămâni",
     "browserSitesNeedUpdate": "Mașina spațiului de lucru nu poate încă limita browserul la o listă de site-uri. Va putea după următoarea actualizare.",
     "browserSettingNeedsUpdate": "Mașina spațiului de lucru nu poate încă schimba modul în care browserul gestionează cookie-urile. Va putea după următoarea actualizare.",
@@ -797,5 +800,9 @@
     "kimiSignInExpired": "Această conectare la Kimi a expirat. Obțineți un cod nou și conectați-vă din nou.",
     "kimiAccountAlreadyConnected": "Acest cont Kimi este deja conectat la acest spațiu de lucru.",
     "kimiSignInBusy": "Prea multe conectări la Kimi sunt în curs. Încercați din nou în câteva minute.",
-    "kimiRuntimeUnavailable": "Această mașină nu a putut porni conectarea la Kimi. Încercați din nou puțin mai târziu."
+    "kimiRuntimeUnavailable": "Această mașină nu a putut porni conectarea la Kimi. Încercați din nou puțin mai târziu.",
+    "currencyLocked": "Moneda nu poate fi schimbată acum. Reîncărcați pagina pentru a vedea de ce.",
+    "currencyChangeBusy": "O modificare este deja în curs. Încercați din nou într-un minut.",
+    "currencyChangeFailed": "Moneda nu a putut fi schimbată. Planul continuă ca înainte.",
+    "currencyChangeLost": "Abonamentul s-a oprit în timpul schimbării monedei. Abonați-vă din nou sau contactați asistența: nu s-a încasat nimic."
 }

@@ -265,6 +265,8 @@
         "viewPayload": "페이로드 보기",
         "viewPrompt": "프롬프트 보기",
         "webhookReceived": "웹훅 수신됨",
+        "messageReceived": "iMessage 받음",
+        "messageAttachments": "{count, plural, other {첨부 파일 #개}}",
         "jobEnded": "#{computer}에서 작업 종료",
         "viewReport": "보고서 보기",
         "reportOf": "#{computer}의 보고 내용",
@@ -388,7 +390,7 @@
         "open": "대화 열기: {title}",
         "opener": {
             "schedule": "예약 실행 · {name}",
-            "trigger": "웹훅 · {name}",
+            "trigger": "트리거 · {name}",
             "askedBy": "요청한 동료: {name}",
             "askedByUnknown": "다른 동료가 요청함",
             "started": "대화를 시작했어요"
@@ -487,11 +489,11 @@
     "car": {
         "coworkers": "동료",
         "recent": "최근",
-        "others": "전체",
         "signedOut": "휴대폰에서 {brand}에 로그인하세요",
         "offline": "연결 없음",
         "microphone": "휴대폰에서 마이크를 허용하세요",
         "waitingOnPhone": "{name}님이 휴대폰에서 확인을 기다려요",
+        "stillWorking": "{name}님이 아직 작업 중이에요",
         "ok": "확인"
     },
     "paused": {

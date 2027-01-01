@@ -244,6 +244,8 @@
     "setRoutesFailed": "Impossibile salvare le route",
     "setModelPinFailed": "Impossibile fissare il modello",
     "modelPinsFull": "Puoi fissare fino a {max} modelli. Rimuovine uno prima.",
+    "setConversationPinFailed": "Impossibile aggiornare le conversazioni fissate",
+    "conversationPinsFull": "Puoi fissare fino a {max} conversazioni. Rimuovine una prima.",
     "trialToConnectClaude": "Avvia la prova gratuita per collegare il tuo piano Claude o la tua chiave API.",
     "createConnectionFailed": "Impossibile creare la connessione",
     "updateConnectionFailed": "Impossibile aggiornare la connessione",
@@ -302,6 +304,7 @@
     "updateScheduleFailed": "Impossibile aggiornare la pianificazione",
     "renameRoutineNeedsUpdate": "Aggiorna questo coworker per rinominare le sue routine",
     "scriptRoutineNeedsUpdate": "Aggiorna questo coworker per eseguire comandi in modo pianificato",
+    "messagesTriggerNeedsUpdate": "La macchina del tuo workspace non può ancora avviare un coworker da iMessage. Potrà con il prossimo aggiornamento.",
     "everyWeeksRoutineNeedsUpdate": "Aggiorna questo coworker per eseguire una routine ogni tot settimane",
     "browserSitesNeedUpdate": "La macchina del tuo workspace non può ancora limitare un browser a un elenco di siti. Potrà farlo con il prossimo aggiornamento.",
     "browserSettingNeedsUpdate": "La macchina del tuo workspace non può ancora cambiare come il browser gestisce i cookie. Potrà farlo con il prossimo aggiornamento.",
@@ -797,5 +800,9 @@
     "kimiSignInExpired": "Questo accesso a Kimi è scaduto. Ottieni un nuovo codice e accedi di nuovo.",
     "kimiAccountAlreadyConnected": "Questo account Kimi è già collegato a questo workspace.",
     "kimiSignInBusy": "Ci sono troppi accessi a Kimi in corso. Riprova tra qualche minuto.",
-    "kimiRuntimeUnavailable": "Questa macchina non ha potuto avviare l'accesso a Kimi. Riprova tra un po'."
+    "kimiRuntimeUnavailable": "Questa macchina non ha potuto avviare l'accesso a Kimi. Riprova tra un po'.",
+    "currencyLocked": "Ora non puoi cambiare valuta. Ricarica la pagina per vedere il motivo.",
+    "currencyChangeBusy": "Una modifica è già in corso. Riprova tra un minuto.",
+    "currencyChangeFailed": "Non è stato possibile cambiare valuta. Il tuo piano continua come prima.",
+    "currencyChangeLost": "Il tuo abbonamento si è fermato durante il cambio di valuta. Abbonati di nuovo o contatta l’assistenza: non è stato addebitato nulla."
 }

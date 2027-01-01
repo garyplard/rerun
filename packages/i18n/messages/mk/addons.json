@@ -109,6 +109,7 @@
         "new": "Ново",
         "newWebhook": "Webhook",
         "newAddon": "Настан од додаток",
+        "newMessage": "iMessage",
         "instructions": "Упатства",
         "none": "Исклучено",
         "settings": "Поставки за {name}"

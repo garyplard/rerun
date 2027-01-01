@@ -14,7 +14,7 @@
     "slots": {
         "footer": "<b>Занято {used} из {total, plural, one {# слота} few {# слотов} many {# слотов} other {# слота}}</b>, {description}",
         "subscriberTrial": "первый бесплатно до {date}, затем {price}",
-        "workspaceTrial": "0 $ в пробный период, затем по {price} за слот сверх тарифа Pro ({planPrice})",
+        "workspaceTrial": "{zero} в пробный период, затем по {price} за слот сверх тарифа Pro ({planPrice})",
         "paid": "по {price} за слот, оплата вместе с тарифом",
         "lifetime": "по {price} за слот, оплата помесячно",
         "lifetimeTrial": "бесплатно в пробный период, затем по {price} за слот",
@@ -26,7 +26,7 @@
             "detail": "Затем {price} за аккаунт, оплата вместе с тарифом"
         },
         "workspaceTrial": {
-            "headline": "0 $ в пробный период",
+            "headline": "{zero} в пробный период",
             "detail": "Затем {price} за аккаунт, сверх тарифа Pro ({planPrice})"
         },
         "lifetimeTrial": {
@@ -49,8 +49,8 @@
     "connectHint": {
         "reconnect": "Войдите снова как {label}",
         "subscriberTrial": "Бесплатно на {days, plural, one {# день} few {# дня} many {# дней} other {# дня}}, затем {price}",
-        "workspaceTrial": "0 $ в пробный период, затем {price} + тариф Pro ({planPrice})",
-        "lifetimeTrial": "0 $ в пробный период, затем {price}",
+        "workspaceTrial": "{zero} в пробный период, затем {price} + тариф Pro ({planPrice})",
+        "lifetimeTrial": "{zero} в пробный период, затем {price}",
         "default": "Аккаунт, от имени которого работают ваши коллеги"
     },
     "addSlot": {
@@ -60,6 +60,11 @@
         "confirm": "Добавить слот",
         "button": "Добавить слот",
         "startTrial": "Начать бесплатный период"
+    },
+    "resumeSlot": {
+        "title": "{count, plural, one {Оставить # слот?} few {Оставить # слота?} many {Оставить # слотов?} other {Оставить # слота?}}",
+        "description": "{count, plural, one {Больше не закончится {date}: с этого дня {price}, пока вы не вернёте.} few {Больше не закончатся {date}: с этого дня {price}, пока вы их не вернёте.} many {Больше не закончатся {date}: с этого дня {price}, пока вы их не вернёте.} other {Больше не закончатся {date}: с этого дня {price}, пока вы их не вернёте.}}",
+        "confirm": "Оставить и подключить"
     },
     "intro": {
         "connect": "Подключить {provider}",
@@ -117,7 +122,7 @@
         "freeSlot": "Свободный слот",
         "freeSlotHint": {
             "subscriberTrial": "Подключите аккаунт, бесплатно на {days, plural, one {# день} few {# дня} many {# дней} other {# дня}}",
-            "workspaceTrial": "Подключите аккаунт, 0 $ в пробный период",
+            "workspaceTrial": "Подключите аккаунт, {zero} в пробный период",
             "default": "Подключите аккаунт {provider}, чтобы занять слот"
         },
         "addAnother": "Добавить ещё аккаунт",

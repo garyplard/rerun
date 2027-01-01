@@ -11,6 +11,7 @@ import {
     ENGINE_CAPABILITY_BROWSER_FRESH_SESSION,
     ENGINE_CAPABILITY_APPROVER,
     ENGINE_CAPABILITY_BROWSER_KEEP_CONSENT_BANNERS,
+    ENGINE_CAPABILITY_PUBLISHED_FILES,
     ENGINE_CAPABILITY_READ_ONLY,
     ENGINE_CAPABILITY_SKILL_WRITING,
     ENGINE_CAPABILITY_COWORKER_INTRO,
@@ -39,6 +40,7 @@ import {
     ENGINE_CAPABILITY_MICROSOFT,
     ENGINE_CAPABILITY_HELD_TRIGGER,
     ENGINE_CAPABILITY_TRIGGER_JWT,
+    ENGINE_CAPABILITY_MESSAGES_TRIGGER,
     ENGINE_CAPABILITY_READ_ONLY_TRIGGER,
     ENGINE_CAPABILITY_IMPORT_KEEP_OFF,
     ENGINE_CAPABILITY_IMPORT_DROP_COMMANDS,
@@ -108,6 +110,7 @@ export function forgetEngineCapabilities(conn: EngineConnection): void {
 const CAPABILITY_CHECKS = {
     supportsStreamedUploads: ENGINE_CAPABILITY_FILES_STREAM,
     supportsFolderZip: ENGINE_CAPABILITY_FILES_ZIP,
+    supportsPublishedFiles: ENGINE_CAPABILITY_PUBLISHED_FILES,
     supportsMessageEdit: ENGINE_CAPABILITY_MESSAGE_EDIT,
     supportsMessageFork: ENGINE_CAPABILITY_MESSAGE_FORK,
     supportsMessageReactions: ENGINE_CAPABILITY_MESSAGE_REACTIONS,
@@ -196,6 +199,7 @@ const CAPABILITY_CHECKS = {
     supportsHeldTrigger: ENGINE_CAPABILITY_HELD_TRIGGER,
     // A trigger may check its caller with a JWT: an older box refuses the whole write.
     supportsTriggerJwt: ENGINE_CAPABILITY_TRIGGER_JWT,
+    supportsMessagesTrigger: ENGINE_CAPABILITY_MESSAGES_TRIGGER,
     // A trigger call may ask for a run that only reads: an older box would run it with every tool.
     supportsReadOnlyTrigger: ENGINE_CAPABILITY_READ_ONLY_TRIGGER,
     // An imported copy may keep its routines or its webhooks off: an older box switches them all on.
@@ -215,6 +219,7 @@ function capabilityChecks<T extends Record<string, string>>(table: T): { [K in k
 export const {
     supportsStreamedUploads,
     supportsFolderZip,
+    supportsPublishedFiles,
     supportsMessageEdit,
     supportsMessageFork,
     supportsMessageReactions,
@@ -276,6 +281,7 @@ export const {
     supportsCoworkerIntro,
     supportsHeldTrigger,
     supportsTriggerJwt,
+    supportsMessagesTrigger,
     supportsReadOnlyTrigger,
     supportsImportKeepOff,
     supportsImportDropCommands,

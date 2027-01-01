@@ -244,6 +244,8 @@
     "setRoutesFailed": "Không thể lưu các tuyến",
     "setModelPinFailed": "Không thể ghim mô hình",
     "modelPinsFull": "Bạn có thể ghim tối đa {max} mô hình. Hãy bỏ ghim một mô hình trước.",
+    "setConversationPinFailed": "Không thể cập nhật các cuộc trò chuyện đã ghim",
+    "conversationPinsFull": "Bạn có thể ghim tối đa {max} cuộc trò chuyện. Hãy bỏ ghim một cuộc trước.",
     "trialToConnectClaude": "Hãy bắt đầu dùng thử miễn phí để kết nối gói Claude hoặc khóa API của riêng bạn.",
     "createConnectionFailed": "Không thể tạo kết nối",
     "updateConnectionFailed": "Không thể cập nhật kết nối",
@@ -302,6 +304,7 @@
     "updateScheduleFailed": "Không thể cập nhật lịch",
     "renameRoutineNeedsUpdate": "Hãy cập nhật coworker này để đổi tên các tác vụ định kỳ của nó",
     "scriptRoutineNeedsUpdate": "Hãy cập nhật coworker này để chạy lệnh theo lịch",
+    "messagesTriggerNeedsUpdate": "Máy của workspace bạn chưa thể khởi động coworker từ iMessage. Bản cập nhật tiếp theo sẽ hỗ trợ.",
     "everyWeeksRoutineNeedsUpdate": "Hãy cập nhật coworker này để chạy tác vụ định kỳ cách vài tuần một lần",
     "browserSitesNeedUpdate": "Máy của workspace bạn chưa thể giới hạn trình duyệt trong một danh sách trang. Máy sẽ làm được sau bản cập nhật tiếp theo.",
     "browserSettingNeedsUpdate": "Máy của workspace bạn chưa thể thay đổi cách trình duyệt xử lý cookie. Máy sẽ làm được sau bản cập nhật tiếp theo.",
@@ -797,5 +800,9 @@
     "kimiSignInExpired": "Phiên đăng nhập Kimi này đã hết hạn. Hãy lấy mã mới và đăng nhập lại.",
     "kimiAccountAlreadyConnected": "Tài khoản Kimi này đã được kết nối với workspace này.",
     "kimiSignInBusy": "Có quá nhiều lượt đăng nhập Kimi đang diễn ra. Vui lòng thử lại sau vài phút.",
-    "kimiRuntimeUnavailable": "Máy này không thể bắt đầu đăng nhập Kimi. Vui lòng thử lại sau ít phút."
+    "kimiRuntimeUnavailable": "Máy này không thể bắt đầu đăng nhập Kimi. Vui lòng thử lại sau ít phút.",
+    "currencyLocked": "Hiện chưa thể đổi tiền tệ. Hãy tải lại trang để xem lý do.",
+    "currencyChangeBusy": "Một thay đổi đang được thực hiện. Hãy thử lại sau một phút.",
+    "currencyChangeFailed": "Không thể đổi tiền tệ. Gói của bạn vẫn hoạt động như trước.",
+    "currencyChangeLost": "Gói đăng ký của bạn đã dừng khi đang đổi tiền tệ. Hãy đăng ký lại hoặc liên hệ hỗ trợ: không có khoản nào bị trừ."
 }

@@ -244,6 +244,8 @@
     "setRoutesFailed": "ルートを保存できませんでした",
     "setModelPinFailed": "モデルをピン留めできませんでした",
     "modelPinsFull": "固定できるモデルは最大 {max} 個です。先にどれかの固定を解除してください。",
+    "setConversationPinFailed": "ピン留めした会話を更新できませんでした",
+    "conversationPinsFull": "ピン留めできる会話は最大 {max} 件です。先にどれかのピンを外してください。",
     "trialToConnectClaude": "自分のClaudeプランまたはAPIキーを接続するには、無料トライアルを開始してください。",
     "createConnectionFailed": "接続を作成できませんでした",
     "updateConnectionFailed": "接続を更新できませんでした",
@@ -302,6 +304,7 @@
     "updateScheduleFailed": "スケジュールを更新できませんでした",
     "renameRoutineNeedsUpdate": "ルーティンの名前を変更するには、このコワーカーをアップデートしてください",
     "scriptRoutineNeedsUpdate": "スケジュールでコマンドを実行するには、このコワーカーをアップデートしてください",
+    "messagesTriggerNeedsUpdate": "ワークスペースのマシンは、まだiMessageからコワーカーを開始できません。次の更新で対応します。",
     "everyWeeksRoutineNeedsUpdate": "数週間ごとにルーティンを実行するには、このコワーカーをアップデートしてください",
     "browserSitesNeedUpdate": "このワークスペースのマシンは、まだブラウザをサイトのリストに制限できません。次回のアップデートで可能になります。",
     "browserSettingNeedsUpdate": "このワークスペースのマシンは、まだブラウザの Cookie の扱いを変更できません。次回のアップデートで可能になります。",
@@ -797,5 +800,9 @@
     "kimiSignInExpired": "このKimiのサインインは期限切れです。新しいコードを取得して、もう一度サインインしてください。",
     "kimiAccountAlreadyConnected": "このKimiアカウントはすでにこのワークスペースに接続されています。",
     "kimiSignInBusy": "Kimiのサインインが多数進行中です。数分後にもう一度お試しください。",
-    "kimiRuntimeUnavailable": "このマシンでKimiのサインインを開始できませんでした。しばらくしてから再試行してください。"
+    "kimiRuntimeUnavailable": "このマシンでKimiのサインインを開始できませんでした。しばらくしてから再試行してください。",
+    "currencyLocked": "現在、通貨を変更できません。理由を確認するにはページを再読み込みしてください。",
+    "currencyChangeBusy": "すでに変更が進行中です。1分後にもう一度お試しください。",
+    "currencyChangeFailed": "通貨を変更できませんでした。プランはこれまでどおり続きます。",
+    "currencyChangeLost": "通貨の変更中にサブスクリプションが停止しました。もう一度登録するか、サポートにご連絡ください。請求は発生していません。"
 }
