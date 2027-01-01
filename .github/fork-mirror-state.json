@@ -1,5 +1,5 @@
 {
-  "base": "b1bc420cb66b23b204f0d0cb310f1fd88090dd97",
+  "base": "96ce0ab96ae0d11fe9688c87afb6d118335306b6",
   "managed": [
     "refs/heads/ClementJanssens/azure-1-contracts",
     "refs/heads/ClementJanssens/azure-2-engine-model",
@@ -29,6 +29,11 @@
     "refs/heads/ClementJanssens/rer-1284-slot",
     "refs/heads/ClementJanssens/rer-1478-slot",
     "refs/heads/ClementJanssens/rer-1535-connecteur-whoop-recuperation",
+    "refs/heads/ClementJanssens/rer-2067-1-engine",
+    "refs/heads/ClementJanssens/rer-2067-2-hub",
+    "refs/heads/ClementJanssens/rer-2067-3-web",
+    "refs/heads/ClementJanssens/rer-2067-app-mobile-rendre-vivante-une",
+    "refs/heads/ClementJanssens/rer-2085-slot",
     "refs/heads/ClementJanssens/rewind-2026-design",
     "refs/heads/ClementJanssens/roles-permissions-brainstorm",
     "refs/heads/ClementJanssens/store-billing-1-apple",
@@ -157,6 +162,7 @@
     "refs/tags/v0.49.0",
     "refs/tags/v0.5.0",
     "refs/tags/v0.50.0",
+    "refs/tags/v0.51.0",
     "refs/tags/v0.6.0",
     "refs/tags/v0.7.0",
     "refs/tags/v0.8.0",
