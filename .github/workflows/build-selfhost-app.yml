@@ -58,21 +58,32 @@ jobs:
     environment: fork-mirror
     runs-on: ubuntu-24.04
     permissions:
-      contents: write
+      contents: read
     steps:
+      - name: Require the mirror token
+        env:
+          MIRROR_TOKEN: ${{ secrets.MIRROR_TOKEN }}
+        run: |
+          if [[ -z "${MIRROR_TOKEN//[[:space:]]/}" ]]; then
+            echo "::error title=MIRROR_TOKEN missing::Create a fine-grained personal access token limited to $GITHUB_REPOSITORY with Contents and Workflows in read and write, then save it as the secret MIRROR_TOKEN of the environment fork-mirror (Settings > Environments > fork-mirror > Environment secrets). See docs/build-selfhost-app-fr.md."
+            exit 1
+          fi
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
           fetch-tags: false
+          persist-credentials: false
       - name: Prepare mirror, rebase CI and atomically align refs
         env:
           TIP: ${{ needs.discover.outputs.tip }}
           TAG: ${{ needs.discover.outputs.tag }}
           MATRIX: ${{ needs.discover.outputs.matrix }}
+          MIRROR_TOKEN: ${{ secrets.MIRROR_TOKEN }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          python3 .github/scripts/align-fork.py
+          # -I: an upstream file dropped in .github/scripts must not be imported next to the token.
+          python3 -I .github/scripts/align-fork.py
   publish:
     needs: [discover, mirror]
     if: needs.discover.outputs.matrix != '[]'
