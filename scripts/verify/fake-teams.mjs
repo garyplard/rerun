@@ -10,7 +10,7 @@
 //                         first message, answered without a mention unless `mention` says so
 //   POST /control/click   { bot?, activityId, verb, data, from? }    someone clicks a button of a card it posted
 //                         `from` is a person ({ id, name, email, tenantId?, userRole? }), Paul Martin without it
-//   GET  /control/state   the bots, the catalogue, all that was posted in Teams, and the members that were read
+//   GET  /control/state   the Entra apps, the bots, the catalogue, all that was posted in Teams, and the members that were read
 //   POST /control/refuse  { publish: true }                          the organization turns new apps down
 import { createSign, generateKeyPairSync, randomUUID } from 'node:crypto'
 import { createServer } from 'node:http'
@@ -37,6 +37,9 @@ const { publicKey, privateKey } = generateKeyPairSync('rsa', { modulusLength: 20
 const signingKey = { ...publicKey.export({ format: 'jwk' }), kid: 'fake', use: 'sig', alg: 'RS256', endorsements: ['msteams'] }
 
 const apps = new Map()
+// Entra shows an app it just created only after a few seconds, and refuses what is asked about it until then.
+const VISIBLE_AFTER_MS = 3_000
+const visible = app => !!app && Date.now() - app.createdAt >= VISIBLE_AFTER_MS
 const bots = new Map()
 const catalogue = new Map()
 const posted = []
@@ -96,7 +99,7 @@ async function deliver(bot, activity) {
 }
 
 async function control(res, method, path, body) {
-    if (path === '/state') return json(res, 200, { organization: ORGANIZATION, bots: [...bots.values()], catalogue: [...catalogue.entries()], posted, memberReads })
+    if (path === '/state') return json(res, 200, { organization: ORGANIZATION, apps: [...apps.values()], bots: [...bots.values()], catalogue: [...catalogue.entries()], posted, memberReads })
     if (method !== 'POST') return json(res, 404, {})
     if (path === '/refuse') {
         refusesApps = !!body.publish
@@ -129,14 +132,17 @@ function login(res, path, url, body) {
 function graph(res, method, path, body) {
     if (path === '/organization') return json(res, 200, { value: [{ displayName: ORGANIZATION }] })
     if (path === '/applications' && method === 'POST') {
-        const app = { id: randomUUID(), appId: randomUUID(), displayName: body.displayName }
+        const app = { id: randomUUID(), appId: randomUUID(), displayName: body.displayName, createdAt: Date.now() }
         apps.set(app.id, app)
         return json(res, 201, app)
     }
-    if (path === '/servicePrincipals') return json(res, 201, { id: randomUUID(), appId: body.appId })
+    if (path === '/servicePrincipals') {
+        if (!visible([...apps.values()].find(app => app.appId === body.appId))) return json(res, 403, { error: { code: 'Authorization_RequestDenied', message: 'When using this permission, the backing application of the service principal being created must in the local tenant' } })
+        return json(res, 201, { id: randomUUID(), appId: body.appId })
+    }
     const application = /^\/applications\/([^/]+)(\/addPassword)?$/.exec(path)
     if (application) {
-        if (!apps.has(application[1])) return json(res, 404, { error: { code: 'Request_ResourceNotFound', message: 'no such app' } })
+        if (!visible(apps.get(application[1]))) return json(res, 404, { error: { code: 'Request_ResourceNotFound', message: 'no such app' } })
         if (application[2]) return json(res, 200, { secretText: `fake-secret-${randomUUID()}`, endDateTime: new Date(Date.now() + 730 * 86_400_000).toISOString() })
         if (method === 'DELETE') apps.delete(application[1])
         return json(res, method === 'DELETE' ? 204 : 200, method === 'DELETE' ? undefined : {})

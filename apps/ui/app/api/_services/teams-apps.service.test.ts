@@ -165,6 +165,20 @@ describe('addCoworkerToTeams', () => {
         expect(tables.app_connections[0]).toMatchObject({ status: 'deleted' })
     })
 
+    it('leaves to the daily task an app Microsoft does not show yet', async () => {
+        vi.useFakeTimers()
+        try {
+            microsoft = fakeMicrosoft(call => (call.url.includes('/botServices/') && call.method === 'PUT' ? { status: 403 } : call.url.endsWith('/applications/obj-1') ? { status: 404 } : microsoftAnswers(call)))
+            const added = expect(addCoworkerToTeams('agent-1')).rejects.toMatchObject({ code: 'teamsAppRefused' })
+            await vi.runAllTimersAsync()
+            await added
+            expect(tables.app_connections[0].status).toBe('deleted')
+            expect(openBotSecrets(tables.app_connections[0].provider_credentials as string)?.objectId).toBe('obj-1')
+        } finally {
+            vi.useRealTimers()
+        }
+    })
+
     it('leaves the Chief of Staff in the app', async () => {
         vi.mocked(assertPermissionOnAgent).mockResolvedValue({ agent: { id: 'agent-0', kind: 'foreman' } } as never)
         await expect(addCoworkerToTeams('agent-0')).rejects.toMatchObject({ code: 'teamsCoworkersOnly' })

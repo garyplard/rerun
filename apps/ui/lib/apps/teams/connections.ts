@@ -3,7 +3,7 @@ import type { Database } from '@/app/api/database.types'
 import { openSecret, sealSecret } from '@/lib/auth/two-step/seal'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany } from '@/supabase/supabase-helpers'
-import { deleteBot, deleteEntraApp } from './bots'
+import { deleteBot, deleteEntraApp, type Removal } from './bots'
 import { unpublishApp } from './org-catalog'
 import { orgCatalogToken, TEAMS_APP_SLUG } from './org-token'
 import type { BotCredentials } from './tokens'
@@ -45,13 +45,14 @@ type BotRow = { id: string; workspace_id: number; provider_credentials: string |
  * Takes a coworker out of Teams: its bot and its Entra app first, which are Rerun's and stop it at once, then
  * its entry in the organization's catalogue. That last one needs the admin's sign-in: without it this throws,
  * and the daily task tries again once someone signed in. An entry in an organization the workspace has since
- * left is out of reach for good.
+ * left is out of reach for good. An addition that just failed says `justCreated`: an Entra app that cannot be
+ * seen yet throws too, and is left to the daily task.
  */
-export async function removeTeamsBot(supabase: Client, row: BotRow): Promise<void> {
+export async function removeTeamsBot(supabase: Client, row: BotRow, removal: Removal = {}): Promise<void> {
     const secrets = openBotSecrets(row.provider_credentials)
     if (!secrets) return
     await deleteBot(secrets.botName)
-    await deleteEntraApp(secrets.objectId)
+    await deleteEntraApp(secrets.objectId, removal)
     if (secrets.catalogAppId) {
         const { token, tenantId } = await orgCatalogToken(supabase, row.workspace_id)
         if (tenantId === secrets.tenantId) await unpublishApp(token, secrets.catalogAppId)

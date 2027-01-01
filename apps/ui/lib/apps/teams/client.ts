@@ -13,6 +13,8 @@ export class MicrosoftError extends Error {
         message: string,
         // Seconds Microsoft asks to wait, on a 429.
         readonly retryAfter: number | null = null,
+        // What was being asked, for the logs: adding a coworker is six calls in a row.
+        readonly step = '',
     ) {
         super(message)
         this.name = 'MicrosoftError'
@@ -26,7 +28,13 @@ export function unlessGone(err: unknown): void {
 
 type ErrorBody = { error?: string | { code?: string; message?: string }; error_description?: string; message?: string }
 
-function failureOf(response: Response, text: string): MicrosoftError {
+// The last word of the path, without the ids around it: 'POST servicePrincipals'.
+function stepOf(method: string, url: string): string {
+    const word = new URL(url).pathname.split('/').findLast(part => /^[a-z]+$/i.test(part))
+    return `${method} ${word ?? ''}`.trim()
+}
+
+function failureOf(response: Response, text: string, step: string): MicrosoftError {
     let body: ErrorBody = {}
     try {
         body = JSON.parse(text) as ErrorBody
@@ -35,7 +43,7 @@ function failureOf(response: Response, text: string): MicrosoftError {
     }
     const code = typeof body.error === 'string' ? body.error : (body.error?.code ?? String(response.status))
     const message = (typeof body.error === 'object' ? body.error.message : body.error_description) ?? body.message ?? response.statusText
-    return new MicrosoftError(response.status, code, message, response.status === 429 ? Number(response.headers.get('retry-after')) || 1 : null)
+    return new MicrosoftError(response.status, code, message, response.status === 429 ? Number(response.headers.get('retry-after')) || 1 : null, step)
 }
 
 type MicrosoftRequest = { method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; url: string; token?: string; json?: unknown; form?: Record<string, string>; zip?: Uint8Array }
@@ -48,7 +56,7 @@ export async function microsoftCall<T = Record<string, unknown>>({ method = 'GET
     const body = json !== undefined ? JSON.stringify(json) : form ? new URLSearchParams(form) : zip ? new Blob([new Uint8Array(zip)]) : undefined
     const response = await fetch(url, { method, headers, body, signal: AbortSignal.timeout(TIMEOUT_MS) })
     const text = await response.text()
-    if (!response.ok) throw failureOf(response, text)
+    if (!response.ok) throw failureOf(response, text, stepOf(method, url))
     return (text ? JSON.parse(text) : {}) as T
 }
 

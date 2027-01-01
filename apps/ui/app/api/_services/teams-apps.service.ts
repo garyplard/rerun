@@ -13,7 +13,7 @@ import { reportWorkspaceEvent } from '@/lib/apps/analytics'
 import { syncAppConnector, unbindConnection } from '@/lib/apps/bindings'
 import { claimQuota, updateConnection, workspaceScope } from '@/lib/apps/connections'
 import { dayKey } from '@/lib/apps/quotas'
-import { botNameOf, createBotSecret, createEntraApp, createServicePrincipal, openTeamsChannel, putBot } from '@/lib/apps/teams/bots'
+import { botNameOf, createBotSecret, createEntraApp, createServicePrincipal, openTeamsChannel, putBot, type Removal } from '@/lib/apps/teams/bots'
 import { MicrosoftError } from '@/lib/apps/teams/client'
 import { removeTeamsBot, sealBotSecrets, type TeamsBotSecrets } from '@/lib/apps/teams/connections'
 import { COLOR_ICON, OUTLINE_ICON } from '@/lib/apps/teams/icons'
@@ -183,7 +183,7 @@ async function markInTeams(supabase: Client, connectionId: string, name: string)
 
 function refusalOf(err: unknown, name: string): unknown {
     if (!(err instanceof MicrosoftError)) return err
-    console.warn('[apps:teams] Microsoft refused a coworker', err.status, err.code, err.message)
+    console.warn('[apps:teams] Microsoft refused a coworker', err.step, err.status, err.code, err.message)
     return new AppActionError('refused', 'teamsAppRefused', { name })
 }
 
@@ -213,7 +213,7 @@ export async function addCoworkerToTeams(agentId: string): Promise<{ connectionI
         await createAtMicrosoft(supabase, workspace.id, connectionId, coworker, organization)
         await markInTeams(supabase, connectionId, coworker.name)
     } catch (err) {
-        await takeOut(supabase, workspace.id, connectionId)
+        await takeOut(supabase, workspace.id, connectionId, { justCreated: true })
         throw refusalOf(err, coworker.name)
     }
 
@@ -229,11 +229,11 @@ export async function addCoworkerToTeams(agentId: string): Promise<{ connectionI
 
 // The row goes first, which stops the coworker here whatever Microsoft answers. What stays there keeps its
 // credentials in the row, and the daily task takes it off.
-async function takeOut(supabase: Client, workspaceId: number, connectionId: string): Promise<void> {
+async function takeOut(supabase: Client, workspaceId: number, connectionId: string, removal?: Removal): Promise<void> {
     await updateConnection(supabase, connectionId, { status: 'deleted', pause_reason: null, paused_until: null })
     await unbindConnection(supabase, workspaceId, connectionId, SLUG)
     const { data: row } = await selectMaybeSingle(supabase, 'app_connections', ['id', 'workspace_id', 'provider_credentials'] as const, { id: connectionId })
-    if (row) await removeTeamsBot(supabase, row).catch(err => console.warn('[apps:teams] something of the coworker stays at Microsoft until the daily task', err instanceof Error ? err.message : err))
+    if (row) await removeTeamsBot(supabase, row, removal).catch(err => console.warn('[apps:teams] something of the coworker stays at Microsoft until the daily task', err instanceof Error ? err.message : err))
 }
 
 export async function removeCoworkerFromTeams(connectionId: string): Promise<void> {
