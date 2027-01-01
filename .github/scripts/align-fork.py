@@ -13,9 +13,13 @@ STATE = Path(".github/fork-mirror-state.json")
 BASE = "4c35d4892d7c9454267e5c4aafd80d59e4eb93bf"
 
 
-def git(*args):
+# Git reads the token from the environment of the push: a failed command prints its arguments.
+TOKEN_HELPER = '!f() { test "$1" = get && echo username=x-access-token && echo "password=$MIRROR_TOKEN"; }; f'
+
+
+def git(*args, env=None):
     return subprocess.check_output(["git", "-c", "core.hooksPath=/dev/null", *args],
-                                   text=True).strip()
+                                   text=True, env=env).strip()
 
 
 def require(ok, message):
@@ -30,6 +34,8 @@ def remote(url):
 
 
 def main():
+    token = os.environ.pop("MIRROR_TOKEN", "").strip()
+    require(token, "MIRROR_TOKEN is missing: see docs/build-selfhost-app-fr.md")
     fork = remote("origin")
     require(fork[CI] == git("rev-parse", "HEAD") == os.environ["GITHUB_SHA"],
             "fork-ci moved; retry from current head")
@@ -75,7 +81,10 @@ def main():
         print("Aligning", len(changes), "refs", flush=True)
         leases = ["--force-with-lease=" + r + ":" + fork.get(r, "") for r in changes]
         specs = [oid + ":" + r for r, oid in changes.items()]
-        git("-c", "push.followTags=false", "push", "--atomic", *leases, "origin", *specs)
+        git("-c", "push.followTags=false", "-c", "credential.helper=",
+            "-c", "credential.helper=" + TOKEN_HELPER,
+            "push", "--atomic", *leases, "origin", *specs,
+            env={**os.environ, "MIRROR_TOKEN": token, "GIT_TERMINAL_PROMPT": "0"})
 
 
 if __name__ == "__main__":

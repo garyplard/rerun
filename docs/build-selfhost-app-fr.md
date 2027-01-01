@@ -14,7 +14,19 @@ La CI vit sur fork-ci. dev, les autres branches amont et les tags amont sont rep
 
 Chaque passage rebase localement les commits propres à fork-ci sur le nouveau dev amont. Seulement si le rebase réussit, les changements du miroir, suppressions et déplacements inclus, et la nouvelle tête de fork-ci sont envoyés ensemble, avec contrôle des anciennes valeurs. Un conflit, une protection de branche ou une permission insuffisante bloque le push ; les builds ne démarrent pas. Les images ne sont publiées que pour les releases stables, au SHA exact dans le fork. Aucune synchronisation de PR, issues, secrets ou réglages.
 
-**Activation distincte, après revue et accord** : conserver une référence de sauvegarde de fork-ci, vérifier les workflows hérités et les protections, configurer un environnement protégé fork-mirror avec approbateur obligatoire, puis définir fork-ci comme branche par défaut. Le jeton du job doit pouvoir mettre à jour les refs concernées (y compris celles modifiant des workflows). Ne pas élargir les permissions en cas de refus sans revue. ENABLE_STRICT_MIRROR doit être défini à true pour activer. Ne pas activer avant accord sur le premier réalignement. Sur le fork, rien à changer sur le VPS.
+**Activation distincte, après revue et accord** : conserver une référence de sauvegarde de fork-ci, vérifier les workflows hérités et les protections, configurer un environnement protégé fork-mirror avec approbateur obligatoire, puis définir fork-ci comme branche par défaut. Le push utilise le jeton dédié décrit ci-dessous. Ne pas élargir ses droits en cas de refus sans revue. ENABLE_STRICT_MIRROR doit être défini à true pour activer. Ne pas activer avant accord sur le premier réalignement. Sur le fork, rien à changer sur le VPS.
+
+### Jeton du miroir (`MIRROR_TOKEN`)
+
+GitHub interdit au jeton automatique d'un workflow de pousser une modification de `.github/workflows/`. Le job `mirror` pousse donc avec un jeton personnel dédié ; son jeton automatique n'a plus que la lecture du dépôt.
+
+- **Création** : GitHub > Settings > Developer settings > Personal access tokens > Fine-grained tokens. Propriétaire `garyplard`, accès « Only select repositories » limité à `garyplard/rerun`, permissions de dépôt **Contents** et **Workflows** en lecture et écriture (Metadata en lecture s'ajoute seul). Rien d'autre.
+- **Emplacement** : secret `MIRROR_TOKEN` de l'environnement `fork-mirror` (Settings > Environments > fork-mirror > Environment secrets). Jamais en secret ou variable du dépôt : tous les workflows pourraient alors le lire.
+- **Restriction de branche** : l'environnement n'accepte que la branche `fork-ci`, à conserver. Un workflow lancé depuis une autre branche ou un tag n'obtient pas le secret. En revanche `fork-ci` contient aussi les workflows amont après chaque rebase : seul un approbateur obligatoire sur l'environnement empêche un futur workflow amont de demander ce secret depuis `fork-ci`.
+- **Expiration** : choisir une date d'expiration et la noter. Secret absent ou vide : le job échoue dès sa première étape avec un message explicite. Jeton expiré ou révoqué : le push est refusé pour échec d'authentification, aucune ref n'est modifiée et aucune image n'est construite.
+- **Renouvellement** : régénérer le jeton sur la même page (mêmes droits), remplacer la valeur du secret, puis relancer le workflow. En cas de doute sur une fuite, révoquer d'abord.
+
+Un push fait avec ce jeton déclenche les workflows des refs poussées, contrairement au jeton automatique. Les jobs amont concernés (CI sur `master` et `staging`, Version sur `master`, Release sur les tags `v*`) sont ignorés dans le fork par leur condition `github.repository == 'rerun-build/rerun'` : des exécutions « skipped » sont normales. Si l'un d'eux s'exécute réellement, l'amont a changé cette condition : désactiver ce workflow dans l'onglet Actions et revoir le changement.
 
 ## Mettre à jour le VPS sans compiler
 
